@@ -1,0 +1,2 @@
+{ "name": "Gerador de Sensi · PRO JC", "short_name": "Sensi PRO JC", "start_url": "./", "display": "standalone",
+  "background_color": "#0A090C", "theme_color": "#0A090C", "icons": [{ "src": "icone.png", "sizes": "512x512", "type": "image/png" }] }

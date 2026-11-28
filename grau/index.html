@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Grau na Quebrada</title>
+<style>
+@font-face { font-family: Anton; src: url(fontes/Anton.ttf); }
+@font-face { font-family: Rajdhani; src: url(fontes/rajdhani_bold.ttf); font-weight: 700; }
+:root { --neon: #5CE1FF; --roxo: #8B6CFF; --ouro: #FFC93C; --verde: #3dff8a; --verm: #ff3d5a; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; touch-action: none; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #000; color: #fff; font-family: Rajdhani, system-ui, sans-serif; font-weight: 700; }
+canvas#gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+.oculto { display: none !important; }
+.tela { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.titulo { font-family: Anton, Impact, sans-serif; letter-spacing: 2px; line-height: .9; text-align: center; }
+.logo { font-size: min(13vw, 18vh); background: linear-gradient(180deg, #fff 0%, #ffe14d 45%, #ff8a00 100%); -webkit-background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 18px rgba(255,140,0,.55)) drop-shadow(0 6px 0 #000); transform: rotate(-3deg); }
+.logo small { display: block; font-size: .42em; color: #fff; -webkit-text-fill-color: #fff; letter-spacing: 10px; filter: none; text-shadow: 0 0 14px var(--neon); }
+.btn { font-family: Anton, Impact, sans-serif; font-size: 22px; letter-spacing: 2px; color: #061018; background: linear-gradient(90deg, var(--neon), var(--roxo)); border: 0; padding: 12px 34px; margin: 6px;
+  clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); cursor: pointer; box-shadow: 0 0 22px rgba(92,225,255,.5); min-width: 220px; }
+.btn.sec { background: rgba(10,18,34,.8); color: #fff; outline: 2px solid rgba(92,225,255,.6); outline-offset: -2px; }
+.btn.ouro { background: linear-gradient(90deg, #ffe14d, #ff9d00); }
+.btn:active { transform: scale(.96); }
+.fundo-escuro { background: radial-gradient(ellipse at center, rgba(5,9,18,.35), rgba(5,9,18,.85)); }
+#splash { background: #050912; z-index: 50; transition: opacity .8s; }
+#splash .jc { font-family: Anton; font-size: 8vh; letter-spacing: 8px; color: #fff; text-shadow: 0 0 20px var(--neon), 0 0 40px var(--roxo); }
+#splash .ap { letter-spacing: 12px; color: var(--neon); margin-top: 8px; }
+#menu .linha { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 3vh; }
+#menu .rodape { position: absolute; bottom: 10px; font-size: 13px; opacity: .7; letter-spacing: 2px; }
+#dinheiroMenu { position: absolute; top: 14px; right: 18px; font-size: 24px; color: var(--verde); text-shadow: 0 0 10px rgba(61,255,138,.6); }
+
+/* HUD */
+#hud { position: fixed; inset: 0; pointer-events: none; }
+#hud .topo { position: absolute; top: max(10px, env(safe-area-inset-top)); left: 14px; right: 14px; display: flex; justify-content: space-between; align-items: flex-start; }
+#grana { font-family: Anton; font-size: 30px; color: var(--verde); text-shadow: 0 2px 0 #000, 0 0 12px rgba(61,255,138,.6); }
+#nomeMoto { font-size: 15px; opacity: .85; text-shadow: 0 1px 2px #000; }
+#estrelas { font-size: 30px; letter-spacing: 3px; text-align: center; text-shadow: 0 2px 0 #000; }
+#estrelas .on { color: #ffd23d; text-shadow: 0 0 12px #ffb300, 0 2px 0 #000; }
+#estrelas .off { color: rgba(255,255,255,.25); }
+#estrelas .txt { display: block; font-size: 13px; letter-spacing: 4px; color: var(--verm); animation: pisca .5s infinite alternate; }
+@keyframes pisca { to { opacity: .3; } }
+#mapa { width: 132px; height: 132px; border-radius: 50%; border: 3px solid rgba(92,225,255,.8); box-shadow: 0 0 16px rgba(92,225,255,.45); background: #111; }
+#pausaBtn { pointer-events: auto; position: absolute; top: 150px; right: 50px; width: 46px; height: 46px; border-radius: 50%; background: rgba(5,9,18,.6); border: 2px solid rgba(255,255,255,.4); color: #fff; font-size: 20px; }
+#vel { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); text-align: center; text-shadow: 0 2px 0 #000; }
+#vel b { font-family: Anton; font-size: 52px; display: block; line-height: 1; }
+#vel span { font-size: 14px; letter-spacing: 3px; opacity: .8; }
+#medidor { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); width: 22px; height: 180px; border-radius: 12px; background: rgba(0,0,0,.45); border: 2px solid rgba(255,255,255,.35); overflow: hidden; }
+#medidor .zona { position: absolute; left: 0; right: 0; background: rgba(61,255,138,.45); }
+#medidor .perigo { position: absolute; left: 0; right: 0; top: 0; background: rgba(255,61,90,.5); }
+#medidor .ponteiro { position: absolute; left: -4px; right: -4px; height: 6px; background: #fff; box-shadow: 0 0 8px #fff; border-radius: 3px; }
+#grauTxt { position: absolute; top: 22%; left: 0; right: 0; text-align: center; font-family: Anton; transition: transform .1s; }
+#grauTxt .nome { font-size: 44px; letter-spacing: 3px; color: #ffe14d; text-shadow: 0 3px 0 #000, 0 0 18px rgba(255,180,0,.7); }
+#grauTxt .info { font-size: 26px; text-shadow: 0 2px 0 #000; }
+#avisos { position: absolute; top: 40%; left: 0; right: 0; text-align: center; }
+.aviso { font-family: Anton; font-size: 34px; letter-spacing: 2px; text-shadow: 0 3px 0 #000; animation: sobe 2.2s forwards; }
+@keyframes sobe { 0% { transform: scale(.5); opacity: 0; } 10% { transform: scale(1.1); opacity: 1; } 20% { transform: scale(1); } 80% { opacity: 1; } 100% { transform: translateY(-50px); opacity: 0; } }
+
+/* controles de toque */
+.ctrl { pointer-events: auto; position: absolute; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: Anton; color: #fff;
+  background: rgba(10,18,34,.45); border: 3px solid rgba(255,255,255,.45); text-shadow: 0 2px 0 #000; }
+.ctrl.ativo { background: rgba(92,225,255,.45); border-color: #fff; }
+#bEsq { left: 22px; bottom: 26px; width: 92px; height: 92px; font-size: 40px; }
+#bDir { left: 130px; bottom: 26px; width: 92px; height: 92px; font-size: 40px; }
+#bGrau { right: 26px; bottom: 120px; width: 112px; height: 112px; font-size: 28px; background: rgba(255,140,0,.45); border-color: #ffcc66; box-shadow: 0 0 20px rgba(255,140,0,.5); }
+#bGrau.ativo { background: rgba(255,170,0,.85); }
+#bAcel { right: 150px; bottom: 26px; width: 92px; height: 92px; font-size: 16px; background: rgba(61,255,138,.3); border-color: #8dffb9; }
+#bFreio { right: 26px; bottom: 18px; width: 88px; height: 88px; font-size: 16px; background: rgba(255,61,90,.3); border-color: #ff9aa9; }
+#bCam { right: 260px; bottom: 30px; width: 56px; height: 56px; font-size: 22px; }
+
+/* janelas */
+.janela { background: rgba(5,9,18,.88); border: 2px solid rgba(92,225,255,.5); box-shadow: 0 0 30px rgba(92,225,255,.25); padding: 18px 22px; max-width: 94vw; max-height: 90vh; overflow: auto; touch-action: pan-y;
+  clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px); }
+.janela h2 { font-family: Anton; letter-spacing: 3px; margin: 0 0 10px; color: var(--neon); text-shadow: 0 0 12px rgba(92,225,255,.6); }
+.missao { display: flex; justify-content: space-between; gap: 18px; padding: 8px 4px; border-bottom: 1px solid rgba(255,255,255,.1); font-size: 18px; }
+.missao.ok { color: var(--verde); }
+.missao .r { color: var(--ouro); white-space: nowrap; }
+.opcoes { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 14px; }
+.chip { pointer-events: auto; padding: 8px 16px; border: 2px solid rgba(92,225,255,.5); background: rgba(10,18,34,.8); color: #fff; font-family: Rajdhani; font-size: 17px; font-weight: 700; }
+.chip.sel { background: var(--neon); color: #061018; }
+
+/* garagem */
+#garagem { justify-content: flex-start; align-items: stretch; pointer-events: none; }
+#garagem .painel { pointer-events: auto; position: absolute; right: 12px; top: 12px; bottom: 12px; width: min(380px, 46vw); }
+#garagem .lista { display: flex; flex-direction: column; gap: 6px; }
+.cartaoMoto { padding: 8px 12px; border: 2px solid rgba(255,255,255,.15); background: rgba(255,255,255,.04); display: flex; justify-content: space-between; align-items: center; font-size: 18px; }
+.cartaoMoto.sel { border-color: var(--neon); background: rgba(92,225,255,.12); }
+.cartaoMoto .preco { color: var(--ouro); }
+.cartaoMoto .tem { color: var(--verde); font-size: 14px; }
+.barra { height: 8px; background: rgba(255,255,255,.12); margin: 3px 0 8px; }
+.barra i { display: block; height: 100%; background: linear-gradient(90deg, var(--neon), var(--roxo)); }
+.cor { width: 34px; height: 34px; border-radius: 50%; border: 3px solid rgba(255,255,255,.3); }
+.cor.sel { border-color: #fff; box-shadow: 0 0 10px #fff; }
+#garagem .voltar { pointer-events: auto; position: absolute; left: 14px; bottom: 14px; }
+#garagem .nomeG { position: absolute; left: 20px; top: 14px; font-family: Anton; font-size: 42px; text-shadow: 0 3px 0 #000; }
+#garagem .descG { position: absolute; left: 22px; top: 66px; max-width: 40vw; font-size: 18px; text-shadow: 0 2px 2px #000; }
+#rotacao { position: fixed; inset: 0; background: #050912; z-index: 99; display: none; align-items: center; justify-content: center; text-align: center; font-size: 22px; padding: 30px; }
+@media (orientation: portrait) and (max-width: 900px) { #rotacao { display: flex; } }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div id="splash" class="tela"><div class="jc">JC LABS</div><div class="ap">APRESENTA</div></div>
+
+<div id="menu" class="tela fundo-escuro oculto">
+  <div id="dinheiroMenu"></div>
+  <div class="logo titulo">GRAU NA<br>QUEBRADA<small>O ROLÊ É SEU</small></div>
+  <div class="linha">
+    <button class="btn" id="mJogar">JOGAR</button>
+    <button class="btn sec" id="mGaragem">GARAGEM</button>
+  </div>
+  <div class="linha">
+    <button class="btn sec" id="mMissoes">MISSÕES</button>
+    <button class="btn sec" id="mConfig">CONFIGURAÇÕES</button>
+  </div>
+  <div class="rodape">© JC LABS · v0.1</div>
+</div>
+
+<div id="hud" class="oculto">
+  <div class="topo">
+    <div><div id="grana">R$ 0</div><div id="nomeMoto"></div></div>
+    <div id="estrelas"></div>
+    <canvas id="mapa" width="264" height="264"></canvas>
+  </div>
+  <button id="pausaBtn">❚❚</button>
+  <div id="medidor"><div class="perigo"></div><div class="zona"></div><div class="ponteiro"></div></div>
+  <div id="grauTxt"></div>
+  <div id="avisos"></div>
+  <div id="vel"><b>0</b><span>KM/H</span></div>
+  <div class="ctrl" id="bEsq">◀</div>
+  <div class="ctrl" id="bDir">▶</div>
+  <div class="ctrl" id="bAcel">ACELERAR</div>
+  <div class="ctrl" id="bFreio">FREIO</div>
+  <div class="ctrl" id="bGrau">GRAU</div>
+  <div class="ctrl" id="bCam">🎥</div>
+</div>
+
+<div id="pausa" class="tela fundo-escuro oculto">
+  <div class="titulo" style="font-size:54px;margin-bottom:14px">PAUSADO</div>
+  <button class="btn" id="pContinuar">CONTINUAR</button>
+  <button class="btn sec" id="pGaragem">GARAGEM</button>
+  <button class="btn sec" id="pMissoes">MISSÕES</button>
+  <button class="btn sec" id="pConfig">CONFIGURAÇÕES</button>
+  <button class="btn sec" id="pMenu">MENU INICIAL</button>
+</div>
+
+<div id="janelaMissoes" class="tela fundo-escuro oculto"><div class="janela" style="min-width:min(560px,94vw)"><h2>MISSÕES</h2><div id="listaMissoes"></div><div style="text-align:center;margin-top:12px"><button class="btn" data-fechar>FECHAR</button></div></div></div>
+
+<div id="janelaConfig" class="tela fundo-escuro oculto"><div class="janela" style="min-width:min(560px,94vw)">
+  <h2>CONFIGURAÇÕES</h2>
+  <div>Qualidade gráfica</div><div class="opcoes" id="cQualidade"></div>
+  <div>Horário</div><div class="opcoes" id="cHorario"></div>
+  <div>Som</div><div class="opcoes" id="cSom"></div>
+  <div style="font-size:15px;opacity:.75">Teclado: W/↑ acelerar · S/↓ freio · A/D virar · ESPAÇO grau · C câmera · ESC pausa</div>
+  <div style="text-align:center;margin-top:12px"><button class="btn" data-fechar>FECHAR</button></div>
+</div></div>
+
+<div id="garagem" class="tela oculto">
+  <div class="nomeG" id="gNome"></div>
+  <div class="descG" id="gDesc"></div>
+  <div class="painel janela">
+    <h2>GARAGEM</h2>
+    <div id="gDinheiro" style="color:var(--verde);font-size:22px;margin-bottom:8px"></div>
+    <div class="lista" id="gLista"></div>
+    <div style="margin-top:12px">Velocidade</div><div class="barra"><i id="gVel"></i></div>
+    <div>Aceleração</div><div class="barra"><i id="gAce"></i></div>
+    <div>Facilidade no grau</div><div class="barra"><i id="gEst"></i></div>
+    <div>Cor da moto</div><div class="opcoes" id="gCores"></div>
+    <div>Cor da camisa</div><div class="opcoes" id="gRoupa"></div>
+    <div style="text-align:center"><button class="btn ouro" id="gAcao">USAR</button></div>
+  </div>
+  <button class="btn sec voltar" id="gVoltar">VOLTAR</button>
+</div>
+
+<div id="rotacao">📱↻<br>Vire o celular deitado pra jogar</div>
+<script src="jogo.js"></script>
+</body>
+</html>

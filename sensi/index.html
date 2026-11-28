@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A090C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sensi PRO JC">
+<title>Gerador de Sensi · PRO JC</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icone.png">
+<style>
+:root{--fundo:#0A090C;--fundo2:#121015;--cartao:#18161C;--claro:#221F27;--borda:#2C2932;--lar:#FF6A1F;--lar2:#FF9B45;--txt:#F5F2EF;--fraco:#948E99;--ama:#FFD166}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;background:var(--fundo);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Roboto,"Segoe UI",sans-serif;
+ background-image:radial-gradient(ellipse 120% 55% at 50% -12%,rgba(255,106,31,.32),rgba(255,106,31,.08) 45%,transparent 70%)}
+main{max-width:520px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 16px 40px}
+.topo{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(180deg,var(--lar2),var(--lar));display:grid;place-items:center;font-weight:900;color:#1A0A02;box-shadow:0 0 22px rgba(255,106,31,.45)}
+.topo b{font-size:20px;letter-spacing:-.3px}.topo b span{color:var(--lar)}
+.rot{color:var(--lar);font-size:12px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+h1{font-size:34px;line-height:1.05;margin:6px 0 4px;letter-spacing:-.8px;font-weight:900}
+h1 span{color:var(--lar)}
+.sub{color:var(--fraco);margin:0 0 18px}
+.card{background:linear-gradient(180deg,var(--cartao),var(--fundo2));border:1px solid var(--borda);border-radius:22px;padding:18px;margin-bottom:14px}
+.passo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;margin-bottom:14px}
+.n{width:32px;height:32px;border-radius:50%;background:rgba(255,106,31,.18);color:var(--lar);display:grid;place-items:center;font-size:15px}
+.opcoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.op{border:1.5px solid var(--borda);background:rgba(34,31,39,.6);border-radius:18px;padding:16px 8px;text-align:center;font-weight:700;color:var(--txt);font-size:15px;cursor:pointer}
+.op .ic{font-size:22px;display:block;margin-bottom:6px}
+.op.sel{border-color:var(--lar);background:rgba(255,106,31,.12)}
+label{display:block;color:var(--fraco);font-size:13px;margin:6px 0 4px}
+select{width:100%;appearance:none;-webkit-appearance:none;background:var(--fundo2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='%23948E99'%3E%3Cpath d='M2 4l5 5 5-5z'/%3E%3C/svg%3E") no-repeat right 14px center;
+ border:1px solid var(--borda);border-radius:14px;color:var(--txt);font-size:16px;padding:14px;margin-bottom:6px}
+select:focus{outline:none;border-color:var(--lar)}
+.pref{display:flex;align-items:center;gap:12px;border:1px solid var(--borda);background:rgba(34,31,39,.6);border-radius:18px;padding:14px;margin-bottom:8px;cursor:pointer}
+.pref.sel{border-color:var(--lar);background:rgba(255,106,31,.10)}
+.pref .ic{width:42px;height:42px;border-radius:13px;background:var(--fundo2);display:grid;place-items:center;color:var(--lar);font-size:20px;font-weight:900}
+.pref div{flex:1}.pref b{display:block;font-size:16px}.pref small{color:var(--fraco);font-size:13px}
+.selo{color:var(--fraco);font-size:9px;letter-spacing:1px;font-weight:800;background:var(--fundo2);border-radius:99px;padding:4px 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--borda);background:rgba(34,31,39,.8);border-radius:14px;padding:9px 14px;font-weight:700;font-size:14px;cursor:pointer}
+.chip.sel{border-color:var(--lar);color:var(--lar);background:rgba(255,106,31,.16)}
+.btn{width:100%;border:0;border-radius:16px;padding:17px;font-size:15px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:#1A0A02;
+ background:linear-gradient(180deg,var(--lar2),var(--lar));box-shadow:0 8px 28px rgba(255,106,31,.35);cursor:pointer}
+.btn:disabled{background:var(--claro);color:var(--fraco);box-shadow:none}
+.btn2{flex:1;border:1px solid rgba(255,106,31,.35);background:var(--claro);color:var(--txt);border-radius:16px;padding:14px;font-weight:700;font-size:15px;cursor:pointer}
+.linha{margin:10px 0}.linha .t{display:flex;justify-content:space-between}.linha .t span{color:var(--fraco)}.linha .t b{font-size:17px}
+.barra{height:8px;border-radius:4px;background:var(--fundo2);margin-top:5px;overflow:hidden}.barra i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,rgba(255,106,31,.6),var(--lar))}
+.aviso{border:1px solid rgba(255,209,102,.3);background:rgba(255,209,102,.08);color:var(--ama);border-radius:12px;padding:12px;font-size:14px;margin:12px 0}
+.dica{color:var(--fraco);font-size:13px;text-align:center;margin-top:8px}
+.oculto{display:none}
+footer{color:var(--fraco);text-align:center;font-size:12px;margin-top:26px;line-height:1.6}
+</style>
+</head>
+<body>
+<main>
+  <div class="topo"><div class="logo">JC</div><b>PRO <span>JC</span></b></div>
+  <div class="rot">◆ PRO JC · Ferramentas</div>
+  <h1>Gerador de <span>Sensi</span></h1>
+  <p class="sub">Sensi feita pro seu celular — seis faixas na escala do Free Fire.</p>
+
+  <div class="card">
+    <div class="passo"><span class="n">1</span>📱 Perfil do Dispositivo</div>
+    <div class="opcoes">
+      <div class="op" data-o="iphone"><span class="ic">📱</span>iPhone</div>
+      <div class="op" data-o="android"><span class="ic">🤖</span>Android</div>
+    </div>
+    <div id="boxAndroid" class="oculto">
+      <label>Marca</label><select id="marca"><option value="">Selecione a marca</option></select>
+      <label>Modelo do celular</label><select id="modeloA" disabled><option value="">Selecione o modelo</option></select>
+    </div>
+    <div id="boxIphone" class="oculto">
+      <label>Modelo do iPhone</label><select id="modeloI"><option value="">Selecione o modelo</option></select>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="passo"><span class="n">2</span>🎚️ Selecione a Sensi</div>
+    <div id="prefs"></div>
+    <label style="margin-top:10px">Estilo de jogo</label>
+    <div class="chips" id="estilos"></div>
+  </div>
+
+  <button class="btn" id="gerar" disabled>• Gerar sensi</button>
+  <div class="dica" id="falta">Escolha o celular</div>
+
+  <div class="card oculto" id="res" style="margin-top:16px;border-color:rgba(255,106,31,.35)">
+    <div class="rot">Sua sensi</div>
+    <div style="font-size:18px;font-weight:900;margin:2px 0 6px" id="rNome"></div>
+    <div id="linhas"></div>
+    <div class="linha"><div class="t"><span>Botão de tiro</span><b style="color:var(--lar)" id="rBotao"></b></div></div>
+    <div class="aviso">💡 É uma sugestão pra começar. Teste no treino e ajuste de 5 em 5 até ficar do seu jeito.</div>
+    <div style="display:flex;gap:8px"><button class="btn2" id="copiar">📋 Copiar</button><button class="btn2" id="enviar">📤 Enviar</button></div>
+  </div>
+
+  <footer>Tem Android? O app <b style="color:var(--txt)">PRO JC</b> ainda detecta seu celular sozinho e otimiza o jogo de verdade.<br>No iPhone: toque em Compartilhar → <b>Adicionar à Tela de Início</b> pra abrir como app.<br>© JC Labs</footer>
+</main>
+<script>
+const D = {"marcas": {"Samsung": [["Galaxy A05", 1, 60, 6.7], ["Galaxy A06", 1, 60, 6.7], ["Galaxy A15", 1, 90, 6.5], ["Galaxy A16", 1, 90, 6.7], ["Galaxy A25", 2, 120, 6.5], ["Galaxy A26", 2, 120, 6.7], ["Galaxy A35", 2, 120, 6.6], ["Galaxy A36", 2, 120, 6.7], ["Galaxy A55", 2, 120, 6.6], ["Galaxy A56", 2, 120, 6.7], ["Galaxy M15", 1, 90, 6.5], ["Galaxy M35", 2, 120, 6.6], ["Galaxy M55", 2, 120, 6.7], ["Galaxy S23", 3, 120, 6.1], ["Galaxy S23 FE", 3, 120, 6.4], ["Galaxy S24", 3, 120, 6.2], ["Galaxy S24 FE", 3, 120, 6.7], ["Galaxy S24 Ultra", 3, 120, 6.8], ["Galaxy S25", 3, 120, 6.2], ["Galaxy S25 Ultra", 3, 120, 6.9]], "Xiaomi / Redmi / POCO": [["Redmi A3", 1, 90, 6.7], ["Redmi 13C", 1, 90, 6.7], ["Redmi 14C", 1, 120, 6.9], ["Redmi 13", 1, 90, 6.8], ["Redmi Note 13", 2, 120, 6.7], ["Redmi Note 13 Pro", 2, 120, 6.7], ["Redmi Note 13 Pro+", 2, 120, 6.7], ["Redmi Note 14", 2, 120, 6.7], ["Redmi Note 14 Pro", 2, 120, 6.7], ["Redmi Note 14 Pro+", 2, 120, 6.7], ["POCO C65", 1, 90, 6.7], ["POCO M6 Pro", 2, 120, 6.7], ["POCO X6", 2, 120, 6.7], ["POCO X6 Pro", 3, 120, 6.7], ["POCO X7", 2, 120, 6.7], ["POCO X7 Pro", 3, 120, 6.7], ["POCO F6", 3, 120, 6.7], ["POCO F7", 3, 120, 6.8], ["Xiaomi 14T", 3, 144, 6.7], ["Xiaomi 15", 3, 120, 6.4]], "Motorola": [["Moto G04", 1, 90, 6.6], ["Moto G05", 1, 90, 6.7], ["Moto G15", 1, 90, 6.7], ["Moto G24", 1, 90, 6.6], ["Moto G34", 1, 120, 6.5], ["Moto G35", 1, 120, 6.7], ["Moto G54", 2, 120, 6.5], ["Moto G55", 2, 120, 6.5], ["Moto G75", 2, 120, 6.8], ["Moto G84", 2, 120, 6.6], ["Moto G85", 2, 120, 6.7], ["Edge 40 Neo", 2, 144, 6.6], ["Edge 50 Fusion", 2, 144, 6.7], ["Edge 50 Pro", 3, 144, 6.7], ["Edge 50 Ultra", 3, 144, 6.7]], "realme": [["C51", 1, 90, 6.7], ["C53", 1, 90, 6.7], ["C61", 1, 90, 6.7], ["C63", 1, 90, 6.7], ["C65", 1, 90, 6.7], ["C67", 1, 90, 6.7], ["C75", 1, 90, 6.7], ["C85", 1, 90, 6.7], ["Note 50", 1, 90, 6.7], ["Note 60", 1, 90, 6.7], ["12", 2, 120, 6.7], ["12 Pro+", 2, 120, 6.7], ["13 Pro+", 2, 120, 6.7], ["14 Pro+", 2, 120, 6.8], ["GT 6", 3, 120, 6.8], ["GT 7 Pro", 3, 120, 6.8]], "Infinix": [["Smart 8", 1, 90, 6.6], ["Hot 40i", 1, 90, 6.6], ["Hot 40", 1, 90, 6.8], ["Hot 50", 2, 120, 6.8], ["Note 40", 2, 120, 6.8], ["GT 20 Pro", 3, 144, 6.8]], "Tecno": [["Spark 20", 1, 90, 6.6], ["Spark 30", 1, 90, 6.8], ["Pova 6 Pro", 2, 120, 6.8]], "Outras": [["Google Pixel 8", 3, 120, 6.2], ["Google Pixel 9", 3, 120, 6.3], ["OnePlus Nord CE4", 2, 120, 6.7], ["Honor X7b", 1, 90, 6.8], ["ASUS ROG Phone 8", 3, 165, 6.8], ["Tablet (qualquer)", 2, 60, 10.5]]}, "iphones": [["iPhone SE (2022)", 2, 60, 4.7], ["iPhone XR", 2, 60, 6.1], ["iPhone 11", 2, 60, 6.1], ["iPhone 12", 3, 60, 6.1], ["iPhone 13", 3, 60, 6.1], ["iPhone 13 Pro Max", 3, 120, 6.7], ["iPhone 14", 3, 60, 6.1], ["iPhone 14 Pro Max", 3, 120, 6.7], ["iPhone 15", 3, 60, 6.1], ["iPhone 15 Pro Max", 3, 120, 6.7], ["iPhone 16", 3, 60, 6.1], ["iPhone 16 Pro Max", 3, 120, 6.9], ["iPad (qualquer)", 3, 60, 10.9]]};
+const PREFS = [["ALTA","Sensi alta","Mira bem rápida","MUITO RÁPIDA",188,"↗"],["MEDIA","Sensi média","Bom pra tudo","BALANCEADA",160,"="],["BAIXA","Sensi baixa","Mira mais estável","MAIS CONTROLE",122,"↘"]];
+const ESTILOS = ["Equilibrado","Capa","Rusher","Sniper"];
+let origem=null, cel=null, pref=null, estilo="Equilibrado";
+const $=s=>document.querySelector(s);
+function hashJava(s){let h=0;for(const ch of s){h=(Math.imul(31,h)+ch.charCodeAt(0))|0}return h}
+function gerar(c,p,e){ // mesma conta do app Android
+  const [nome,nivel,hz,pol,iphone]=c;
+  let aj = nivel===1?8:nivel===2?3:0;
+  aj += hz<=60?4:hz<=90?2:hz<=120?0:-3;
+  aj += pol>=9?10:pol>=6.7?4:pol<6.2?-4:0;
+  if(iphone) aj-=6;
+  const sorte = Math.abs(hashJava(nome))%7-3, f=v=>Math.max(0,Math.min(200,v));
+  const geral=f(p[4]+aj+sorte);
+  let g=geral, pv=geral-6+Math.trunc(sorte/2), x2=geral-14, x4=geral-24, awm=Math.round(geral*0.42), ol=geral-20;
+  if(e==="Capa"){g+=6;pv+=8;awm-=5;ol+=10} else if(e==="Rusher"){g+=4;pv+=4;x2+=4;ol+=6} else if(e==="Sniper"){x2-=10;x4-=12;awm+=15}
+  const botao=(pol>=6.7?50:45)-(e==="Capa"?5:0);
+  return {nome, v:[["Geral",f(g)],["Ponto vermelho",f(pv)],["Mira 2x",f(x2)],["Mira 4x",f(x4)],["Mira AWM",f(awm)],["Olhadinha",f(ol)]], botao};
+}
+const opt=(sel,vals)=>{sel.innerHTML=sel.options[0].outerHTML+vals.map(v=>`<option>${v}</option>`).join("")};
+opt($("#marca"),Object.keys(D.marcas)); opt($("#modeloI"),D.iphones.map(x=>x[0]));
+document.querySelectorAll(".op").forEach(o=>o.onclick=()=>{origem=o.dataset.o;cel=null;document.querySelectorAll(".op").forEach(x=>x.classList.toggle("sel",x===o));
+  $("#boxAndroid").classList.toggle("oculto",origem!=="android");$("#boxIphone").classList.toggle("oculto",origem!=="iphone");$("#modeloI").value="";$("#modeloA").value="";atualizar()});
+$("#marca").onchange=e=>{const l=D.marcas[e.target.value]||[];opt($("#modeloA"),l.map(x=>x[0]));$("#modeloA").disabled=!l.length;cel=null;atualizar()};
+$("#modeloA").onchange=e=>{cel=(D.marcas[$("#marca").value]||[]).find(x=>x[0]===e.target.value)||null;atualizar()};
+$("#modeloI").onchange=e=>{const c=D.iphones.find(x=>x[0]===e.target.value);cel=c?[...c,true]:null;atualizar()};
+$("#prefs").innerHTML=PREFS.map((p,i)=>`<div class="pref" data-i="${i}"><span class="ic">${p[5]}</span><div><b>${p[1]}</b><small>${p[2]}</small></div><span class="selo">${p[3]}</span></div>`).join("");
+document.querySelectorAll(".pref").forEach(el=>el.onclick=()=>{pref=PREFS[el.dataset.i];document.querySelectorAll(".pref").forEach(x=>x.classList.toggle("sel",x===el));atualizar()});
+$("#estilos").innerHTML=ESTILOS.map(e=>`<span class="chip${e===estilo?" sel":""}">${e}</span>`).join("");
+document.querySelectorAll(".chip").forEach(el=>el.onclick=()=>{estilo=el.textContent;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("sel",x===el));atualizar()});
+function atualizar(){const ok=cel&&pref;$("#gerar").disabled=!ok;$("#falta").textContent=ok?"":(!cel?"Escolha o celular":"Escolha alta, média ou baixa");$("#res").classList.add("oculto")}
+let ultimo="";
+$("#gerar").onclick=()=>{const r=gerar(cel,pref,estilo);$("#rNome").textContent=r.nome;
+  $("#linhas").innerHTML=r.v.map(([n,v])=>`<div class="linha"><div class="t"><span>${n}</span><b>${v}</b></div><div class="barra"><i style="width:${v/2}%"></i></div></div>`).join("");
+  $("#rBotao").textContent=r.botao+"%";$("#res").classList.remove("oculto");
+  ultimo=`🎯 Sensi ${r.nome} (${pref[1]}) — PRO JC\n`+r.v.map(([n,v])=>`${n}: ${v}`).join("\n")+`\nBotão de tiro: ${r.botao}%`;
+  setTimeout(()=>$("#res").scrollIntoView({behavior:"smooth"}),80)};
+$("#copiar").onclick=async()=>{try{await navigator.clipboard.writeText(ultimo);$("#copiar").textContent="✔ Copiada!"}catch(e){prompt("Copie:",ultimo)}};
+$("#enviar").onclick=()=>{if(navigator.share)navigator.share({text:ultimo});else location.href="https://wa.me/?text="+encodeURIComponent(ultimo)};
+</script>
+</body>
+</html>
