@@ -49,7 +49,12 @@ footer{text-align:center;color:var(--fraco);font-size:12px;margin-top:34px;line-
   <h1>O APP QUE RODA <span>LISO.</span></h1>
   <p class="sub">100% gratuito, sem propaganda. Deixa o celular leve e o Free Fire voando.</p>
 
-  <a class="btn" href="PRO_JC.apk" download>⬇ Baixar PRO JC<small>Android · grátis</small></a>
+  <div id="aviso-app" style="display:none;border:1px solid rgba(255,209,102,.4);background:rgba(255,209,102,.08);border-radius:18px;padding:16px;margin-bottom:12px">
+    <b style="color:#FFD166">⚠️ Você abriu pelo Instagram/TikTok</b>
+    <p style="margin:6px 0 12px;color:var(--fraco);font-size:14px">Por aqui o download é bloqueado. Toque no botão abaixo pra abrir no Chrome — ou nos <b>3 pontinhos ⋮</b> lá em cima → <b>Abrir no navegador</b>.</p>
+    <a class="btn" id="abrir-chrome" href="#">🌐 Abrir no Chrome</a>
+  </div>
+  <a class="btn" id="baixar" href="PRO_JC.apk" download>⬇ Baixar PRO JC<small>Android · grátis</small></a>
   <p class="nota">Tem iPhone? Use o <a href="sensi/" style="color:var(--lar)">Gerador de Sensi</a> 👇</p>
 
   <h2>O que ele <span>faz</span></h2>
@@ -84,5 +89,20 @@ footer{text-align:center;color:var(--fraco);font-size:12px;margin-top:34px;line-
 
   <footer>🫡 TROPA JC · ser diferente dos iguais<br>© JC Labs · O PRO JC não é afiliado à Garena nem ao Free Fire.</footer>
 </main>
+<script>
+// Instagram/TikTok/Facebook abrem a página no navegador interno, que bloqueia baixar APK.
+(function () {
+  var ua = navigator.userAgent || "";
+  var interno = /Instagram|FBAN|FBAV|FB_IAB|musical_ly|TikTok|BytedanceWebview|Line\//i.test(ua);
+  if (!interno) return;
+  document.getElementById("aviso-app").style.display = "block";
+  var url = location.href.replace(/^https?:\/\//, "");
+  var chrome = /Android/i.test(ua) ? "intent://" + url + "#Intent;scheme=https;package=com.android.chrome;end" : location.href;
+  document.getElementById("abrir-chrome").href = chrome;
+  document.getElementById("baixar").addEventListener("click", function (e) {
+    e.preventDefault(); location.href = chrome;
+  });
+})();
+</script>
 </body>
 </html>
