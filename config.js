@@ -1,4 +1,4 @@
 // LIBERADO = true: downloads liberados.
 window.JC = { LIBERADO: true, MSG_TRAVADO: "⏳ Download libera em breve · o JC tá descansando, volta já já" };
 // Quando cada app foi atualizado (aparece "Atualizado hoje às ..." no site)
-window.JC.ATUALIZADO = { projc: { v: "9.3", em: "2026-11-30T17:27:00Z" }, raiz: { v: "2.3", em: "2026-11-30T17:27:00Z" } };
+window.JC.ATUALIZADO = { projc: { v: "9.4", em: "2026-11-30T17:42:00Z" }, raiz: { v: "2.4", em: "2026-11-30T17:42:00Z" } };
