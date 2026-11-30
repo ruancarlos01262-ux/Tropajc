@@ -35,3 +35,6 @@ h1{font-weight:900;font-size:36px;line-height:1.02;letter-spacing:-1.2px;margin-
 .reserva{display:block;text-align:center;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:1px;color:var(--fraco);margin-top:9px}
 footer{text-align:center;color:var(--fraco);font-size:11.5px;margin-top:30px;line-height:1.7}
 .inapp{display:none;padding:14px;border-radius:16px;border:1px solid rgba(255,209,102,.4);background:rgba(255,209,102,.07);margin-top:14px;font-size:13.5px;line-height:1.5}
+
+.atualizado{display:block;text-align:center;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.5px;color:#3DDC97;margin-top:10px}
+.upd{display:block;font-family:"JetBrains Mono",monospace;font-size:10.5px;color:#3DDC97;margin-top:3px;font-style:normal}

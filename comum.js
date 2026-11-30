@@ -18,3 +18,26 @@
     if (cfg.LIBERADO) document.querySelectorAll("[data-baixar]").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); location.href = chrome; }); });
   }
 })();
+
+// "Atualizado hoje às 13:27" (horário de Manaus)
+(function () {
+  var a = (window.JC || {}).ATUALIZADO || {};
+  function quando(iso) {
+    var d = new Date(iso), agora = new Date();
+    var f = function (x, o) { return x.toLocaleString("pt-BR", Object.assign({ timeZone: "America/Manaus" }, o)); };
+    var dia = function (x) { return f(x, { year: "numeric", month: "2-digit", day: "2-digit" }); };
+    var hora = f(d, { hour: "2-digit", minute: "2-digit" });
+    var ontem = new Date(agora.getTime() - 86400000);
+    if (dia(d) === dia(agora)) return "hoje às " + hora;
+    if (dia(d) === dia(ontem)) return "ontem às " + hora;
+    return "em " + f(d, { day: "2-digit", month: "2-digit" }) + " às " + hora;
+  }
+  document.querySelectorAll("[data-atualizado]").forEach(function (e) {
+    var i = a[e.getAttribute("data-atualizado")]; if (!i) return;
+    e.textContent = "✅ Atualizado " + quando(i.em) + " · versão " + i.v;
+  });
+  document.querySelectorAll("[data-atualizado-curto]").forEach(function (e) {
+    var i = a[e.getAttribute("data-atualizado-curto")]; if (!i) return;
+    e.textContent = "v" + i.v + " · atualizado " + quando(i.em);
+  });
+})();
