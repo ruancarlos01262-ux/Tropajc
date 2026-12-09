@@ -50,6 +50,19 @@ def cfg(k, padrao=""):
 
 def banner(): return cfg("banner", IMG + "banner.jpg")
 def emo(): return cfg("emoji", "🔥")
+
+
+def valores(gid):
+    """Valores das filas do servidor (em centavos). O dono muda com /valores."""
+    v = cfg(f"valores_{gid}")
+    return sorted({int(x) for x in v.split(",") if x}) if v else VALORES
+
+
+def todos_valores():
+    t = set(VALORES)
+    for (v,) in db.execute("SELECT v FROM cfg WHERE k LIKE 'valores_%'").fetchall():
+        t |= {int(x) for x in v.split(",") if x}
+    return sorted(t)
 def logo(): return cfg("logo", IMG + "logo.png")
 def nome(): return cfg("nome", "TROPA JC")
 
@@ -97,7 +110,7 @@ arv = app_commands.CommandTree(bot)
 
 @bot.event
 async def on_ready():
-    for v in VALORES:
+    for v in todos_valores():
         for mo in MODOS: bot.add_view(BotoesFila(v, mo))
     bot.add_view(PainelTicket()); bot.add_view(FecharTicket())
     await arv.sync()
@@ -415,7 +428,7 @@ async def painel(i: discord.Interaction, modo: app_commands.Choice[str], canal: 
     if imagem:
         db.execute("INSERT OR REPLACE INTO cfg VALUES (?,?)", (f"img_{modo.value}", imagem.strip())); db.commit()
     await i.response.send_message(f"✅ Criando as filas **{modo.value}**…", ephemeral=True)
-    for v in VALORES:
+    for v in sorted(valores(i.guild_id), reverse=True):   # maior em cima, menor lá embaixo
         try:
             msg = await (canal.send(embed=embed_fila(v, modo.value), view=BotoesFila(v, modo.value)) if canal
                          else i.followup.send(embed=embed_fila(v, modo.value), view=BotoesFila(v, modo.value), wait=True))
@@ -434,6 +447,24 @@ async def perfil(i: discord.Interaction, membro: discord.Member | None = None):
     e.add_field(name="💵 Saldo", value=jc(m), inline=True); e.add_field(name="🏆 Vitórias", value=str(v), inline=True)
     e.add_field(name="💀 Derrotas", value=str(d), inline=True); e.add_field(name="📊 Aproveitamento", value=f"{(v * 100 // tot) if tot else 0}%", inline=True)
     await i.response.send_message(embed=e)
+
+
+@arv.command(description="(Dono) Muda os valores das filas. Ex.: 0,10 0,20 0,50 1 5 10")
+@app_commands.describe(lista="Valores separados por espaço. Ex.: 0,10 0,20 1 2 5 10 20 50 100")
+async def valores_fila(i: discord.Interaction, lista: str):
+    if not (isinstance(i.user, discord.Member) and i.user.guild_permissions.manage_guild):
+        return await i.response.send_message("Só o dono do servidor.", ephemeral=True)
+    vs = set()
+    for p in lista.replace(";", " ").split():
+        try: vs.add(round(float(p.replace("R$", "").replace("JC$", "").replace(",", ".")) * 100))
+        except ValueError: return await i.response.send_message(f"Valor inválido: `{p}`", ephemeral=True)
+    vs = sorted(x for x in vs if x > 0)[:25]
+    if not vs:
+        return await i.response.send_message("Coloca pelo menos um valor.", ephemeral=True)
+    db.execute("INSERT OR REPLACE INTO cfg VALUES (?,?)", (f"valores_{i.guild_id}", ",".join(map(str, vs)))); db.commit()
+    for v in vs:
+        for mo in MODOS: bot.add_view(BotoesFila(v, mo))
+    await i.response.send_message(f"✅ Filas: {' · '.join(jc(v) for v in vs)}\nAgora apaga as filas antigas e usa `/painel` (ou `/setup`).", ephemeral=True)
 
 
 @arv.command(description="(Dono) Escolhe cargos, canal de logs e categoria das partidas")
@@ -616,7 +647,7 @@ async def setup(i: discord.Interaction):
             db.execute("INSERT OR REPLACE INTO cfg VALUES (?,?)", (k, str(v)))
         db.commit()
         for m, ch in filas.items():
-            for v in VALORES:
+            for v in sorted(valores(g.id), reverse=True):
                 MSGS[(v, m)] = await ch.send(embed=embed_fila(v, m), view=BotoesFila(v, m))
         await abrir.send(embed=painel_ticket_embed(), view=PainelTicket())
     except discord.Forbidden:
