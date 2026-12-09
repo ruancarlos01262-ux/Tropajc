@@ -25,6 +25,7 @@ CREATE TABLE IF NOT EXISTS partida (id INTEGER PRIMARY KEY AUTOINCREMENT, modo T
 CREATE TABLE IF NOT EXISTS codigo (cod TEXT PRIMARY KEY, valor INTEGER, usos INTEGER);
 CREATE TABLE IF NOT EXISTS resgate (cod TEXT, uid INTEGER, PRIMARY KEY (cod, uid));
 CREATE TABLE IF NOT EXISTS loja (guild INTEGER, cargo INTEGER, preco INTEGER, PRIMARY KEY (guild, cargo));
+CREATE TABLE IF NOT EXISTS cfg (k TEXT PRIMARY KEY, v TEXT);
 """)
 db.commit()
 
@@ -38,13 +39,36 @@ def somar(uid, q):
     jog(uid); db.execute("UPDATE jog SET moedas = MAX(0, moedas + ?) WHERE id=?", (q, uid)); db.commit()
 
 
+IMG = "https://raw.githubusercontent.com/ruancarlos01262-ux/Tropajc/main/bot/img/"
+
+
+def cfg(k, padrao=""):
+    r = db.execute("SELECT v FROM cfg WHERE k=?", (k,)).fetchone()
+    return r[0] if r else padrao
+
+
+def banner(): return cfg("banner", IMG + "banner.jpg")
+def logo(): return cfg("logo", IMG + "logo.png")
+def nome(): return cfg("nome", "TROPA JC")
+
+
+def moderno(e: discord.Embed, com_banner=True):
+    """Visual moderno: logo no topo, banner (foto ou GIF) embaixo, rodapé com ícone e hora."""
+    e.color = int(cfg("cor", str(COR)))
+    e.set_author(name=nome(), icon_url=logo())
+    if com_banner: e.set_image(url=banner())
+    e.set_footer(text=f"{nome()} · JC$ é dinheiro da Tropa", icon_url=logo())
+    e.timestamp = discord.utils.utcnow()
+    return e
+
+
 def jc(c):
     """Formata centavos como dinheiro JC: JC$ 1.234,50"""
     return "JC$ " + f"{c / 100:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
 def caixa(titulo, texto=""):
-    return discord.Embed(title=titulo, description=texto, color=COR)
+    return moderno(discord.Embed(title=titulo, description=texto), com_banner=False)
 
 
 def eh_adm(i: discord.Interaction):
@@ -210,14 +234,15 @@ GELOS = {"normal": "🧊 Gelo Normal", "infinito": "♾️ Gelo Infinito"}
 
 
 def embed_fila(valor, modo):
-    e = discord.Embed(title=f"🎮 {modo.upper()} · {jc(valor)}", color=COR)
-    e.add_field(name="💰 Valor", value=jc(valor), inline=True)
-    e.add_field(name="🏆 Prêmio", value=jc(valor * MODOS[modo]), inline=True)
-    e.add_field(name="⚔️ Modo", value=modo, inline=True)
-    for g, nome in GELOS.items():
+    linhas = []
+    for g, nm in GELOS.items():
         l = FILAS.get((valor, modo, g), [])
-        e.add_field(name=f"{nome} ({len(l)}/{MODOS[modo]})", value=" ".join(f"<@{u}>" for u in l) or "Ninguém na fila", inline=False)
-    e.set_footer(text="Tropa JC · JC$ é dinheiro da Tropa, não é dinheiro de verdade")
+        quem = ", ".join(f"<@{u}>" for u in l) or "`vazio`"
+        linhas.append(f"**{nm}** · `{len(l)}/{MODOS[modo]}`\n> {quem}")
+    e = discord.Embed(title=f"⚔️  {modo.upper()}  ·  {jc(valor)}",
+                      description=(f"```\n💰 Valor   {jc(valor)}\n🏆 Prêmio  {jc(valor * MODOS[modo])}\n```\n" + "\n\n".join(linhas)))
+    moderno(e)
+    e.set_thumbnail(url=logo())
     return e
 
 
@@ -292,7 +317,8 @@ async def abrir_sala(guild: discord.Guild, modo, valor, gelo, jogadores):
     e.add_field(name="🔵 Time 1", value=" ".join(f"<@{u}>" for u in t1), inline=False)
     e.add_field(name="🔴 Time 2", value=" ".join(f"<@{u}>" for u in t2), inline=False)
     e.add_field(name="🏆 Prêmio", value=jc(valor * len(jogadores)), inline=False)
-    e.set_footer(text="Regras: respeita o mediador · print do resultado aqui no canal · quem sair perde")
+    moderno(e); e.set_thumbnail(url=logo())
+    e.add_field(name="📜 Regras", value="Respeita o mediador · print do resultado aqui · quem sair perde", inline=False)
     await canal.send(" ".join(f"<@{u}>" for u in jogadores), embed=e, view=Mediador(pid, t1, t2, valor))
 
 
@@ -303,7 +329,7 @@ class ModalSala(discord.ui.Modal, title="Mandar a sala"):
     async def on_submit(self, i: discord.Interaction):
         e = discord.Embed(title="🎮 SALA CRIADA", color=0x3DDC97)
         e.add_field(name="🆔 ID", value=f"`{self.sala.value}`", inline=True); e.add_field(name="🔑 Senha", value=f"`{self.senha.value}`", inline=True)
-        e.set_footer(text="Entrem e boa partida! 🔥")
+        moderno(e, com_banner=False); e.description = "Entrem e boa partida! 🔥"
         await i.response.send_message(embed=e)
 
 
@@ -379,10 +405,23 @@ async def perfil(i: discord.Interaction, membro: discord.Member | None = None):
     m, v, d, _ = jog(u.id)
     tot = v + d
     e = discord.Embed(title=f"👤 {u.display_name}", color=COR)
-    e.set_thumbnail(url=u.display_avatar.url)
+    moderno(e, com_banner=False); e.set_thumbnail(url=u.display_avatar.url)
     e.add_field(name="💵 Saldo", value=jc(m), inline=True); e.add_field(name="🏆 Vitórias", value=str(v), inline=True)
     e.add_field(name="💀 Derrotas", value=str(d), inline=True); e.add_field(name="📊 Aproveitamento", value=f"{(v * 100 // tot) if tot else 0}%", inline=True)
     await i.response.send_message(embed=e)
+
+
+@arv.command(description="(ADM) Muda o visual: banner (foto ou GIF), logo, nome e cor")
+async def visual(i: discord.Interaction, banner_url: str | None = None, logo_url: str | None = None, nome_org: str | None = None, cor_hex: str | None = None):
+    if not eh_adm(i):
+        return await i.response.send_message("Só ADM.", ephemeral=True)
+    for k, v in (("banner", banner_url), ("logo", logo_url), ("nome", nome_org)):
+        if v: db.execute("INSERT OR REPLACE INTO cfg VALUES (?,?)", (k, v.strip()))
+    if cor_hex:
+        try: db.execute("INSERT OR REPLACE INTO cfg VALUES ('cor', ?)", (str(int(cor_hex.strip().lstrip("#"), 16)),))
+        except ValueError: return await i.response.send_message("Cor inválida. Ex.: #FF6A1F", ephemeral=True)
+    db.commit()
+    await i.response.send_message(embed=caixa("✅ Visual atualizado", "Assim que vai ficar:").set_image(url=banner()), ephemeral=True)
 
 
 # ---------------- loja (só cargos do Discord) ----------------
