@@ -346,21 +346,19 @@ class Confirmar(discord.ui.View):
         await registrar(i.guild, f"✅ Partida #{self.pid} confirmada", f"Todos confirmaram em {i.channel.mention}. Aguardando o ADM liberar.")
 
 
-class ModalLiberar(discord.ui.Modal, title="Liberar partida"):
-    recado = discord.ui.TextInput(label="Recado do ADM", style=discord.TextStyle.paragraph, max_length=500,
-                                  default="Manda GO que eu já vou criar a sala!", required=False)
+class Finalizar(discord.ui.View):
+    def __init__(self, pid):
+        super().__init__(timeout=None); self.pid = pid
 
-    def __init__(self, pid, valor):
-        super().__init__(); self.pid, self.valor = pid, valor
-
-    async def on_submit(self, i: discord.Interaction):
-        e = caixa("🔓 PARTIDA LIBERADA", f"🛡️ **ADM:** {i.user.mention}")
-        e.add_field(name="🪙 Valor a pagar", value=f"{jc(self.valor)} (moeda JC)", inline=True)
-        e.add_field(name="💼 Taxa", value=f"{jc(int(cfg(f'taxa_{i.guild.id}', '0') or 0))} (moeda JC)", inline=True)
-        e.add_field(name="🎮 Partida", value=f"#{self.pid}", inline=True)
-        if self.recado.value: e.add_field(name="📝 Recado do ADM", value=self.recado.value, inline=False)
-        await i.response.send_message(embed=e)
-        await registrar(i.guild, f"🔓 Partida #{self.pid} liberada", f"ADM {i.user.mention} liberou em {i.channel.mention}.")
+    @discord.ui.button(label="Finalizar partida e fechar", style=discord.ButtonStyle.danger, emoji="🔒")
+    async def fim(self, i: discord.Interaction, _):
+        if not eh_mediador(i):
+            return await i.response.send_message("Só ADM/mediador.", ephemeral=True)
+        await i.response.send_message("🔒 Partida finalizada. Fechando em 5 segundos…")
+        await registrar(i.guild, f"🔒 Partida #{self.pid} finalizada", f"Fechada por {i.user.mention}.")
+        await asyncio.sleep(5)
+        try: await i.channel.delete(reason="Partida finalizada")
+        except Exception: pass
 
 
 class Liberar(discord.ui.View):
@@ -371,7 +369,18 @@ class Liberar(discord.ui.View):
     async def liberar(self, i: discord.Interaction, b):
         if not eh_mediador(i):
             return await i.response.send_message("Só ADM/mediador libera.", ephemeral=True)
-        await i.response.send_modal(ModalLiberar(self.pid, self.valor))
+        b.disabled = True; await i.response.edit_message(view=self)
+        g = i.guild.id
+        taxa = int(cfg(f"taxa_{g}", "0") or 0)
+        recado = cfg(f"recado_{i.user.id}") or cfg(f"recado_{g}", "Pagamento confirmado! Manda GO que eu já crio a sala. 🔥")
+        jog = db.execute("SELECT jogadores FROM partida WHERE id=?", (self.pid,)).fetchone()[0].split(",")
+        e = caixa("💳 PAGAMENTO · MOEDA JC", f"🛡️ **ADM:** {i.user.mention}")
+        e.add_field(name="🪙 Valor a pagar", value=f"{jc(self.valor)} por jogador", inline=True)
+        e.add_field(name="💼 Taxa", value=jc(taxa), inline=True)
+        e.add_field(name="✅ Pagamento", value="\n".join(f"✅ <@{u}> · {jc(self.valor)} (moeda JC descontada)" for u in jog), inline=False)
+        e.add_field(name="📝 Mensagem do ADM", value=recado, inline=False)
+        await i.channel.send(embed=e)
+        await registrar(i.guild, f"🔓 Partida #{self.pid} liberada", f"ADM {i.user.mention} liberou em {i.channel.mention}. Pagamento em moeda JC confirmado.")
 
 
 class ModalSala(discord.ui.Modal, title="Mandar a sala"):
@@ -381,8 +390,11 @@ class ModalSala(discord.ui.Modal, title="Mandar a sala"):
     async def on_submit(self, i: discord.Interaction):
         e = discord.Embed(title="🎮 SALA CRIADA", color=0x3DDC97)
         e.add_field(name="🆔 ID", value=f"`{self.sala.value}`", inline=True); e.add_field(name="🔑 Senha", value=f"`{self.senha.value}`", inline=True)
-        moderno(e, com_banner=False); e.description = "Entrem e boa partida! 🔥"
+        moderno(e, com_banner=False)
+        go = discord.utils.utcnow() + __import__("datetime").timedelta(minutes=3)
+        e.description = f"Entrem agora! ⏱️ **GO {discord.utils.format_dt(go, 'R')}** ({discord.utils.format_dt(go, 't')}).\nQuem não entrar até o GO perde."
         await i.response.send_message(embed=e)
+        await registrar(i.guild, "🎮 Sala enviada", f"{i.user.mention} mandou a sala em {i.channel.mention}. GO em 3 minutos.")
 
 
 class Mediador(discord.ui.View):
@@ -423,11 +435,8 @@ class Mediador(discord.ui.View):
         db.execute("UPDATE partida SET estado='fim' WHERE id=?", (self.pid,)); db.commit()
         self.stop()
         await i.response.edit_message(view=None)
-        await i.channel.send(embed=caixa(f"Partida #{self.pid} encerrada", txt + "\nEsse canal apaga em 2 minutos."))
+        await i.channel.send(embed=caixa(f"Partida #{self.pid} · resultado", txt), view=Finalizar(self.pid))
         await registrar(i.guild, ("❌" if ganhou is None else "🏆") + f" Partida #{self.pid} encerrada", txt + f"\nMediador: {i.user.mention}")
-        await asyncio.sleep(120)
-        try: await i.channel.delete(reason="Partida encerrada")
-        except Exception: pass
 
     @discord.ui.button(label="Chamar SS", style=discord.ButtonStyle.secondary, emoji="🔎", row=0)
     async def chamar_ss(self, i: discord.Interaction, _):
@@ -448,10 +457,10 @@ class Mediador(discord.ui.View):
         e = caixa("🔎 PEDIDO DE ANÁLISE", f"Partida **#{self.pid}** em {i.channel.mention}\nPedido por {i.user.mention}\n\nToca em **Aceitar** e depois em **Ver a tela** pra entrar na chamada.")
         await ch.send(cargo_ss.mention if cargo_ss else "", embed=e, view=AceitarSS(i.channel.id, self.pid, url))
 
-    @discord.ui.button(label="Time 1 venceu", style=discord.ButtonStyle.primary, emoji="🔵", row=1)
+    @discord.ui.button(label="Vencedor: Time 1", style=discord.ButtonStyle.primary, emoji="🔵", row=1)
     async def v1(self, i, _): await self.fechar(i, self.t1)
 
-    @discord.ui.button(label="Time 2 venceu", style=discord.ButtonStyle.danger, emoji="🔴", row=1)
+    @discord.ui.button(label="Vencedor: Time 2", style=discord.ButtonStyle.danger, emoji="🔴", row=1)
     async def v2(self, i, _): await self.fechar(i, self.t2)
 
     @discord.ui.button(label="Cancelar", style=discord.ButtonStyle.secondary, emoji="✖️", row=1)
@@ -524,14 +533,24 @@ async def valores_fila(i: discord.Interaction, lista: str):
     await i.response.send_message(f"✅ Filas: {' · '.join(jc(v) for v in vs)}\nAgora apaga as filas antigas e usa `/painel` (ou `/setup`).", ephemeral=True)
 
 
+@arv.command(description="(ADM) Programa a TUA mensagem que aparece no pagamento")
+async def recado(i: discord.Interaction, mensagem: str):
+    if not eh_mediador(i):
+        return await i.response.send_message("Só ADM/mediador.", ephemeral=True)
+    db.execute("INSERT OR REPLACE INTO cfg VALUES (?,?)", (f"recado_{i.user.id}", mensagem)); db.commit()
+    await i.response.send_message(f"✅ Tua mensagem: {mensagem}", ephemeral=True)
+
+
 @arv.command(description="(Dono) Escolhe cargos, canal de logs e categoria das partidas")
 @app_commands.describe(cargo_adm="Cargo que manda em tudo no bot", cargo_mediador="Cargo que pode mediar as partidas",
                        canal_logs="Canal onde aparecem vitórias e derrotas", categoria_partidas="Categoria onde abrem as salas das partidas")
-async def config(i: discord.Interaction, taxa: str | None = None, cargo_adm: discord.Role | None = None, cargo_mediador: discord.Role | None = None,
+async def config(i: discord.Interaction, taxa: str | None = None, mensagem_pagamento: str | None = None, cargo_adm: discord.Role | None = None, cargo_mediador: discord.Role | None = None,
                  canal_logs: discord.TextChannel | None = None, categoria_partidas: discord.CategoryChannel | None = None):
     if not (isinstance(i.user, discord.Member) and i.user.guild_permissions.manage_guild):
         return await i.response.send_message("Só o dono do servidor (Gerenciar servidor).", ephemeral=True)
     g = i.guild_id
+    if mensagem_pagamento:
+        db.execute("INSERT OR REPLACE INTO cfg VALUES (?,?)", (f"recado_{g}", mensagem_pagamento.replace("\\n", "\n")))
     if taxa is not None:
         try: db.execute("INSERT OR REPLACE INTO cfg VALUES (?,?)", (f"taxa_{g}", str(round(float(taxa.replace("JC$", "").replace(",", ".")) * 100))))
         except ValueError: return await i.response.send_message("Taxa inválida. Ex.: 0,15", ephemeral=True)
@@ -541,6 +560,7 @@ async def config(i: discord.Interaction, taxa: str | None = None, cargo_adm: dis
     def mostra(k, tipo):
         v = cfg(f"{k}_{g}"); return (f"<@&{v}>" if tipo == "c" else f"<#{v}>") if v else "`não escolhido`"
     e = caixa("⚙️ Configuração do bot", "")
+    e.add_field(name="📝 Mensagem do pagamento", value=cfg(f"recado_{g}", "padrão"), inline=False)
     e.add_field(name="💼 Taxa por jogador", value=jc(int(cfg(f"taxa_{g}", "0") or 0)), inline=False)
     e.add_field(name="👑 Cargo ADM", value=mostra("cargo_adm", "c"), inline=True)
     e.add_field(name="🛡️ Cargo Mediador", value=mostra("cargo_mediador", "c"), inline=True)
