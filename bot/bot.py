@@ -452,6 +452,8 @@ class SelTicket(discord.ui.Select):
         for k in ("cargo_adm", "cargo_mediador"):
             r = g.get_role(int(cfg(f"{k}_{g.id}", "0") or 0))
             if r: perm[r] = discord.PermissionOverwrite(view_channel=True, send_messages=True)
+        sup = discord.utils.get(g.roles, name="🎧 Suporte")
+        if sup: perm[sup] = discord.PermissionOverwrite(view_channel=True, send_messages=True)
         cat = g.get_channel(int(cfg(f"cat_ticket_{g.id}", "0") or 0))
         canal = await g.create_text_channel(nome_canal, category=cat if isinstance(cat, discord.CategoryChannel) else None, overwrites=perm, topic=f"ticket:{i.user.id}")
         e = caixa(f"{emo} {nomeT}", f"Fala, {i.user.mention}! Explica aqui o que tu precisa que o suporte já te responde.")
@@ -497,9 +499,22 @@ async def setup(i: discord.Interaction):
     await i.response.send_message("⏳ Montando o servidor…", ephemeral=True)
     g = i.guild
     try:
-        adm = discord.utils.get(g.roles, name="ADM") or await g.create_role(name="ADM", colour=discord.Colour(0xFF3B3B), hoist=True)
-        med = discord.utils.get(g.roles, name="Mediador") or await g.create_role(name="Mediador", colour=discord.Colour(0xFF6A1F), hoist=True)
-        staff = {g.default_role: discord.PermissionOverwrite(view_channel=False), adm: discord.PermissionOverwrite(view_channel=True), med: discord.PermissionOverwrite(view_channel=True),
+        P = discord.Permissions
+        mod = P(manage_messages=True, kick_members=True, moderate_members=True, move_members=True, mute_members=True, deafen_members=True,
+                manage_nicknames=True, view_audit_log=True, mention_everyone=True, attach_files=True, embed_links=True, read_message_history=True)
+
+        async def cargo(nome, cor, perms):
+            r = discord.utils.get(g.roles, name=nome)
+            if r: return r
+            return await g.create_role(name=nome, colour=discord.Colour(cor), hoist=True, mentionable=True, permissions=perms)
+        # do mais alto pro mais baixo
+        adm = await cargo("👑 ADM", 0xFF2E2E, P(administrator=True))
+        med = await cargo("🛡️ Mediador", 0xFF6A1F, mod)
+        sup = await cargo("🎧 Suporte", 0x3D9BFF, P(manage_messages=True, moderate_members=True, attach_files=True, embed_links=True, read_message_history=True))
+        await cargo("🤝 Parceiro", 0x3DDC97, P(attach_files=True, embed_links=True, use_external_emojis=True))
+        await cargo("💎 VIP", 0xB98CFF, P(attach_files=True, embed_links=True, use_external_emojis=True, change_nickname=True))
+        await cargo("🎮 Jogador", 0xBFC6D4, P.none())
+        staff = {g.default_role: discord.PermissionOverwrite(view_channel=False), adm: discord.PermissionOverwrite(view_channel=True), med: discord.PermissionOverwrite(view_channel=True), sup: discord.PermissionOverwrite(view_channel=True),
                  g.me: discord.PermissionOverwrite(view_channel=True, send_messages=True, manage_channels=True)}
         so_ler = {g.default_role: discord.PermissionOverwrite(view_channel=True, send_messages=False), g.me: discord.PermissionOverwrite(view_channel=True, send_messages=True)}
 
@@ -527,9 +542,9 @@ async def setup(i: discord.Interaction):
         await abrir.send(embed=painel_ticket_embed(), view=PainelTicket())
     except discord.Forbidden:
         return await i.followup.send("❌ O bot precisa das permissões **Gerenciar canais** e **Gerenciar cargos**. Sobe o cargo do bot pro topo e tenta de novo.", ephemeral=True)
-    txt = (f"✅ **Pronto!** Criei:\n• Cargos {adm.mention} e {med.mention}\n• Filas: {' '.join(c.mention for c in filas.values())}\n"
+    txt = (f"✅ **Pronto!** Criei:\n• Cargos 👑 ADM, 🛡️ Mediador, 🎧 Suporte, 🤝 Parceiro, 💎 VIP e 🎮 Jogador\n• Filas: {' '.join(c.mention for c in filas.values())}\n"
            f"• Logs: {logs.mention} · Tickets: {abrir.mention}\n• Categorias de partidas e tickets\n\n"
-           "Agora só dá o cargo **ADM** e **Mediador** pra tua equipe.")
+           "Agora só dá os cargos pra tua equipe. ⚠️ O cargo do bot precisa ficar no topo.")
     await i.followup.send(embed=caixa("⚙️ Servidor montado", txt), ephemeral=True)
 
 
