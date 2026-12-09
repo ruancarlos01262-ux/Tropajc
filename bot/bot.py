@@ -566,16 +566,26 @@ async def setup(i: discord.Interaction):
         avisos = await canal("📢・avisos", c_info, so_ler)
         await canal("🏆・ranking", c_info, so_ler)
         await canal("📝・vagas", c_info, so_ler)
+        await canal("❄️・transmitir-tela", c_info, so_ler)
+        await canal("📊・feedback-adm", c_info)
+        await canal("🎰・lojinha", c_info, so_ler)
         await canal("💬・chat", c_info)
+        c_ev = await cat("eventos")
+        for n in ("🎁・1-vt-3-no-pix-22h", "🎁・2-vt-5-no-pix-20h", "🎁・2-vt-4-no-pix-14h", "🎁・1-vt-1-no-pix"):
+            await canal(n, c_ev, so_ler)
+        await canal("💰・evento-pagos", c_ev, so_ler)
         c_part = await cat("partidas", staff)
         c_tick = await cat("atendimento")
         abrir = await canal("📢・ticket", c_tick, so_ler)
+        for n in ("🎄・suporte", "🎄・reembolso", "🎄・receber-evento", "🎄・vaga-adm", "🎄・divulgação"):
+            await canal(n, c_tick, so_ler)
         c_tickets = await cat("tickets", staff)
         filas = {}
         for nomecat, suf in (("mob", "mobile"), ("misto", "misto"), ("emu", "emulador")):
             c = await cat(nomecat)
             for m in [k for k in MODOS if k.endswith(suf)]:
                 filas[m] = await canal(f"❄️・{m}", c, so_ler)
+        await canal("🏆・ranking-diario", c_info, so_ler)
         c_tel = await cat("telagem")
         await canal("🔎・regras-telagem", c_tel, so_ler)
         await canal("🕵️・blacklist", c_tel, so_ler)
