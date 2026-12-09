@@ -97,6 +97,7 @@ arv = app_commands.CommandTree(bot)
 async def on_ready():
     for v in VALORES:
         for mo in MODOS: bot.add_view(BotoesFila(v, mo))
+    bot.add_view(PainelTicket()); bot.add_view(FecharTicket())
     await arv.sync()
     print(f"Bot ligado como {bot.user}")
 
@@ -430,6 +431,106 @@ async def visual(i: discord.Interaction, banner_url: str | None = None, logo_url
         except ValueError: return await i.response.send_message("Cor inválida. Ex.: #FF6A1F", ephemeral=True)
     db.commit()
     await i.response.send_message(embed=caixa("✅ Visual atualizado", "Assim que vai ficar:").set_image(url=banner()), ephemeral=True)
+
+
+# ---------------- ticket ----------------
+TIPOS_TICKET = {"ajuda": ("🆘", "Pedir ajuda"), "duvida": ("❓", "Tirar dúvida"), "problema": ("⚠️", "Resolver um problema"), "parceria": ("🤝", "Fazer parceria")}
+
+
+class SelTicket(discord.ui.Select):
+    def __init__(self):
+        super().__init__(placeholder="Escolhe o tipo de atendimento", custom_id="jc_ticket",
+                         options=[discord.SelectOption(label=n, value=k, emoji=e) for k, (e, n) in TIPOS_TICKET.items()])
+
+    async def callback(self, i: discord.Interaction):
+        g = i.guild; tipo = self.values[0]; emo, nomeT = TIPOS_TICKET[tipo]
+        nome_canal = f"{emo}・{tipo}-{i.user.name}"[:90].lower()
+        if discord.utils.get(g.text_channels, topic=f"ticket:{i.user.id}"):
+            return await i.response.send_message("Tu já tem um ticket aberto.", ephemeral=True)
+        perm = {g.default_role: discord.PermissionOverwrite(view_channel=False), g.me: discord.PermissionOverwrite(view_channel=True, send_messages=True),
+                i.user: discord.PermissionOverwrite(view_channel=True, send_messages=True, attach_files=True)}
+        for k in ("cargo_adm", "cargo_mediador"):
+            r = g.get_role(int(cfg(f"{k}_{g.id}", "0") or 0))
+            if r: perm[r] = discord.PermissionOverwrite(view_channel=True, send_messages=True)
+        cat = g.get_channel(int(cfg(f"cat_ticket_{g.id}", "0") or 0))
+        canal = await g.create_text_channel(nome_canal, category=cat if isinstance(cat, discord.CategoryChannel) else None, overwrites=perm, topic=f"ticket:{i.user.id}")
+        e = caixa(f"{emo} {nomeT}", f"Fala, {i.user.mention}! Explica aqui o que tu precisa que o suporte já te responde.")
+        await canal.send(i.user.mention, embed=e, view=FecharTicket())
+        await i.response.send_message(f"✅ Ticket aberto: {canal.mention}", ephemeral=True)
+
+
+class PainelTicket(discord.ui.View):
+    def __init__(self):
+        super().__init__(timeout=None); self.add_item(SelTicket())
+
+
+class FecharTicket(discord.ui.View):
+    def __init__(self):
+        super().__init__(timeout=None)
+
+    @discord.ui.button(label="Fechar ticket", style=discord.ButtonStyle.danger, emoji="🔒", custom_id="jc_fechar_ticket")
+    async def fechar(self, i: discord.Interaction, _):
+        await i.response.send_message("🔒 Fechando o ticket em 5 segundos…")
+        await asyncio.sleep(5)
+        try: await i.channel.delete(reason="Ticket fechado")
+        except Exception: pass
+
+
+@arv.command(description="(ADM) Põe o painel de ticket neste canal")
+async def ticket(i: discord.Interaction):
+    if not eh_adm(i):
+        return await i.response.send_message("Só ADM.", ephemeral=True)
+    await i.response.send_message(embed=painel_ticket_embed(), view=PainelTicket())
+
+
+def painel_ticket_embed():
+    e = caixa("🎫 ATENDIMENTO", "Precisa de ajuda, tem dúvida, problema ou quer parceria?\nEscolhe a opção abaixo que abre um canal só teu com o suporte.")
+    e.set_image(url=banner())
+    return e
+
+
+# ---------------- setup automático ----------------
+@arv.command(description="(Dono) Cria todos os canais e cargos que o bot precisa, já configurado")
+async def setup(i: discord.Interaction):
+    if not (isinstance(i.user, discord.Member) and i.user.guild_permissions.manage_guild):
+        return await i.response.send_message("Só o dono do servidor (Gerenciar servidor).", ephemeral=True)
+    await i.response.send_message("⏳ Montando o servidor…", ephemeral=True)
+    g = i.guild
+    try:
+        adm = discord.utils.get(g.roles, name="ADM") or await g.create_role(name="ADM", colour=discord.Colour(0xFF3B3B), hoist=True)
+        med = discord.utils.get(g.roles, name="Mediador") or await g.create_role(name="Mediador", colour=discord.Colour(0xFF6A1F), hoist=True)
+        staff = {g.default_role: discord.PermissionOverwrite(view_channel=False), adm: discord.PermissionOverwrite(view_channel=True), med: discord.PermissionOverwrite(view_channel=True),
+                 g.me: discord.PermissionOverwrite(view_channel=True, send_messages=True, manage_channels=True)}
+        so_ler = {g.default_role: discord.PermissionOverwrite(view_channel=True, send_messages=False), g.me: discord.PermissionOverwrite(view_channel=True, send_messages=True)}
+
+        async def cat(nome, perm=None):
+            return discord.utils.get(g.categories, name=nome) or await g.create_category(nome, overwrites=perm or {})
+
+        async def canal(nome, c, perm=None):
+            return discord.utils.get(c.text_channels, name=nome) or await g.create_text_channel(nome, category=c, overwrites=perm or {})
+
+        c_filas = await cat("🎮 FILAS")
+        filas = {m: await canal(f"fila-{m}", c_filas, so_ler) for m in MODOS}
+        c_part = await cat("⚔️ PARTIDAS", staff)
+        c_staff = await cat("🛡️ STAFF", staff)
+        logs = await canal("logs-partidas", c_staff, staff)
+        c_tick = await cat("🎫 SUPORTE")
+        abrir = await canal("abrir-ticket", c_tick, so_ler)
+        c_tickets = await cat("🎫 TICKETS", staff)
+        for k, v in ((f"cargo_adm_{g.id}", adm.id), (f"cargo_mediador_{g.id}", med.id), (f"logs_{g.id}", logs.id),
+                     (f"categoria_{g.id}", c_part.id), (f"cat_ticket_{g.id}", c_tickets.id)):
+            db.execute("INSERT OR REPLACE INTO cfg VALUES (?,?)", (k, str(v)))
+        db.commit()
+        for m, ch in filas.items():
+            for v in VALORES:
+                MSGS[(v, m)] = await ch.send(embed=embed_fila(v, m), view=BotoesFila(v, m))
+        await abrir.send(embed=painel_ticket_embed(), view=PainelTicket())
+    except discord.Forbidden:
+        return await i.followup.send("❌ O bot precisa das permissões **Gerenciar canais** e **Gerenciar cargos**. Sobe o cargo do bot pro topo e tenta de novo.", ephemeral=True)
+    txt = (f"✅ **Pronto!** Criei:\n• Cargos {adm.mention} e {med.mention}\n• Filas: {' '.join(c.mention for c in filas.values())}\n"
+           f"• Logs: {logs.mention} · Tickets: {abrir.mention}\n• Categorias de partidas e tickets\n\n"
+           "Agora só dá o cargo **ADM** e **Mediador** pra tua equipe.")
+    await i.followup.send(embed=caixa("⚙️ Servidor montado", txt), ephemeral=True)
 
 
 # ---------------- loja (só cargos do Discord) ----------------
