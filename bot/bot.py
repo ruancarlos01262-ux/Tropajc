@@ -358,6 +358,19 @@ class Mediador(discord.ui.View):
         try: await i.channel.delete(reason="Partida encerrada")
         except Exception: pass
 
+    @discord.ui.button(label="Chamar SS", style=discord.ButtonStyle.secondary, emoji="🔎", row=0)
+    async def chamar_ss(self, i: discord.Interaction, _):
+        if not eh_mediador(i):
+            return await i.response.send_message("Só mediador/ADM chama o SS.", ephemeral=True)
+        g = i.guild
+        ch = g.get_channel(int(cfg(f"chamados_ss_{g.id}", "0") or 0))
+        if not ch:
+            return await i.response.send_message("Não tem canal de SS. Roda o /setup.", ephemeral=True)
+        cargo_ss = g.get_role(int(cfg(f"cargo_ss_{g.id}", "0") or 0))
+        e = caixa("🔎 PEDIDO DE ANÁLISE", f"Partida **#{self.pid}** em {i.channel.mention}\nPedido por {i.user.mention}\n\nQuem aceitar entra na sala pra analisar os jogadores.")
+        await ch.send(cargo_ss.mention if cargo_ss else "", embed=e, view=AceitarSS(i.channel.id, self.pid))
+        await i.response.send_message("🔎 SS chamado! Aguarda um analista aceitar.")
+
     @discord.ui.button(label="Time 1 venceu", style=discord.ButtonStyle.primary, emoji="🔵", row=1)
     async def v1(self, i, _): await self.fechar(i, self.t1)
 
@@ -366,6 +379,23 @@ class Mediador(discord.ui.View):
 
     @discord.ui.button(label="Cancelar", style=discord.ButtonStyle.secondary, emoji="✖️", row=1)
     async def cancelar(self, i, _): await self.fechar(i, None)
+
+
+class AceitarSS(discord.ui.View):
+    def __init__(self, canal_id, pid):
+        super().__init__(timeout=None); self.canal_id, self.pid = canal_id, pid
+
+    @discord.ui.button(label="Aceitar análise", style=discord.ButtonStyle.success, emoji="✅")
+    async def aceitar(self, i: discord.Interaction, b):
+        if not cargo_ok(i.user, "ss", "dirss", "adm"):
+            return await i.response.send_message("Só SS.", ephemeral=True)
+        sala = i.guild.get_channel(self.canal_id)
+        if not sala:
+            return await i.response.send_message("Essa partida já acabou.", ephemeral=True)
+        await sala.set_permissions(i.user, view_channel=True, send_messages=True, attach_files=True)
+        b.disabled = True; b.label = f"Aceito por {i.user.display_name}"
+        await i.response.edit_message(view=self)
+        await sala.send(embed=caixa("🔎 SS NA SALA", f"{i.user.mention} vai analisar os jogadores. Segue o que ele pedir."))
 
 
 @arv.command(description="(ADM) Cria as filas de um modo neste canal (uma por valor)")
@@ -453,6 +483,8 @@ class SelTicket(discord.ui.Select):
             r = g.get_role(int(cfg(f"{k}_{g.id}", "0") or 0))
             if r: perm[r] = discord.PermissionOverwrite(view_channel=True, send_messages=True)
         sup = discord.utils.get(g.roles, name="🎧 Suporte")
+        dn = discord.utils.get(g.roles, name="👑 Dono")
+        if dn: perm[dn] = discord.PermissionOverwrite(view_channel=True, send_messages=True)
         if sup: perm[sup] = discord.PermissionOverwrite(view_channel=True, send_messages=True)
         cat = g.get_channel(int(cfg(f"cat_ticket_{g.id}", "0") or 0))
         canal = await g.create_text_channel(nome_canal, category=cat if isinstance(cat, discord.CategoryChannel) else None, overwrites=perm, topic=f"ticket:{i.user.id}")
@@ -508,13 +540,15 @@ async def setup(i: discord.Interaction):
             if r: return r
             return await g.create_role(name=nome, colour=discord.Colour(cor), hoist=True, mentionable=True, permissions=perms)
         # do mais alto pro mais baixo
-        adm = await cargo("👑 ADM", 0xFF2E2E, P(administrator=True))
-        med = await cargo("🛡️ Mediador", 0xFF6A1F, mod)
+        dono = await cargo("👑 Dono", 0xFFD34E, P(administrator=True))
+        await cargo("💼 Gerente", 0xFF2E2E, P(administrator=True))
+        dirss = await cargo("🕵️ Diretor SS", 0x9B5CFF, mod)
+        ss = await cargo("🔎 SS", 0xB98CFF, P(moderate_members=True, attach_files=True, embed_links=True, read_message_history=True, move_members=True))
+        adm = await cargo("🛡️ ADM", 0xFF6A1F, mod | P(manage_channels=True, manage_roles=True))
+        med = await cargo("⚖️ Mediador", 0xFFA43A, mod)
         sup = await cargo("🎧 Suporte", 0x3D9BFF, P(manage_messages=True, moderate_members=True, attach_files=True, embed_links=True, read_message_history=True))
-        await cargo("🤝 Parceiro", 0x3DDC97, P(attach_files=True, embed_links=True, use_external_emojis=True))
-        await cargo("💎 VIP", 0xB98CFF, P(attach_files=True, embed_links=True, use_external_emojis=True, change_nickname=True))
         await cargo("🎮 Jogador", 0xBFC6D4, P.none())
-        staff = {g.default_role: discord.PermissionOverwrite(view_channel=False), adm: discord.PermissionOverwrite(view_channel=True), med: discord.PermissionOverwrite(view_channel=True), sup: discord.PermissionOverwrite(view_channel=True),
+        staff = {g.default_role: discord.PermissionOverwrite(view_channel=False), adm: discord.PermissionOverwrite(view_channel=True), med: discord.PermissionOverwrite(view_channel=True), sup: discord.PermissionOverwrite(view_channel=True), dono: discord.PermissionOverwrite(view_channel=True), dirss: discord.PermissionOverwrite(view_channel=True),
                  g.me: discord.PermissionOverwrite(view_channel=True, send_messages=True, manage_channels=True)}
         so_ler = {g.default_role: discord.PermissionOverwrite(view_channel=True, send_messages=False), g.me: discord.PermissionOverwrite(view_channel=True, send_messages=True)}
 
@@ -529,11 +563,15 @@ async def setup(i: discord.Interaction):
         c_part = await cat("⚔️ PARTIDAS", staff)
         c_staff = await cat("🛡️ STAFF", staff)
         logs = await canal("logs-partidas", c_staff, staff)
+        so_ss = {g.default_role: discord.PermissionOverwrite(view_channel=False), ss: discord.PermissionOverwrite(view_channel=True), dirss: discord.PermissionOverwrite(view_channel=True),
+                 dono: discord.PermissionOverwrite(view_channel=True), g.me: discord.PermissionOverwrite(view_channel=True, send_messages=True)}
+        chss = await canal("chamados-ss", c_staff, so_ss)
         c_tick = await cat("🎫 SUPORTE")
         abrir = await canal("abrir-ticket", c_tick, so_ler)
         c_tickets = await cat("🎫 TICKETS", staff)
         for k, v in ((f"cargo_adm_{g.id}", adm.id), (f"cargo_mediador_{g.id}", med.id), (f"logs_{g.id}", logs.id),
-                     (f"categoria_{g.id}", c_part.id), (f"cat_ticket_{g.id}", c_tickets.id)):
+                     (f"categoria_{g.id}", c_part.id), (f"cat_ticket_{g.id}", c_tickets.id),
+                     (f"cargo_ss_{g.id}", ss.id), (f"cargo_dirss_{g.id}", dirss.id), (f"chamados_ss_{g.id}", chss.id)):
             db.execute("INSERT OR REPLACE INTO cfg VALUES (?,?)", (k, str(v)))
         db.commit()
         for m, ch in filas.items():
@@ -542,7 +580,7 @@ async def setup(i: discord.Interaction):
         await abrir.send(embed=painel_ticket_embed(), view=PainelTicket())
     except discord.Forbidden:
         return await i.followup.send("❌ O bot precisa das permissões **Gerenciar canais** e **Gerenciar cargos**. Sobe o cargo do bot pro topo e tenta de novo.", ephemeral=True)
-    txt = (f"✅ **Pronto!** Criei:\n• Cargos 👑 ADM, 🛡️ Mediador, 🎧 Suporte, 🤝 Parceiro, 💎 VIP e 🎮 Jogador\n• Filas: {' '.join(c.mention for c in filas.values())}\n"
+    txt = (f"✅ **Pronto!** Criei:\n• Cargos 👑 Dono, 💼 Gerente, 🕵️ Diretor SS, 🔎 SS, 🛡️ ADM, ⚖️ Mediador, 🎧 Suporte e 🎮 Jogador\n• Canal {chss.mention} (só SS)\n• Filas: {' '.join(c.mention for c in filas.values())}\n"
            f"• Logs: {logs.mention} · Tickets: {abrir.mention}\n• Categorias de partidas e tickets\n\n"
            "Agora só dá os cargos pra tua equipe. ⚠️ O cargo do bot precisa ficar no topo.")
     await i.followup.send(embed=caixa("⚙️ Servidor montado", txt), ephemeral=True)
