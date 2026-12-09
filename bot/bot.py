@@ -336,8 +336,8 @@ async def painel(i: discord.Interaction):
     txt = ("Escolhe o **modo** e o **valor** e toca em **Entrar na fila**.\n"
            "Quando a fila fecha, abre uma sala só pra vocês com o mediador.\n\n"
            "💵 Tudo em **JC$**, o dinheiro da Tropa: ganha no /diario, nos códigos dos vídeos e nos eventos. Não se compra e não vira dinheiro de verdade.")
-    await i.channel.send(embed=caixa("🎮 FILAS DA TROPA JC", txt), view=Painel())
-    await i.response.send_message("✅ Painel colocado.", ephemeral=True)
+    # resposta direta do comando: funciona mesmo se o bot não tiver permissão de escrever no canal
+    await i.response.send_message(embed=caixa("🎮 FILAS DA TROPA JC", txt), view=Painel())
 
 
 # ---------------- loja (só cargos do Discord) ----------------
