@@ -116,6 +116,12 @@ async def on_ready():
         for mo in MODOS: bot.add_view(BotoesFila(v, mo))
     bot.add_view(PainelTicket()); bot.add_view(FecharTicket())
     if not getattr(bot, "_auto", False): bot._auto = True; bot.loop.create_task(laco_auto())
+    if not cfg("avatar_ok") and bot.user.avatar is None:
+        try:
+            import urllib.request
+            await bot.user.edit(avatar=urllib.request.urlopen(logo(), timeout=15).read())
+            db.execute("INSERT OR REPLACE INTO cfg VALUES ('avatar_ok','1')"); db.commit()
+        except Exception as e: print("Não troquei a foto do bot:", e)
     await arv.sync()
     print(f"Bot ligado como {bot.user}")
 
@@ -714,10 +720,17 @@ async def setup(i: discord.Interaction):
         mod = P(manage_messages=True, kick_members=True, moderate_members=True, move_members=True, mute_members=True, deafen_members=True,
                 manage_nicknames=True, view_audit_log=True, mention_everyone=True, attach_files=True, embed_links=True, read_message_history=True)
 
+        faltou = []
+
         async def cargo(nome, cor, perms):
             r = discord.utils.get(g.roles, name=nome)
             if r: return r
-            return await g.create_role(name=nome, colour=discord.Colour(cor), hoist=True, mentionable=True, permissions=perms)
+            try:
+                return await g.create_role(name=nome, colour=discord.Colour(cor), hoist=True, mentionable=True, permissions=perms)
+            except discord.Forbidden:
+                # bot sem Administrador: cria o cargo sem as permissões fortes (o dono põe depois)
+                faltou.append(nome)
+                return await g.create_role(name=nome, colour=discord.Colour(cor), hoist=True, mentionable=True)
         # do mais alto pro mais baixo
         dono = await cargo("👑 Dono", 0xFFD34E, P(administrator=True))
         await cargo("💼 Gerente", 0xFF2E2E, P(administrator=True))
@@ -794,7 +807,8 @@ async def setup(i: discord.Interaction):
         return await i.followup.send("❌ O bot precisa das permissões **Gerenciar canais** e **Gerenciar cargos**. Sobe o cargo do bot pro topo e tenta de novo.", ephemeral=True)
     txt = (f"✅ **Pronto!** Criei:\n• Cargos 👑 Dono, 💼 Gerente, 🕵️ Diretor SS, 🔎 SS, 🛡️ ADM, ⚖️ Mediador, 🎧 Suporte e 🎮 Jogador\n• Canal {chss.mention} (só SS)\n• Filas: {' '.join(c.mention for c in filas.values())}\n"
            f"• Logs: {logs.mention} · Tickets: {abrir.mention}\n• Categorias de partidas e tickets\n\n"
-           "Agora só dá os cargos pra tua equipe. ⚠️ O cargo do bot precisa ficar no topo.")
+           "Agora só dá os cargos pra tua equipe. ⚠️ O cargo do bot precisa ficar no topo."
+           + (f"\n\n⚠️ Sem permissão de Administrador, criei sem as permissões fortes: {', '.join(faltou)}. Coloca elas na mão ou dá Administrador pro bot e roda de novo." if faltou else ""))
     await i.followup.send(embed=caixa("⚙️ Servidor montado", txt), ephemeral=True)
 
 
