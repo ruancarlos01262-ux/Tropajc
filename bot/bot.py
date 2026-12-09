@@ -350,7 +350,7 @@ class Mediador(discord.ui.View):
         self.stop()
         await i.response.edit_message(view=None)
         await i.channel.send(embed=caixa(f"Partida #{self.pid} encerrada", txt + "\nEsse canal apaga em 2 minutos."))
-        log = i.guild.get_channel(int(cfg(f"logs_{i.guild.id}", "0"))) or discord.utils.get(i.guild.text_channels, name="logs-partidas")
+        log = i.guild.get_channel(int(cfg(f"logs_{i.guild.id}", "0"))) or discord.utils.get(i.guild.text_channels, name="📋┃logs-partidas")
         if log:
             try: await log.send(embed=caixa(f"📋 Partida #{self.pid}", txt + f"\nMediador: {i.user.mention}"))
             except Exception: pass
@@ -474,7 +474,7 @@ class SelTicket(discord.ui.Select):
 
     async def callback(self, i: discord.Interaction):
         g = i.guild; tipo = self.values[0]; emo, nomeT = TIPOS_TICKET[tipo]
-        nome_canal = f"{emo}・{tipo}-{i.user.name}"[:90].lower()
+        nome_canal = f"{emo}┃{tipo}-{i.user.name}"[:90].lower()
         if discord.utils.get(g.text_channels, topic=f"ticket:{i.user.id}"):
             return await i.response.send_message("Tu já tem um ticket aberto.", ephemeral=True)
         perm = {g.default_role: discord.PermissionOverwrite(view_channel=False), g.me: discord.PermissionOverwrite(view_channel=True, send_messages=True),
@@ -558,17 +558,34 @@ async def setup(i: discord.Interaction):
         async def canal(nome, c, perm=None):
             return discord.utils.get(c.text_channels, name=nome) or await g.create_text_channel(nome, category=c, overwrites=perm or {})
 
-        c_filas = await cat("🎮 FILAS")
-        filas = {m: await canal(f"fila-{m}", c_filas, so_ler) for m in MODOS}
-        c_part = await cat("⚔️ PARTIDAS", staff)
-        c_staff = await cat("🛡️ STAFF", staff)
-        logs = await canal("logs-partidas", c_staff, staff)
+        voz = {g.default_role: discord.PermissionOverwrite(view_channel=True, connect=True)}
+        # ordem organizada, padrão de servidor de org: emoji + barrinha
+        c_info = await cat("╭─ 📌 INFORMAÇÕES")
+        regras = await canal("📜┃regras", c_info, so_ler)
+        avisos = await canal("📢┃avisos", c_info, so_ler)
+        await canal("🏆┃ranking", c_info, so_ler)
+        c_com = await cat("╭─ 💬 COMUNIDADE")
+        await canal("💬┃chat-geral", c_com)
+        await canal("📸┃prints", c_com)
+        c_filas = await cat("╭─ 🎮 FILAS")
+        filas = {m: await canal(f"🎮┃fila-{m}", c_filas, so_ler) for m in MODOS}
+        c_part = await cat("╭─ ⚔️ PARTIDAS", staff)
+        c_tick = await cat("╭─ 🎫 SUPORTE")
+        abrir = await canal("🎫┃abrir-ticket", c_tick, so_ler)
+        c_tickets = await cat("╭─ 📂 TICKETS", staff)
+        c_staff = await cat("╭─ 🛡️ STAFF", staff)
+        await canal("💼┃chat-staff", c_staff, staff)
+        logs = await canal("📋┃logs-partidas", c_staff, staff)
         so_ss = {g.default_role: discord.PermissionOverwrite(view_channel=False), ss: discord.PermissionOverwrite(view_channel=True), dirss: discord.PermissionOverwrite(view_channel=True),
                  dono: discord.PermissionOverwrite(view_channel=True), g.me: discord.PermissionOverwrite(view_channel=True, send_messages=True)}
-        chss = await canal("chamados-ss", c_staff, so_ss)
-        c_tick = await cat("🎫 SUPORTE")
-        abrir = await canal("abrir-ticket", c_tick, so_ler)
-        c_tickets = await cat("🎫 TICKETS", staff)
+        chss = await canal("🔎┃chamados-ss", c_staff, so_ss)
+        c_voz = await cat("╭─ 🔊 VOZ")
+        for n in ("🔊┃Geral", "🎮┃Partida 1", "🎮┃Partida 2", "🎮┃Partida 3"):
+            if not discord.utils.get(c_voz.voice_channels, name=n): await g.create_voice_channel(n, category=c_voz, overwrites=voz)
+        if not [m async for m in regras.history(limit=1)]:
+            r = caixa("📜 REGRAS DA TROPA", "**1.** Respeita todo mundo.\n**2.** Proibido hack, mod ou qualquer vantagem ilegal: o SS analisa.\n"
+                      "**3.** Na partida, obedece o mediador.\n**4.** Print do resultado no canal da partida.\n**5.** Quem sair da partida perde.\n**6.** Dúvida? Abre ticket.")
+            r.set_image(url=banner()); await regras.send(embed=r)
         for k, v in ((f"cargo_adm_{g.id}", adm.id), (f"cargo_mediador_{g.id}", med.id), (f"logs_{g.id}", logs.id),
                      (f"categoria_{g.id}", c_part.id), (f"cat_ticket_{g.id}", c_tickets.id),
                      (f"cargo_ss_{g.id}", ss.id), (f"cargo_dirss_{g.id}", dirss.id), (f"chamados_ss_{g.id}", chss.id)):
