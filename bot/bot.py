@@ -59,7 +59,8 @@ arv = app_commands.CommandTree(bot)
 
 @bot.event
 async def on_ready():
-    bot.add_view(Painel())
+    for v in VALORES:
+        for mo in MODOS: bot.add_view(BotoesFila(v, mo))
     await arv.sync()
     print(f"Bot ligado como {bot.user}")
 
@@ -200,109 +201,136 @@ async def entregar(i: discord.Interaction, partida: int, sala_id: str, senha: st
 
 
 
-# ---------------- painel de filas com botões (estilo bot de sala) ----------------
-# fila em memória: (valor, modo) -> lista de ids
-FILAS: dict[tuple[int, str], list[int]] = {}
+# ---------------- filas estilo bot de sala (1 painel por valor, lista ao vivo, gelo, mediador) ----------------
+import asyncio
+# (valor, modo, gelo) -> lista de ids ; mensagens do painel pra atualizar a lista ao vivo
+FILAS: dict[tuple[int, str, str], list[int]] = {}
+MSGS: dict[tuple[int, str], discord.Message] = {}
+GELOS = {"normal": "🧊 Gelo Normal", "infinito": "♾️ Gelo Infinito"}
 
 
-class Painel(discord.ui.View):
-    """Painel fixo: escolhe o modo e o valor (em JC$) e entra na fila. Sem digitar nada."""
-    def __init__(self):
-        super().__init__(timeout=None)
-        self.add_item(SelModo())
-        self.add_item(SelValor())
-
-    @discord.ui.button(label="Entrar na fila", style=discord.ButtonStyle.success, custom_id="jc_entrar", row=2)
-    async def entrar(self, i: discord.Interaction, _):
-        esc = ESCOLHA.get(i.user.id, ("1v1", VALORES[0]))
-        await entrar_fila(i, esc[0], esc[1])
-
-    @discord.ui.button(label="Sair da fila", style=discord.ButtonStyle.secondary, custom_id="jc_sair", row=2)
-    async def sair(self, i: discord.Interaction, _):
-        for k, l in FILAS.items():
-            if i.user.id in l:
-                l.remove(i.user.id); somar(i.user.id, k[0])
-        await i.response.send_message("Saiu da fila (o valor voltou pro teu saldo).", ephemeral=True)
-
-    @discord.ui.button(label="Meu saldo", style=discord.ButtonStyle.primary, custom_id="jc_saldo", row=2)
-    async def meu_saldo(self, i: discord.Interaction, _):
-        m, v, d, _ = jog(i.user.id)
-        await i.response.send_message(f"💵 **{jc(m)}** · {v} vitórias · {d} derrotas", ephemeral=True)
+def embed_fila(valor, modo):
+    e = discord.Embed(title=f"🎮 {modo.upper()} · {jc(valor)}", color=COR)
+    e.add_field(name="💰 Valor", value=jc(valor), inline=True)
+    e.add_field(name="🏆 Prêmio", value=jc(valor * MODOS[modo]), inline=True)
+    e.add_field(name="⚔️ Modo", value=modo, inline=True)
+    for g, nome in GELOS.items():
+        l = FILAS.get((valor, modo, g), [])
+        e.add_field(name=f"{nome} ({len(l)}/{MODOS[modo]})", value=" ".join(f"<@{u}>" for u in l) or "Ninguém na fila", inline=False)
+    e.set_footer(text="Tropa JC · JC$ é dinheiro da Tropa, não é dinheiro de verdade")
+    return e
 
 
-ESCOLHA: dict[int, tuple[str, int]] = {}
+async def atualizar(valor, modo):
+    m = MSGS.get((valor, modo))
+    if m:
+        try: await m.edit(embed=embed_fila(valor, modo))
+        except Exception: pass
 
 
-class SelModo(discord.ui.Select):
-    def __init__(self):
-        super().__init__(placeholder="Modo: 1v1, 2v2 ou 4v4", custom_id="jc_modo", row=0,
-                         options=[discord.SelectOption(label=m, value=m) for m in MODOS])
+class BotoesFila(discord.ui.View):
+    def __init__(self, valor, modo):
+        super().__init__(timeout=None); self.valor, self.modo = valor, modo
+        for g, nome in GELOS.items():
+            b = discord.ui.Button(label=nome, style=discord.ButtonStyle.primary if g == "normal" else discord.ButtonStyle.success, custom_id=f"jc_{modo}_{valor}_{g}")
+            b.callback = self.fazer_entrar(g); self.add_item(b)
+        s = discord.ui.Button(label="Sair", style=discord.ButtonStyle.danger, custom_id=f"jc_{modo}_{valor}_sair")
+        s.callback = self.sair; self.add_item(s)
 
-    async def callback(self, i: discord.Interaction):
-        v = ESCOLHA.get(i.user.id, ("1v1", VALORES[0]))[1]
-        ESCOLHA[i.user.id] = (self.values[0], v)
-        await i.response.send_message(f"Modo **{self.values[0]}** · valor **{jc(v)}**. Toca em *Entrar na fila*.", ephemeral=True)
+    def fazer_entrar(self, gelo):
+        async def cb(i: discord.Interaction):
+            await entrar_fila(i, self.modo, self.valor, gelo)
+        return cb
+
+    async def sair(self, i: discord.Interaction):
+        saiu = False
+        for g in GELOS:
+            l = FILAS.get((self.valor, self.modo, g), [])
+            if i.user.id in l: l.remove(i.user.id); somar(i.user.id, self.valor); saiu = True
+        await i.response.send_message("Saiu da fila, o valor voltou pro teu saldo." if saiu else "Tu não tá nessa fila.", ephemeral=True)
+        await atualizar(self.valor, self.modo)
 
 
-class SelValor(discord.ui.Select):
-    def __init__(self):
-        super().__init__(placeholder="Valor da partida (JC$)", custom_id="jc_valor", row=1,
-                         options=[discord.SelectOption(label=jc(v), value=str(v)) for v in VALORES])
-
-    async def callback(self, i: discord.Interaction):
-        m = ESCOLHA.get(i.user.id, ("1v1", VALORES[0]))[0]
-        ESCOLHA[i.user.id] = (m, int(self.values[0]))
-        await i.response.send_message(f"Modo **{m}** · valor **{jc(int(self.values[0]))}**. Toca em *Entrar na fila*.", ephemeral=True)
-
-
-async def entrar_fila(i: discord.Interaction, modo: str, valor: int):
-    l = FILAS.setdefault((valor, modo), [])
-    if i.user.id in l:
-        return await i.response.send_message("Tu já tá nessa fila.", ephemeral=True)
+async def entrar_fila(i: discord.Interaction, modo: str, valor: int, gelo: str):
+    if any(i.user.id in l for l in FILAS.values()):
+        return await i.response.send_message("Tu já tá numa fila. Sai dela primeiro.", ephemeral=True)
     if jog(i.user.id)[0] < valor:
-        return await i.response.send_message(f"Saldo insuficiente. Tu tem {jc(jog(i.user.id)[0])}.", ephemeral=True)
+        return await i.response.send_message(f"Saldo insuficiente. Tu tem {jc(jog(i.user.id)[0])}. Pega no /diario!", ephemeral=True)
+    l = FILAS.setdefault((valor, modo, gelo), [])
     somar(i.user.id, -valor); l.append(i.user.id)
     precisa = MODOS[modo]
     if len(l) < precisa:
-        return await i.response.send_message(f"✅ Entrou na fila **{modo} · {jc(valor)}** ({len(l)}/{precisa}).", ephemeral=True)
+        await i.response.send_message(f"✅ Tu entrou na fila **{modo} · {jc(valor)} · {GELOS[gelo]}**.", ephemeral=True)
+        return await atualizar(valor, modo)
     jogadores = l[:precisa]; del l[:precisa]
     random.shuffle(jogadores)
-    await i.response.send_message("✅ Fila fechou! Abrindo tua sala…", ephemeral=True)
-    await abrir_sala(i.guild, modo, valor, jogadores)
+    await i.response.send_message("✅ Fila fechou! Abrindo a sala…", ephemeral=True)
+    await atualizar(valor, modo)
+    await abrir_sala(i.guild, modo, valor, gelo, jogadores)
 
 
-async def abrir_sala(guild: discord.Guild, modo: str, valor: int, jogadores: list[int]):
+async def abrir_sala(guild: discord.Guild, modo, valor, gelo, jogadores):
     c = db.execute("INSERT INTO partida (modo, jogadores, canal, estado, em) VALUES (?,?,?,?,?)",
-                   (f"{modo}|{valor}", ",".join(map(str, jogadores)), 0, "aberta", time.time())); db.commit()
+                   (f"{modo}|{valor}|{gelo}", ",".join(map(str, jogadores)), 0, "aberta", time.time())); db.commit()
     pid = c.lastrowid
-    perm = {guild.default_role: discord.PermissionOverwrite(view_channel=False), guild.me: discord.PermissionOverwrite(view_channel=True, send_messages=True)}
+    perm = {guild.default_role: discord.PermissionOverwrite(view_channel=False), guild.me: discord.PermissionOverwrite(view_channel=True, send_messages=True, manage_channels=True)}
     for r in guild.roles:
         if r.permissions.manage_guild or r.name.upper() in ("ADM", "ADMIN", "SUPORTE", "MEDIADOR"):
             perm[r] = discord.PermissionOverwrite(view_channel=True, send_messages=True)
     for u in jogadores:
         m = guild.get_member(u) or await guild.fetch_member(u)
         perm[m] = discord.PermissionOverwrite(view_channel=True, send_messages=True)
-    canal = await guild.create_text_channel(f"partida-{pid}-{modo}", overwrites=perm, reason="Sala Tropa JC")
+    cat = discord.utils.get(guild.categories, name="PARTIDAS") or await guild.create_category("PARTIDAS")
+    canal = await guild.create_text_channel(f"🎮・{modo}-{valor // 100}jc-{pid}", category=cat, overwrites=perm, reason="Sala Tropa JC")
     db.execute("UPDATE partida SET canal=? WHERE id=?", (canal.id, pid)); db.commit()
     metade = len(jogadores) // 2
     t1, t2 = jogadores[:metade], jogadores[metade:]
-    txt = (f"**Valor:** {jc(valor)} cada · **Prêmio:** {jc(valor * len(jogadores))} pro time vencedor\n\n"
-           f"🔵 **Time 1:** {' '.join(f'<@{u}>' for u in t1)}\n🔴 **Time 2:** {' '.join(f'<@{u}>' for u in t2)}\n\n"
-           "Mediador: cria a sala, manda o ID e a senha aqui e, no fim, aperta quem ganhou.")
-    await canal.send(" ".join(f"<@{u}>" for u in jogadores), embed=caixa(f"🎮 Partida #{pid} · {modo}", txt), view=Mediador(pid, t1, t2, valor))
+    e = discord.Embed(title=f"🎮 PARTIDA #{pid}", color=COR, description="⏳ **Aguardando um mediador assumir.**")
+    e.add_field(name="⚔️ Modo", value=modo, inline=True); e.add_field(name="🧊 Gelo", value=GELOS[gelo], inline=True)
+    e.add_field(name="💰 Valor", value=f"{jc(valor)} cada", inline=True)
+    e.add_field(name="🔵 Time 1", value=" ".join(f"<@{u}>" for u in t1), inline=False)
+    e.add_field(name="🔴 Time 2", value=" ".join(f"<@{u}>" for u in t2), inline=False)
+    e.add_field(name="🏆 Prêmio", value=jc(valor * len(jogadores)), inline=False)
+    e.set_footer(text="Regras: respeita o mediador · print do resultado aqui no canal · quem sair perde")
+    await canal.send(" ".join(f"<@{u}>" for u in jogadores), embed=e, view=Mediador(pid, t1, t2, valor))
+
+
+class ModalSala(discord.ui.Modal, title="Mandar a sala"):
+    sala = discord.ui.TextInput(label="ID da sala", max_length=20)
+    senha = discord.ui.TextInput(label="Senha", max_length=20)
+
+    async def on_submit(self, i: discord.Interaction):
+        e = discord.Embed(title="🎮 SALA CRIADA", color=0x3DDC97)
+        e.add_field(name="🆔 ID", value=f"`{self.sala.value}`", inline=True); e.add_field(name="🔑 Senha", value=f"`{self.senha.value}`", inline=True)
+        e.set_footer(text="Entrem e boa partida! 🔥")
+        await i.response.send_message(embed=e)
 
 
 class Mediador(discord.ui.View):
     def __init__(self, pid, t1, t2, valor):
-        super().__init__(timeout=None); self.pid, self.t1, self.t2, self.valor = pid, t1, t2, valor
+        super().__init__(timeout=None); self.pid, self.t1, self.t2, self.valor = pid, t1, t2, valor; self.med = None
 
-    async def fechar(self, i: discord.Interaction, ganhou: list[int] | None):
+    @discord.ui.button(label="Assumir (mediador)", style=discord.ButtonStyle.secondary, emoji="🛡️", row=0)
+    async def assumir(self, i: discord.Interaction, b):
+        if not eh_adm(i):
+            return await i.response.send_message("Só mediador/ADM.", ephemeral=True)
+        self.med = i.user.id; b.disabled = True; b.label = f"Mediador: {i.user.display_name}"
+        e = i.message.embeds[0]; e.description = f"🛡️ **Mediador:** {i.user.mention}\nEle vai mandar a sala aqui."
+        await i.response.edit_message(embed=e, view=self)
+
+    @discord.ui.button(label="Mandar sala", style=discord.ButtonStyle.primary, emoji="🔑", row=0)
+    async def mandar(self, i: discord.Interaction, _):
+        if not eh_adm(i):
+            return await i.response.send_message("Só mediador/ADM.", ephemeral=True)
+        await i.response.send_modal(ModalSala())
+
+    async def fechar(self, i: discord.Interaction, ganhou):
         if not eh_adm(i):
             return await i.response.send_message("Só o mediador (ADM).", ephemeral=True)
         if db.execute("SELECT estado FROM partida WHERE id=?", (self.pid,)).fetchone()[0] != "aberta":
             return await i.response.send_message("Essa partida já foi fechada.", ephemeral=True)
         todos = self.t1 + self.t2
-        if ganhou is None:   # cancelada: devolve
+        if ganhou is None:
             for u in todos: somar(u, self.valor)
             txt = "❌ Partida cancelada. O valor voltou pra todo mundo."
         else:
@@ -315,29 +343,45 @@ class Mediador(discord.ui.View):
         self.stop()
         await i.response.edit_message(view=None)
         await i.channel.send(embed=caixa(f"Partida #{self.pid} encerrada", txt + "\nEsse canal apaga em 2 minutos."))
-        import asyncio; await asyncio.sleep(120)
+        log = discord.utils.get(i.guild.text_channels, name="logs-partidas")
+        if log:
+            try: await log.send(embed=caixa(f"📋 Partida #{self.pid}", txt + f"\nMediador: {i.user.mention}"))
+            except Exception: pass
+        await asyncio.sleep(120)
         try: await i.channel.delete(reason="Partida encerrada")
         except Exception: pass
 
-    @discord.ui.button(label="Time 1 venceu", style=discord.ButtonStyle.primary)
+    @discord.ui.button(label="Time 1 venceu", style=discord.ButtonStyle.primary, emoji="🔵", row=1)
     async def v1(self, i, _): await self.fechar(i, self.t1)
 
-    @discord.ui.button(label="Time 2 venceu", style=discord.ButtonStyle.danger)
+    @discord.ui.button(label="Time 2 venceu", style=discord.ButtonStyle.danger, emoji="🔴", row=1)
     async def v2(self, i, _): await self.fechar(i, self.t2)
 
-    @discord.ui.button(label="Cancelar", style=discord.ButtonStyle.secondary)
+    @discord.ui.button(label="Cancelar", style=discord.ButtonStyle.secondary, emoji="✖️", row=1)
     async def cancelar(self, i, _): await self.fechar(i, None)
 
 
-@arv.command(description="(ADM) Põe o painel de filas neste canal")
-async def painel(i: discord.Interaction):
+@arv.command(description="(ADM) Cria as filas de um modo neste canal (uma por valor)")
+@app_commands.choices(modo=[app_commands.Choice(name=m, value=m) for m in MODOS])
+async def painel(i: discord.Interaction, modo: app_commands.Choice[str]):
     if not eh_adm(i):
         return await i.response.send_message("Só ADM.", ephemeral=True)
-    txt = ("Escolhe o **modo** e o **valor** e toca em **Entrar na fila**.\n"
-           "Quando a fila fecha, abre uma sala só pra vocês com o mediador.\n\n"
-           "💵 Tudo em **JC$**, o dinheiro da Tropa: ganha no /diario, nos códigos dos vídeos e nos eventos. Não se compra e não vira dinheiro de verdade.")
-    # resposta direta do comando: funciona mesmo se o bot não tiver permissão de escrever no canal
-    await i.response.send_message(embed=caixa("🎮 FILAS DA TROPA JC", txt), view=Painel())
+    await i.response.send_message(f"✅ Criando as filas **{modo.value}**…", ephemeral=True)
+    for v in VALORES:
+        msg = await i.followup.send(embed=embed_fila(v, modo.value), view=BotoesFila(v, modo.value), wait=True)
+        MSGS[(v, modo.value)] = msg
+
+
+@arv.command(description="Teu perfil na Tropa")
+async def perfil(i: discord.Interaction, membro: discord.Member | None = None):
+    u = membro or i.user
+    m, v, d, _ = jog(u.id)
+    tot = v + d
+    e = discord.Embed(title=f"👤 {u.display_name}", color=COR)
+    e.set_thumbnail(url=u.display_avatar.url)
+    e.add_field(name="💵 Saldo", value=jc(m), inline=True); e.add_field(name="🏆 Vitórias", value=str(v), inline=True)
+    e.add_field(name="💀 Derrotas", value=str(d), inline=True); e.add_field(name="📊 Aproveitamento", value=f"{(v * 100 // tot) if tot else 0}%", inline=True)
+    await i.response.send_message(embed=e)
 
 
 # ---------------- loja (só cargos do Discord) ----------------
