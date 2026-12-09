@@ -30,7 +30,7 @@ db.commit()
 
 
 def jog(uid):
-    db.execute("INSERT OR IGNORE INTO jog (id) VALUES (?)", (uid,))
+    db.execute("INSERT OR IGNORE INTO jog (id, moedas) VALUES (?, 10000)", (uid,))   # todo mundo começa com JC$ 100,00
     return db.execute("SELECT moedas, vit, der, diario FROM jog WHERE id=?", (uid,)).fetchone()
 
 
@@ -254,8 +254,9 @@ class BotoesFila(discord.ui.View):
 async def entrar_fila(i: discord.Interaction, modo: str, valor: int, gelo: str):
     if any(i.user.id in l for l in FILAS.values()):
         return await i.response.send_message("Tu já tá numa fila. Sai dela primeiro.", ephemeral=True)
-    if jog(i.user.id)[0] < valor:
-        return await i.response.send_message(f"Saldo insuficiente. Tu tem {jc(jog(i.user.id)[0])}. Pega no /diario!", ephemeral=True)
+    falta = valor - jog(i.user.id)[0]
+    if falta > 0:
+        somar(i.user.id, falta)   # nunca bloqueia: completa o JC$ grátis (dinheiro da Tropa)
     l = FILAS.setdefault((valor, modo, gelo), [])
     somar(i.user.id, -valor); l.append(i.user.id)
     precisa = MODOS[modo]
