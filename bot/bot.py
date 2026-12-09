@@ -356,6 +356,7 @@ class ModalLiberar(discord.ui.Modal, title="Liberar partida"):
     async def on_submit(self, i: discord.Interaction):
         e = caixa("🔓 PARTIDA LIBERADA", f"🛡️ **ADM:** {i.user.mention}")
         e.add_field(name="🪙 Valor a pagar", value=f"{jc(self.valor)} (moeda JC)", inline=True)
+        e.add_field(name="💼 Taxa", value=f"{jc(int(cfg(f'taxa_{i.guild.id}', '0') or 0))} (moeda JC)", inline=True)
         e.add_field(name="🎮 Partida", value=f"#{self.pid}", inline=True)
         if self.recado.value: e.add_field(name="📝 Recado do ADM", value=self.recado.value, inline=False)
         await i.response.send_message(embed=e)
@@ -412,11 +413,13 @@ class Mediador(discord.ui.View):
             for u in todos: somar(u, self.valor)
             txt = "❌ Partida cancelada. O valor voltou pra todo mundo."
         else:
-            premio = self.valor * len(todos) // len(ganhou)
+            taxa = min(int(cfg(f"taxa_{i.guild.id}", "0") or 0), self.valor)   # taxa por jogador, em moeda JC
+            somar(i.user.id, taxa * len(todos))                               # vai pro ADM que mediou
+            premio = (self.valor - taxa) * len(todos) // len(ganhou)
             for u in ganhou: somar(u, premio); db.execute("UPDATE jog SET vit = vit + 1 WHERE id=?", (u,))
             for u in todos:
                 if u not in ganhou: db.execute("UPDATE jog SET der = der + 1 WHERE id=?", (u,))
-            txt = f"🏆 Venceu: {' '.join(f'<@{u}>' for u in ganhou)} · **+{jc(premio)}** cada"
+            txt = f"🏆 Venceu: {' '.join(f'<@{u}>' for u in ganhou)} · **+{jc(premio)}** cada" + (f"\n💼 Taxa do ADM: {jc(taxa * len(todos))}" if taxa else "")
         db.execute("UPDATE partida SET estado='fim' WHERE id=?", (self.pid,)); db.commit()
         self.stop()
         await i.response.edit_message(view=None)
@@ -524,17 +527,21 @@ async def valores_fila(i: discord.Interaction, lista: str):
 @arv.command(description="(Dono) Escolhe cargos, canal de logs e categoria das partidas")
 @app_commands.describe(cargo_adm="Cargo que manda em tudo no bot", cargo_mediador="Cargo que pode mediar as partidas",
                        canal_logs="Canal onde aparecem vitórias e derrotas", categoria_partidas="Categoria onde abrem as salas das partidas")
-async def config(i: discord.Interaction, cargo_adm: discord.Role | None = None, cargo_mediador: discord.Role | None = None,
+async def config(i: discord.Interaction, taxa: str | None = None, cargo_adm: discord.Role | None = None, cargo_mediador: discord.Role | None = None,
                  canal_logs: discord.TextChannel | None = None, categoria_partidas: discord.CategoryChannel | None = None):
     if not (isinstance(i.user, discord.Member) and i.user.guild_permissions.manage_guild):
         return await i.response.send_message("Só o dono do servidor (Gerenciar servidor).", ephemeral=True)
     g = i.guild_id
+    if taxa is not None:
+        try: db.execute("INSERT OR REPLACE INTO cfg VALUES (?,?)", (f"taxa_{g}", str(round(float(taxa.replace("JC$", "").replace(",", ".")) * 100))))
+        except ValueError: return await i.response.send_message("Taxa inválida. Ex.: 0,15", ephemeral=True)
     for k, v in ((f"cargo_adm_{g}", cargo_adm), (f"cargo_mediador_{g}", cargo_mediador), (f"logs_{g}", canal_logs), (f"categoria_{g}", categoria_partidas)):
         if v: db.execute("INSERT OR REPLACE INTO cfg VALUES (?,?)", (k, str(v.id)))
     db.commit()
     def mostra(k, tipo):
         v = cfg(f"{k}_{g}"); return (f"<@&{v}>" if tipo == "c" else f"<#{v}>") if v else "`não escolhido`"
     e = caixa("⚙️ Configuração do bot", "")
+    e.add_field(name="💼 Taxa por jogador", value=jc(int(cfg(f"taxa_{g}", "0") or 0)), inline=False)
     e.add_field(name="👑 Cargo ADM", value=mostra("cargo_adm", "c"), inline=True)
     e.add_field(name="🛡️ Cargo Mediador", value=mostra("cargo_mediador", "c"), inline=True)
     e.add_field(name="📋 Canal de logs", value=mostra("logs", "t"), inline=False)
