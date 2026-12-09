@@ -50,6 +50,7 @@ def cfg(k, padrao=""):
 
 def banner(): return cfg("banner", IMG + "banner.jpg")
 def emo(): return cfg("emoji", "🔥")
+def moeda(): return cfg("moeda", "PG")
 
 
 def valores(gid):
@@ -79,7 +80,7 @@ def moderno(e: discord.Embed, com_banner=True):
 
 def jc(c):
     """Formata centavos como dinheiro JC: JC$ 1.234,50"""
-    return "JC$ " + f"{c / 100:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    return f"{moeda()}$ " + f"{c / 100:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
 def caixa(titulo, texto=""):
@@ -104,6 +105,7 @@ def eh_mediador(i: discord.Interaction):
 
 
 intents = discord.Intents.default()
+intents.members = os.environ.get("JC_MEMBROS", "1") == "1"   # precisa ligar "Server Members Intent" no portal
 bot = discord.Client(intents=intents)
 arv = app_commands.CommandTree(bot)
 
@@ -113,12 +115,13 @@ async def on_ready():
     for v in todos_valores():
         for mo in MODOS: bot.add_view(BotoesFila(v, mo))
     bot.add_view(PainelTicket()); bot.add_view(FecharTicket())
+    if not getattr(bot, "_auto", False): bot._auto = True; bot.loop.create_task(laco_auto())
     await arv.sync()
     print(f"Bot ligado como {bot.user}")
 
 
 # ---------------- moeda ----------------
-@arv.command(description="Pega teu JC$ do dia")
+@arv.command(description="Pega tuas moedas do dia")
 async def diario(i: discord.Interaction):
     m, _, _, ult = jog(i.user.id)
     falta = 86400 - (time.time() - ult)
@@ -183,7 +186,7 @@ class AceitarDesafio(discord.ui.View):
         await i.response.edit_message(embed=caixa("Desafio recusado", f"As moedas voltaram pro <@{a}>."), view=None)
 
 
-@arv.command(description="Desafia alguém valendo JC$")
+@arv.command(description="Desafia alguém valendo moeda")
 async def desafiar(i: discord.Interaction, membro: discord.Member, reais: app_commands.Range[float, 0.01, 100000.0]):
     moedas = round(reais * 100)
     if membro.id == i.user.id or membro.bot:
@@ -374,13 +377,13 @@ class Liberar(discord.ui.View):
         taxa = int(cfg(f"taxa_{g}", "0") or 0)
         recado = cfg(f"recado_{i.user.id}") or cfg(f"recado_{g}", "Pagamento confirmado! Manda GO que eu já crio a sala. 🔥")
         jog = db.execute("SELECT jogadores FROM partida WHERE id=?", (self.pid,)).fetchone()[0].split(",")
-        e = caixa("💳 PAGAMENTO · MOEDA JC", f"🛡️ **ADM:** {i.user.mention}")
+        e = caixa(f"💳 PAGAMENTO · MOEDA {moeda()}", f"🛡️ **ADM:** {i.user.mention}")
         e.add_field(name="🪙 Valor a pagar", value=f"{jc(self.valor)} por jogador", inline=True)
         e.add_field(name="💼 Taxa", value=jc(taxa), inline=True)
-        e.add_field(name="✅ Pagamento", value="\n".join(f"✅ <@{u}> · {jc(self.valor)} (moeda JC descontada)" for u in jog), inline=False)
+        e.add_field(name="✅ Pagamento", value="\n".join(f"✅ <@{u}> · {jc(self.valor)} (moeda {moeda()} descontada)" for u in jog), inline=False)
         e.add_field(name="📝 Mensagem do ADM", value=recado, inline=False)
         await i.channel.send(embed=e)
-        await registrar(i.guild, f"🔓 Partida #{self.pid} liberada", f"ADM {i.user.mention} liberou em {i.channel.mention}. Pagamento em moeda JC confirmado.")
+        await registrar(i.guild, f"🔓 Partida #{self.pid} liberada", f"ADM {i.user.mention} liberou em {i.channel.mention}. Pagamento em moeda {moeda()} confirmado.")
 
 
 class ModalSala(discord.ui.Modal, title="Mandar a sala"):
@@ -522,7 +525,7 @@ async def valores_fila(i: discord.Interaction, lista: str):
         return await i.response.send_message("Só o dono do servidor.", ephemeral=True)
     vs = set()
     for p in lista.replace(";", " ").split():
-        try: vs.add(round(float(p.replace("R$", "").replace("JC$", "").replace(",", ".")) * 100))
+        try: vs.add(round(float(p.replace("R$", "").replace("JC$", "").replace("PG$", "").replace(",", ".")) * 100))
         except ValueError: return await i.response.send_message(f"Valor inválido: `{p}`", ephemeral=True)
     vs = sorted(x for x in vs if x > 0)[:25]
     if not vs:
@@ -541,6 +544,62 @@ async def recado(i: discord.Interaction, mensagem: str):
     await i.response.send_message(f"✅ Tua mensagem: {mensagem}", ephemeral=True)
 
 
+# ---------------- mensagem automática ----------------
+CREATE_AUTO = db.execute("CREATE TABLE IF NOT EXISTS auto (id INTEGER PRIMARY KEY AUTOINCREMENT, canal INTEGER, minutos INTEGER, texto TEXT, ultimo REAL DEFAULT 0)")
+
+
+async def laco_auto():
+    await bot.wait_until_ready()
+    while not bot.is_closed():
+        for aid, canal, minutos, texto, ultimo in db.execute("SELECT id, canal, minutos, texto, ultimo FROM auto").fetchall():
+            if time.time() - ultimo >= minutos * 60:
+                ch = bot.get_channel(canal)
+                if ch:
+                    try: await ch.send(embed=caixa("📢 AVISO", texto.replace("\\n", "\n")))
+                    except Exception: pass
+                db.execute("UPDATE auto SET ultimo=? WHERE id=?", (time.time(), aid)); db.commit()
+        await asyncio.sleep(30)
+
+
+@arv.command(description="(ADM) Mensagem automática: o bot manda sozinho de tempos em tempos")
+@app_commands.describe(minutos="De quantos em quantos minutos (mín. 5)", texto="A mensagem (use \\n pra pular linha)")
+async def automatica(i: discord.Interaction, canal: discord.TextChannel, minutos: app_commands.Range[int, 5, 10080], texto: str):
+    if not eh_adm(i):
+        return await i.response.send_message("Só ADM.", ephemeral=True)
+    c = db.execute("INSERT INTO auto (canal, minutos, texto) VALUES (?,?,?)", (canal.id, minutos, texto)); db.commit()
+    await i.response.send_message(f"✅ Mensagem automática **#{c.lastrowid}** em {canal.mention} a cada {minutos} min. Pra parar: `/parar_automatica {c.lastrowid}`", ephemeral=True)
+
+
+@arv.command(description="(ADM) Lista e para as mensagens automáticas")
+async def parar_automatica(i: discord.Interaction, numero: int | None = None):
+    if not eh_adm(i):
+        return await i.response.send_message("Só ADM.", ephemeral=True)
+    if numero:
+        db.execute("DELETE FROM auto WHERE id=?", (numero,)); db.commit()
+        return await i.response.send_message(f"🛑 Automática #{numero} parada.", ephemeral=True)
+    l = db.execute("SELECT id, canal, minutos, texto FROM auto").fetchall()
+    await i.response.send_message("\n".join(f"**#{a}** <#{c}> · {m} min · {t[:60]}" for a, c, m, t in l) or "Nenhuma.", ephemeral=True)
+
+
+# ---------------- PV pros membros ----------------
+@arv.command(description="(Dono) Manda uma mensagem no PV dos membros do servidor (ou de um cargo)")
+@app_commands.describe(texto="A mensagem", cargo="Só pra quem tem esse cargo (vazio = todos)")
+async def pv(i: discord.Interaction, texto: str, cargo: discord.Role | None = None):
+    if not (isinstance(i.user, discord.Member) and i.user.guild_permissions.manage_guild):
+        return await i.response.send_message("Só o dono do servidor.", ephemeral=True)
+    alvos = [m for m in (cargo.members if cargo else i.guild.members) if not m.bot]
+    if not alvos:
+        return await i.response.send_message("Não achei membros. Liga **Server Members Intent** no portal do Discord (Bot).", ephemeral=True)
+    await i.response.send_message(f"📨 Mandando pra {len(alvos)} pessoas… (devagar, pro Discord não bloquear o bot)", ephemeral=True)
+    ok = 0
+    for m in alvos:
+        try:
+            await m.send(embed=caixa(f"📨 {nome()}", texto.replace("\\n", "\n"))); ok += 1
+        except Exception: pass
+        await asyncio.sleep(1.5)
+    await i.followup.send(f"✅ Entregue pra {ok} de {len(alvos)} (quem fechou o PV não recebe).", ephemeral=True)
+
+
 @arv.command(description="(Dono) Escolhe cargos, canal de logs e categoria das partidas")
 @app_commands.describe(cargo_adm="Cargo que manda em tudo no bot", cargo_mediador="Cargo que pode mediar as partidas",
                        canal_logs="Canal onde aparecem vitórias e derrotas", categoria_partidas="Categoria onde abrem as salas das partidas")
@@ -552,7 +611,7 @@ async def config(i: discord.Interaction, taxa: str | None = None, mensagem_pagam
     if mensagem_pagamento:
         db.execute("INSERT OR REPLACE INTO cfg VALUES (?,?)", (f"recado_{g}", mensagem_pagamento.replace("\\n", "\n")))
     if taxa is not None:
-        try: db.execute("INSERT OR REPLACE INTO cfg VALUES (?,?)", (f"taxa_{g}", str(round(float(taxa.replace("JC$", "").replace(",", ".")) * 100))))
+        try: db.execute("INSERT OR REPLACE INTO cfg VALUES (?,?)", (f"taxa_{g}", str(round(float(taxa.replace("JC$", "").replace("PG$", "").replace(",", ".")) * 100))))
         except ValueError: return await i.response.send_message("Taxa inválida. Ex.: 0,15", ephemeral=True)
     for k, v in ((f"cargo_adm_{g}", cargo_adm), (f"cargo_mediador_{g}", cargo_mediador), (f"logs_{g}", canal_logs), (f"categoria_{g}", categoria_partidas)):
         if v: db.execute("INSERT OR REPLACE INTO cfg VALUES (?,?)", (k, str(v.id)))
@@ -571,10 +630,10 @@ async def config(i: discord.Interaction, taxa: str | None = None, mensagem_pagam
 
 
 @arv.command(description="(ADM) Muda o visual: banner (foto ou GIF), logo, nome e cor")
-async def visual(i: discord.Interaction, banner_url: str | None = None, logo_url: str | None = None, nome_org: str | None = None, cor_hex: str | None = None, emoji: str | None = None):
+async def visual(i: discord.Interaction, banner_url: str | None = None, logo_url: str | None = None, nome_org: str | None = None, cor_hex: str | None = None, emoji: str | None = None, nome_moeda: str | None = None):
     if not eh_adm(i):
         return await i.response.send_message("Só ADM.", ephemeral=True)
-    for k, v in (("banner", banner_url), ("logo", logo_url), ("nome", nome_org), ("emoji", emoji)):
+    for k, v in (("banner", banner_url), ("logo", logo_url), ("nome", nome_org), ("emoji", emoji), ("moeda", nome_moeda.upper().replace("$", "") if nome_moeda else None)):
         if v: db.execute("INSERT OR REPLACE INTO cfg VALUES (?,?)", (k, v.strip()))
     if cor_hex:
         try: db.execute("INSERT OR REPLACE INTO cfg VALUES ('cor', ?)", (str(int(cor_hex.strip().lstrip("#"), 16)),))
@@ -816,4 +875,7 @@ if __name__ == "__main__":
     token = os.environ.get("DISCORD_TOKEN")
     if not token:
         raise SystemExit("Falta a variável DISCORD_TOKEN.")
-    bot.run(token)
+    try:
+        bot.run(token)
+    except discord.PrivilegedIntentsRequired:
+        raise SystemExit("\n⚠️ Liga a chavinha 'Intenção dos membros do servidor' no portal do Discord (aba Bot) e salva. Depois liga o bot de novo.")
