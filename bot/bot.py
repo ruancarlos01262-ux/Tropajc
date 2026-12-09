@@ -13,7 +13,8 @@ from discord import app_commands
 BANCO = os.environ.get("JC_BANCO", os.path.join(os.path.dirname(__file__), "tropa.db"))
 DIARIO = 500                   # JC$ 5,00 por dia (valores guardados em centavos)
 VALORES = [100, 500, 1000, 2000, 5000, 10000]   # filas: JC$ 1 até JC$ 100
-MODOS = {"1v1": 2, "2v2": 4, "4v4": 8}
+# filas igual servidor de org: mobile, misto e emulador
+MODOS = {**{f"{n}x{n}-mobile": n * 2 for n in (1, 2, 3, 4)}, **{f"{n}x{n}-misto": n * 2 for n in (2, 3, 4)}, **{f"{n}x{n}-emulador": n * 2 for n in (1, 2, 3, 4)}}
 COR = 0xFF6A1F                 # laranja JC
 
 db = sqlite3.connect(BANCO)
@@ -350,7 +351,7 @@ class Mediador(discord.ui.View):
         self.stop()
         await i.response.edit_message(view=None)
         await i.channel.send(embed=caixa(f"Partida #{self.pid} encerrada", txt + "\nEsse canal apaga em 2 minutos."))
-        log = i.guild.get_channel(int(cfg(f"logs_{i.guild.id}", "0"))) or discord.utils.get(i.guild.text_channels, name="📋┃logs-partidas")
+        log = i.guild.get_channel(int(cfg(f"logs_{i.guild.id}", "0"))) or discord.utils.get(i.guild.text_channels, name="📋・logs-partidas")
         if log:
             try: await log.send(embed=caixa(f"📋 Partida #{self.pid}", txt + f"\nMediador: {i.user.mention}"))
             except Exception: pass
@@ -474,7 +475,7 @@ class SelTicket(discord.ui.Select):
 
     async def callback(self, i: discord.Interaction):
         g = i.guild; tipo = self.values[0]; emo, nomeT = TIPOS_TICKET[tipo]
-        nome_canal = f"{emo}┃{tipo}-{i.user.name}"[:90].lower()
+        nome_canal = f"{emo}・{tipo}-{i.user.name}"[:90].lower()
         if discord.utils.get(g.text_channels, topic=f"ticket:{i.user.id}"):
             return await i.response.send_message("Tu já tem um ticket aberto.", ephemeral=True)
         perm = {g.default_role: discord.PermissionOverwrite(view_channel=False), g.me: discord.PermissionOverwrite(view_channel=True, send_messages=True),
@@ -559,28 +560,34 @@ async def setup(i: discord.Interaction):
             return discord.utils.get(c.text_channels, name=nome) or await g.create_text_channel(nome, category=c, overwrites=perm or {})
 
         voz = {g.default_role: discord.PermissionOverwrite(view_channel=True, connect=True)}
-        # ordem organizada, padrão de servidor de org: emoji + barrinha
-        c_info = await cat("╭─ 📌 INFORMAÇÕES")
-        regras = await canal("📜┃regras", c_info, so_ler)
-        avisos = await canal("📢┃avisos", c_info, so_ler)
-        await canal("🏆┃ranking", c_info, so_ler)
-        c_com = await cat("╭─ 💬 COMUNIDADE")
-        await canal("💬┃chat-geral", c_com)
-        await canal("📸┃prints", c_com)
-        c_filas = await cat("╭─ 🎮 FILAS")
-        filas = {m: await canal(f"🎮┃fila-{m}", c_filas, so_ler) for m in MODOS}
-        c_part = await cat("╭─ ⚔️ PARTIDAS", staff)
-        c_tick = await cat("╭─ 🎫 SUPORTE")
-        abrir = await canal("🎫┃abrir-ticket", c_tick, so_ler)
-        c_tickets = await cat("╭─ 📂 TICKETS", staff)
-        c_staff = await cat("╭─ 🛡️ STAFF", staff)
-        await canal("💼┃chat-staff", c_staff, staff)
-        logs = await canal("📋┃logs-partidas", c_staff, staff)
+        # ordem organizada, padrão de servidor de org: categoria minúscula, canal "emoji・nome"
+        c_info = await cat("informações")
+        regras = await canal("📚・regras", c_info, so_ler)
+        avisos = await canal("📢・avisos", c_info, so_ler)
+        await canal("🏆・ranking", c_info, so_ler)
+        await canal("📝・vagas", c_info, so_ler)
+        await canal("💬・chat", c_info)
+        c_part = await cat("partidas", staff)
+        c_tick = await cat("atendimento")
+        abrir = await canal("📢・ticket", c_tick, so_ler)
+        c_tickets = await cat("tickets", staff)
+        filas = {}
+        for nomecat, suf in (("mob", "mobile"), ("misto", "misto"), ("emu", "emulador")):
+            c = await cat(nomecat)
+            for m in [k for k in MODOS if k.endswith(suf)]:
+                filas[m] = await canal(f"❄️・{m}", c, so_ler)
+        c_tel = await cat("telagem")
+        await canal("🔎・regras-telagem", c_tel, so_ler)
+        await canal("🕵️・blacklist", c_tel, so_ler)
+        await canal("🕵️・exposed", c_tel, so_ler)
+        c_staff = await cat("staff", staff)
+        await canal("💼・chat-staff", c_staff, staff)
+        logs = await canal("📋・logs-partidas", c_staff, staff)
         so_ss = {g.default_role: discord.PermissionOverwrite(view_channel=False), ss: discord.PermissionOverwrite(view_channel=True), dirss: discord.PermissionOverwrite(view_channel=True),
                  dono: discord.PermissionOverwrite(view_channel=True), g.me: discord.PermissionOverwrite(view_channel=True, send_messages=True)}
-        chss = await canal("🔎┃chamados-ss", c_staff, so_ss)
-        c_voz = await cat("╭─ 🔊 VOZ")
-        for n in ("🔊┃Geral", "🎮┃Partida 1", "🎮┃Partida 2", "🎮┃Partida 3"):
+        chss = await canal("🔎・chamados-ss", c_staff, so_ss)
+        c_voz = await cat("voz")
+        for n in ("🔊・geral", "🎮・partida 1", "🎮・partida 2", "🎮・partida 3"):
             if not discord.utils.get(c_voz.voice_channels, name=n): await g.create_voice_channel(n, category=c_voz, overwrites=voz)
         if not [m async for m in regras.history(limit=1)]:
             r = caixa("📜 REGRAS DA TROPA", "**1.** Respeita todo mundo.\n**2.** Proibido hack, mod ou qualquer vantagem ilegal: o SS analisa.\n"
