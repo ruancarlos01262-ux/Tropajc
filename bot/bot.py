@@ -670,7 +670,9 @@ class SelTicket(discord.ui.Select):
             await t.add_user(i.user)
         except discord.Forbidden:
             return await i.response.send_message("O bot não tem permissão de criar tópico privado nesse canal.", ephemeral=True)
-        staff = [r for r in (g.get_role(int(cfg(f"cargo_adm_{g.id}", "0") or 0)), discord.utils.get(g.roles, name="🎧 Suporte")) if r]
+        nomes = ("👑 Dono", "💼 Gerente", "🛡️ ADM", "🎧 Suporte")
+        staff = [r for r in [discord.utils.get(g.roles, name=n) for n in nomes] + [g.get_role(int(cfg(f"cargo_adm_{g.id}", "0") or 0))] if r]
+        staff = list(dict.fromkeys(staff))
         e = caixa(f"{emo_t} {nomeT}", f"Fala, {i.user.mention}! Explica aqui o que tu precisa que a equipe já te responde.")
         await t.send(f"{i.user.mention} {' '.join(r.mention for r in staff)}", embed=e, view=FecharTicket())
         await i.response.send_message(f"✅ Ticket aberto em {alvo.mention}: {t.mention}", ephemeral=True)
@@ -682,13 +684,64 @@ class PainelTicket(discord.ui.View):
         super().__init__(timeout=None); self.add_item(SelTicket())
 
 
+def eh_staff(i: discord.Interaction):
+    return cargo_ok(i.user, "adm", "mediador") or any(r.name in ("👑 Dono", "💼 Gerente", "🛡️ ADM", "🎧 Suporte") for r in getattr(i.user, "roles", []))
+
+
+class ModalRenomear(discord.ui.Modal, title="Renomear ticket"):
+    nome = discord.ui.TextInput(label="Novo nome", max_length=90)
+
+    async def on_submit(self, i: discord.Interaction):
+        await i.channel.edit(name=self.nome.value)
+        await i.response.send_message(f"✏️ Renomeado pra **{self.nome.value}**.")
+
+
+class ModalAdd(discord.ui.Modal, title="Adicionar pessoa"):
+    quem = discord.ui.TextInput(label="ID ou @ da pessoa", max_length=40)
+
+    async def on_submit(self, i: discord.Interaction):
+        uid = "".join(c for c in self.quem.value if c.isdigit())
+        try:
+            m = await i.guild.fetch_member(int(uid))
+            await i.channel.add_user(m) if isinstance(i.channel, discord.Thread) else await i.channel.set_permissions(m, view_channel=True, send_messages=True)
+            await i.response.send_message(f"➕ {m.mention} entrou no ticket.")
+        except Exception:
+            await i.response.send_message("Não achei essa pessoa.", ephemeral=True)
+
+
 class FecharTicket(discord.ui.View):
+    """Painel do ticket: só a equipe usa."""
     def __init__(self):
         super().__init__(timeout=None)
 
-    @discord.ui.button(label="Fechar ticket", style=discord.ButtonStyle.danger, emoji="🔒", custom_id="jc_fechar_ticket")
+    async def interaction_check(self, i: discord.Interaction) -> bool:
+        if not eh_staff(i):
+            await i.response.send_message("Só a equipe mexe no ticket.", ephemeral=True); return False
+        return True
+
+    @discord.ui.button(label="Assumir", style=discord.ButtonStyle.success, emoji="🙋", custom_id="jc_tk_assumir")
+    async def assumir(self, i: discord.Interaction, b):
+        b.disabled = True; b.label = f"Assumido por {i.user.display_name}"
+        await i.response.edit_message(view=self)
+        await i.channel.send(embed=caixa("🙋 Ticket assumido", f"{i.user.mention} vai te atender."))
+
+    @discord.ui.button(label="Renomear", style=discord.ButtonStyle.secondary, emoji="✏️", custom_id="jc_tk_renomear")
+    async def renomear(self, i: discord.Interaction, _):
+        await i.response.send_modal(ModalRenomear())
+
+    @discord.ui.button(label="Adicionar", style=discord.ButtonStyle.secondary, emoji="➕", custom_id="jc_tk_add")
+    async def adicionar(self, i: discord.Interaction, _):
+        await i.response.send_modal(ModalAdd())
+
+    @discord.ui.button(label="Chamar equipe", style=discord.ButtonStyle.primary, emoji="🔔", custom_id="jc_tk_chamar")
+    async def chamar(self, i: discord.Interaction, _):
+        rs = [r for r in (discord.utils.get(i.guild.roles, name=n) for n in ("💼 Gerente", "🛡️ ADM", "🎧 Suporte")) if r]
+        await i.response.send_message(f"🔔 {' '.join(r.mention for r in rs)} chamados por {i.user.mention}.")
+
+    @discord.ui.button(label="Fechar", style=discord.ButtonStyle.danger, emoji="🔒", custom_id="jc_fechar_ticket")
     async def fechar(self, i: discord.Interaction, _):
         await i.response.send_message("🔒 Ticket fechado.")
+        await registrar(i.guild, "🔒 Ticket fechado", f"{i.channel.mention} fechado por {i.user.mention}")
         await asyncio.sleep(3)
         try:
             if isinstance(i.channel, discord.Thread): await i.channel.edit(archived=True, locked=True)
