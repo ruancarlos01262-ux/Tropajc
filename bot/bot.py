@@ -649,7 +649,10 @@ async def visual(i: discord.Interaction, banner_url: str | None = None, logo_url
 
 
 # ---------------- ticket ----------------
-TIPOS_TICKET = {"ajuda": ("🆘", "Pedir ajuda"), "duvida": ("❓", "Tirar dúvida"), "problema": ("⚠️", "Resolver um problema"), "parceria": ("🤝", "Fazer parceria")}
+# cada opção abre o ticket DENTRO do canal dela (tópico privado no canal de atendimento)
+TIPOS_TICKET = {"suporte": ("🆘", "Suporte / ajuda"), "duvida": ("❓", "Tirar dúvida"), "reembolso": ("↩️", "Reembolso"),
+                "receber-evento": ("🎁", "Receber evento"), "vaga-adm": ("🛡️", "Vaga de ADM"), "divulgação": ("📣", "Pedir divulgação"),
+                "parceria": ("🤝", "Fazer parceria")}
 
 
 class SelTicket(discord.ui.Select):
@@ -658,24 +661,20 @@ class SelTicket(discord.ui.Select):
                          options=[discord.SelectOption(label=n, value=k, emoji=e) for k, (e, n) in TIPOS_TICKET.items()])
 
     async def callback(self, i: discord.Interaction):
-        g = i.guild; tipo = self.values[0]; emo, nomeT = TIPOS_TICKET[tipo]
-        nome_canal = f"{emo}・{tipo}-{i.user.name}"[:90].lower()
-        if discord.utils.get(g.text_channels, topic=f"ticket:{i.user.id}"):
-            return await i.response.send_message("Tu já tem um ticket aberto.", ephemeral=True)
-        perm = {g.default_role: discord.PermissionOverwrite(view_channel=False), g.me: discord.PermissionOverwrite(view_channel=True, send_messages=True),
-                i.user: discord.PermissionOverwrite(view_channel=True, send_messages=True, attach_files=True)}
-        for k in ("cargo_adm", "cargo_mediador"):
-            r = g.get_role(int(cfg(f"{k}_{g.id}", "0") or 0))
-            if r: perm[r] = discord.PermissionOverwrite(view_channel=True, send_messages=True)
-        sup = discord.utils.get(g.roles, name="🎧 Suporte")
-        dn = discord.utils.get(g.roles, name="👑 Dono")
-        if dn: perm[dn] = discord.PermissionOverwrite(view_channel=True, send_messages=True)
-        if sup: perm[sup] = discord.PermissionOverwrite(view_channel=True, send_messages=True)
-        cat = g.get_channel(int(cfg(f"cat_ticket_{g.id}", "0") or 0))
-        canal = await g.create_text_channel(nome_canal, category=cat if isinstance(cat, discord.CategoryChannel) else None, overwrites=perm, topic=f"ticket:{i.user.id}")
-        e = caixa(f"{emo} {nomeT}", f"Fala, {i.user.mention}! Explica aqui o que tu precisa que o suporte já te responde.")
-        await canal.send(i.user.mention, embed=e, view=FecharTicket())
-        await i.response.send_message(f"✅ Ticket aberto: {canal.mention}", ephemeral=True)
+        g = i.guild; tipo = self.values[0]; emo_t, nomeT = TIPOS_TICKET[tipo]
+        alvo = discord.utils.get(g.text_channels, name=f"{emo()}・{tipo}") or discord.utils.find(lambda c: c.name.endswith(f"・{tipo}"), g.text_channels)
+        if not alvo:
+            return await i.response.send_message(f"Não achei o canal de **{nomeT}**. O dono precisa rodar o /setup.", ephemeral=True)
+        try:
+            t = await alvo.create_thread(name=f"{emo_t} {tipo} · {i.user.display_name}"[:90], type=discord.ChannelType.private_thread, invitable=False)
+            await t.add_user(i.user)
+        except discord.Forbidden:
+            return await i.response.send_message("O bot não tem permissão de criar tópico privado nesse canal.", ephemeral=True)
+        staff = [r for r in (g.get_role(int(cfg(f"cargo_adm_{g.id}", "0") or 0)), discord.utils.get(g.roles, name="🎧 Suporte")) if r]
+        e = caixa(f"{emo_t} {nomeT}", f"Fala, {i.user.mention}! Explica aqui o que tu precisa que a equipe já te responde.")
+        await t.send(f"{i.user.mention} {' '.join(r.mention for r in staff)}", embed=e, view=FecharTicket())
+        await i.response.send_message(f"✅ Ticket aberto em {alvo.mention}: {t.mention}", ephemeral=True)
+        await registrar(g, f"🎫 Ticket · {nomeT}", f"{i.user.mention} abriu {t.mention}")
 
 
 class PainelTicket(discord.ui.View):
@@ -689,9 +688,11 @@ class FecharTicket(discord.ui.View):
 
     @discord.ui.button(label="Fechar ticket", style=discord.ButtonStyle.danger, emoji="🔒", custom_id="jc_fechar_ticket")
     async def fechar(self, i: discord.Interaction, _):
-        await i.response.send_message("🔒 Fechando o ticket em 5 segundos…")
-        await asyncio.sleep(5)
-        try: await i.channel.delete(reason="Ticket fechado")
+        await i.response.send_message("🔒 Ticket fechado.")
+        await asyncio.sleep(3)
+        try:
+            if isinstance(i.channel, discord.Thread): await i.channel.edit(archived=True, locked=True)
+            else: await i.channel.delete(reason="Ticket fechado")
         except Exception: pass
 
 
@@ -768,8 +769,8 @@ async def setup(i: discord.Interaction):
         c_part = await cat("partidas", staff)
         c_tick = await cat("atendimento")
         abrir = await canal("📢・ticket", c_tick, so_ler)
-        for n in (f"{emo()}・suporte", f"{emo()}・reembolso", f"{emo()}・receber-evento", f"{emo()}・vaga-adm", f"{emo()}・divulgação"):
-            await canal(n, c_tick, so_ler)
+        for n in TIPOS_TICKET:
+            await canal(f"{emo()}・{n}", c_tick, so_ler)
         c_tickets = await cat("tickets", staff)
         filas = {}
         for nomecat, suf in (("mob", "mobile"), ("misto", "misto"), ("emu", "emulador")):
