@@ -105,7 +105,7 @@ def eh_mediador(i: discord.Interaction):
 
 
 intents = discord.Intents.default()
-intents.members = os.environ.get("JC_MEMBROS", "1") == "1"   # precisa ligar "Server Members Intent" no portal
+intents.members = os.environ.get("JC_MEMBROS", "0") == "1"   # precisa ligar "Server Members Intent" no portal
 bot = discord.Client(intents=intents)
 arv = app_commands.CommandTree(bot)
 
@@ -595,7 +595,7 @@ async def pv(i: discord.Interaction, texto: str, cargo: discord.Role | None = No
         return await i.response.send_message("Só o dono do servidor.", ephemeral=True)
     alvos = [m for m in (cargo.members if cargo else i.guild.members) if not m.bot]
     if not alvos:
-        return await i.response.send_message("Não achei membros. Liga **Server Members Intent** no portal do Discord (Bot).", ephemeral=True)
+        return await i.response.send_message("Pro /pv funcionar: liga **Intenção dos membros do servidor** no portal do Discord (aba Bot) e liga o bot com `JC_MEMBROS=1` antes do token.", ephemeral=True)
     await i.response.send_message(f"📨 Mandando pra {len(alvos)} pessoas… (devagar, pro Discord não bloquear o bot)", ephemeral=True)
     ok = 0
     for m in alvos:
