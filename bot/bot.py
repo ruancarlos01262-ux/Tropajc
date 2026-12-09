@@ -71,9 +71,21 @@ def caixa(titulo, texto=""):
     return moderno(discord.Embed(title=titulo, description=texto), com_banner=False)
 
 
+def cargo_ok(m, *chaves):
+    """Dono/gerente sempre pode. Senão, confere os cargos escolhidos no /config (ou nomes padrão)."""
+    if not isinstance(m, discord.Member): return False
+    if m.guild_permissions.manage_guild: return True
+    ids = {cfg(f"cargo_{k}_{m.guild.id}") for k in chaves} - {""}
+    if ids: return any(str(r.id) in ids for r in m.roles)
+    return any(r.name.upper() in ("ADM", "ADMIN", "SUPORTE", "MEDIADOR") for r in m.roles)
+
+
 def eh_adm(i: discord.Interaction):
-    m = i.user
-    return isinstance(m, discord.Member) and (m.guild_permissions.manage_guild or any(r.name.upper() in ("ADM", "ADMIN", "SUPORTE") for r in m.roles))
+    return cargo_ok(i.user, "adm")
+
+
+def eh_mediador(i: discord.Interaction):
+    return cargo_ok(i.user, "adm", "mediador")
 
 
 intents = discord.Intents.default()
@@ -267,12 +279,13 @@ async def abrir_sala(guild: discord.Guild, modo, valor, gelo, jogadores):
     pid = c.lastrowid
     perm = {guild.default_role: discord.PermissionOverwrite(view_channel=False), guild.me: discord.PermissionOverwrite(view_channel=True, send_messages=True, manage_channels=True)}
     for r in guild.roles:
-        if r.permissions.manage_guild or r.name.upper() in ("ADM", "ADMIN", "SUPORTE", "MEDIADOR"):
+        if r.permissions.manage_guild or str(r.id) in (cfg(f"cargo_adm_{guild.id}"), cfg(f"cargo_mediador_{guild.id}")) \
+                or (not cfg(f"cargo_mediador_{guild.id}") and r.name.upper() in ("ADM", "ADMIN", "SUPORTE", "MEDIADOR")):
             perm[r] = discord.PermissionOverwrite(view_channel=True, send_messages=True)
     for u in jogadores:
         m = guild.get_member(u) or await guild.fetch_member(u)
         perm[m] = discord.PermissionOverwrite(view_channel=True, send_messages=True)
-    cat = discord.utils.get(guild.categories, name="PARTIDAS") or await guild.create_category("PARTIDAS")
+    cat = guild.get_channel(int(cfg(f"categoria_{guild.id}", "0"))) or discord.utils.get(guild.categories, name="PARTIDAS") or await guild.create_category("PARTIDAS")
     canal = await guild.create_text_channel(f"🎮・{modo}-{valor // 100}jc-{pid}", category=cat, overwrites=perm, reason="Sala Tropa JC")
     db.execute("UPDATE partida SET canal=? WHERE id=?", (canal.id, pid)); db.commit()
     metade = len(jogadores) // 2
@@ -305,7 +318,7 @@ class Mediador(discord.ui.View):
 
     @discord.ui.button(label="Assumir (mediador)", style=discord.ButtonStyle.secondary, emoji="🛡️", row=0)
     async def assumir(self, i: discord.Interaction, b):
-        if not eh_adm(i):
+        if not eh_mediador(i):
             return await i.response.send_message("Só mediador/ADM.", ephemeral=True)
         self.med = i.user.id; b.disabled = True; b.label = f"Mediador: {i.user.display_name}"
         e = i.message.embeds[0]; e.description = f"🛡️ **Mediador:** {i.user.mention}\nEle vai mandar a sala aqui."
@@ -313,12 +326,12 @@ class Mediador(discord.ui.View):
 
     @discord.ui.button(label="Mandar sala", style=discord.ButtonStyle.primary, emoji="🔑", row=0)
     async def mandar(self, i: discord.Interaction, _):
-        if not eh_adm(i):
+        if not eh_mediador(i):
             return await i.response.send_message("Só mediador/ADM.", ephemeral=True)
         await i.response.send_modal(ModalSala())
 
     async def fechar(self, i: discord.Interaction, ganhou):
-        if not eh_adm(i):
+        if not eh_mediador(i):
             return await i.response.send_message("Só o mediador (ADM).", ephemeral=True)
         if db.execute("SELECT estado FROM partida WHERE id=?", (self.pid,)).fetchone()[0] != "aberta":
             return await i.response.send_message("Essa partida já foi fechada.", ephemeral=True)
@@ -336,7 +349,7 @@ class Mediador(discord.ui.View):
         self.stop()
         await i.response.edit_message(view=None)
         await i.channel.send(embed=caixa(f"Partida #{self.pid} encerrada", txt + "\nEsse canal apaga em 2 minutos."))
-        log = discord.utils.get(i.guild.text_channels, name="logs-partidas")
+        log = i.guild.get_channel(int(cfg(f"logs_{i.guild.id}", "0"))) or discord.utils.get(i.guild.text_channels, name="logs-partidas")
         if log:
             try: await log.send(embed=caixa(f"📋 Partida #{self.pid}", txt + f"\nMediador: {i.user.mention}"))
             except Exception: pass
@@ -356,15 +369,19 @@ class Mediador(discord.ui.View):
 
 @arv.command(description="(ADM) Cria as filas de um modo neste canal (uma por valor)")
 @app_commands.choices(modo=[app_commands.Choice(name=m, value=m) for m in MODOS])
-@app_commands.describe(imagem="Link da foto ou GIF que aparece embaixo dessas filas")
-async def painel(i: discord.Interaction, modo: app_commands.Choice[str], imagem: str | None = None):
+@app_commands.describe(imagem="Link da foto ou GIF que aparece embaixo dessas filas", canal="Canal onde as filas vão ficar (se vazio, aqui)")
+async def painel(i: discord.Interaction, modo: app_commands.Choice[str], canal: discord.TextChannel | None = None, imagem: str | None = None):
     if not eh_adm(i):
         return await i.response.send_message("Só ADM.", ephemeral=True)
     if imagem:
         db.execute("INSERT OR REPLACE INTO cfg VALUES (?,?)", (f"img_{modo.value}", imagem.strip())); db.commit()
     await i.response.send_message(f"✅ Criando as filas **{modo.value}**…", ephemeral=True)
     for v in VALORES:
-        msg = await i.followup.send(embed=embed_fila(v, modo.value), view=BotoesFila(v, modo.value), wait=True)
+        try:
+            msg = await (canal.send(embed=embed_fila(v, modo.value), view=BotoesFila(v, modo.value)) if canal
+                         else i.followup.send(embed=embed_fila(v, modo.value), view=BotoesFila(v, modo.value), wait=True))
+        except discord.Forbidden:
+            return await i.followup.send(f"❌ O bot não tem permissão de escrever em {canal.mention}. Libera nas permissões do canal.", ephemeral=True)
         MSGS[(v, modo.value)] = msg
 
 
@@ -378,6 +395,28 @@ async def perfil(i: discord.Interaction, membro: discord.Member | None = None):
     e.add_field(name="💵 Saldo", value=jc(m), inline=True); e.add_field(name="🏆 Vitórias", value=str(v), inline=True)
     e.add_field(name="💀 Derrotas", value=str(d), inline=True); e.add_field(name="📊 Aproveitamento", value=f"{(v * 100 // tot) if tot else 0}%", inline=True)
     await i.response.send_message(embed=e)
+
+
+@arv.command(description="(Dono) Escolhe cargos, canal de logs e categoria das partidas")
+@app_commands.describe(cargo_adm="Cargo que manda em tudo no bot", cargo_mediador="Cargo que pode mediar as partidas",
+                       canal_logs="Canal onde aparecem vitórias e derrotas", categoria_partidas="Categoria onde abrem as salas das partidas")
+async def config(i: discord.Interaction, cargo_adm: discord.Role | None = None, cargo_mediador: discord.Role | None = None,
+                 canal_logs: discord.TextChannel | None = None, categoria_partidas: discord.CategoryChannel | None = None):
+    if not (isinstance(i.user, discord.Member) and i.user.guild_permissions.manage_guild):
+        return await i.response.send_message("Só o dono do servidor (Gerenciar servidor).", ephemeral=True)
+    g = i.guild_id
+    for k, v in ((f"cargo_adm_{g}", cargo_adm), (f"cargo_mediador_{g}", cargo_mediador), (f"logs_{g}", canal_logs), (f"categoria_{g}", categoria_partidas)):
+        if v: db.execute("INSERT OR REPLACE INTO cfg VALUES (?,?)", (k, str(v.id)))
+    db.commit()
+    def mostra(k, tipo):
+        v = cfg(f"{k}_{g}"); return (f"<@&{v}>" if tipo == "c" else f"<#{v}>") if v else "`não escolhido`"
+    e = caixa("⚙️ Configuração do bot", "")
+    e.add_field(name="👑 Cargo ADM", value=mostra("cargo_adm", "c"), inline=True)
+    e.add_field(name="🛡️ Cargo Mediador", value=mostra("cargo_mediador", "c"), inline=True)
+    e.add_field(name="📋 Canal de logs", value=mostra("logs", "t"), inline=False)
+    e.add_field(name="📁 Categoria das partidas", value=mostra("categoria", "t"), inline=False)
+    e.add_field(name="🎮 Filas", value="Usa `/painel` → escolhe o modo e o **canal** onde a fila 1v1, 2v2 ou 4v4 vai ficar.", inline=False)
+    await i.response.send_message(embed=e, ephemeral=True)
 
 
 @arv.command(description="(ADM) Muda o visual: banner (foto ou GIF), logo, nome e cor")
