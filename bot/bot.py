@@ -289,6 +289,14 @@ async def entrar_fila(i: discord.Interaction, modo: str, valor: int, gelo: str):
     await abrir_sala(i.guild, modo, valor, gelo, jogadores)
 
 
+async def registrar(guild: discord.Guild, titulo: str, texto: str):
+    """Manda tudo que acontece pro canal de logs."""
+    log = guild.get_channel(int(cfg(f"logs_{guild.id}", "0") or 0)) or discord.utils.get(guild.text_channels, name="📋・logs-partidas")
+    if log:
+        try: await log.send(embed=caixa(titulo, texto))
+        except Exception: pass
+
+
 async def abrir_sala(guild: discord.Guild, modo, valor, gelo, jogadores):
     c = db.execute("INSERT INTO partida (modo, jogadores, canal, estado, em) VALUES (?,?,?,?,?)",
                    (f"{modo}|{valor}|{gelo}", ",".join(map(str, jogadores)), 0, "aberta", time.time())); db.commit()
@@ -315,6 +323,54 @@ async def abrir_sala(guild: discord.Guild, modo, valor, gelo, jogadores):
     moderno(e); e.set_thumbnail(url=logo())
     e.add_field(name="📜 Regras", value="Respeita o mediador · print do resultado aqui · quem sair perde", inline=False)
     await canal.send(" ".join(f"<@{u}>" for u in jogadores), embed=e, view=Mediador(pid, t1, t2, valor))
+    await canal.send(embed=caixa("📜 CONFIRMAÇÃO", "Leiam as regras e toquem em **Confirmar**.\nQuando **todos** confirmarem, o ADM libera a partida."), view=Confirmar(pid, jogadores, valor))
+    await registrar(guild, f"🟡 Partida #{pid} aberta", f"**{modo}** · {GELOS[gelo]} · {jc(valor)}\n{' '.join(f'<@{u}>' for u in jogadores)}\nStatus: **aguardando confirmação** · {canal.mention}")
+
+
+class Confirmar(discord.ui.View):
+    def __init__(self, pid, jogadores, valor):
+        super().__init__(timeout=None); self.pid, self.jog, self.valor = pid, jogadores, valor; self.ok = set()
+
+    @discord.ui.button(label="Confirmar", style=discord.ButtonStyle.success, emoji="✅")
+    async def confirmar(self, i: discord.Interaction, b):
+        if i.user.id not in self.jog:
+            return await i.response.send_message("Só os jogadores da partida confirmam.", ephemeral=True)
+        self.ok.add(i.user.id)
+        falta = [u for u in self.jog if u not in self.ok]
+        e = caixa("📜 CONFIRMAÇÃO", "\n".join(f"{'✅' if u in self.ok else '⏳'} <@{u}>" for u in self.jog))
+        if falta:
+            return await i.response.edit_message(embed=e, view=self)
+        b.disabled = True; self.stop()
+        await i.response.edit_message(embed=e, view=self)
+        await i.channel.send(embed=caixa("✅ TODOS CONFIRMARAM", "Aguardando o ADM liberar a partida."), view=Liberar(self.pid, self.valor))
+        await registrar(i.guild, f"✅ Partida #{self.pid} confirmada", f"Todos confirmaram em {i.channel.mention}. Aguardando o ADM liberar.")
+
+
+class ModalLiberar(discord.ui.Modal, title="Liberar partida"):
+    recado = discord.ui.TextInput(label="Recado do ADM", style=discord.TextStyle.paragraph, max_length=500,
+                                  default="Manda GO que eu já vou criar a sala!", required=False)
+
+    def __init__(self, pid, valor):
+        super().__init__(); self.pid, self.valor = pid, valor
+
+    async def on_submit(self, i: discord.Interaction):
+        e = caixa("🔓 PARTIDA LIBERADA", f"🛡️ **ADM:** {i.user.mention}")
+        e.add_field(name="🪙 Valor a pagar", value=f"{jc(self.valor)} (moeda JC)", inline=True)
+        e.add_field(name="🎮 Partida", value=f"#{self.pid}", inline=True)
+        if self.recado.value: e.add_field(name="📝 Recado do ADM", value=self.recado.value, inline=False)
+        await i.response.send_message(embed=e)
+        await registrar(i.guild, f"🔓 Partida #{self.pid} liberada", f"ADM {i.user.mention} liberou em {i.channel.mention}.")
+
+
+class Liberar(discord.ui.View):
+    def __init__(self, pid, valor):
+        super().__init__(timeout=None); self.pid, self.valor = pid, valor
+
+    @discord.ui.button(label="Liberar (ADM)", style=discord.ButtonStyle.primary, emoji="🔓")
+    async def liberar(self, i: discord.Interaction, b):
+        if not eh_mediador(i):
+            return await i.response.send_message("Só ADM/mediador libera.", ephemeral=True)
+        await i.response.send_modal(ModalLiberar(self.pid, self.valor))
 
 
 class ModalSala(discord.ui.Modal, title="Mandar a sala"):
@@ -365,10 +421,7 @@ class Mediador(discord.ui.View):
         self.stop()
         await i.response.edit_message(view=None)
         await i.channel.send(embed=caixa(f"Partida #{self.pid} encerrada", txt + "\nEsse canal apaga em 2 minutos."))
-        log = i.guild.get_channel(int(cfg(f"logs_{i.guild.id}", "0"))) or discord.utils.get(i.guild.text_channels, name="📋・logs-partidas")
-        if log:
-            try: await log.send(embed=caixa(f"📋 Partida #{self.pid}", txt + f"\nMediador: {i.user.mention}"))
-            except Exception: pass
+        await registrar(i.guild, ("❌" if ganhou is None else "🏆") + f" Partida #{self.pid} encerrada", txt + f"\nMediador: {i.user.mention}")
         await asyncio.sleep(120)
         try: await i.channel.delete(reason="Partida encerrada")
         except Exception: pass
@@ -388,6 +441,7 @@ class Mediador(discord.ui.View):
         vj = discord.ui.View(); vj.add_item(discord.ui.Button(label="Entrar e transmitir tela", url=url, emoji="📺"))
         await i.response.send_message(embed=t, view=vj)
         # pro SS: o mesmo link, vai direto pra chamada de quem tá transmitindo
+        await registrar(g, f"🔎 SS chamado · Partida #{self.pid}", f"{i.user.mention} chamou o SS em {i.channel.mention}.")
         e = caixa("🔎 PEDIDO DE ANÁLISE", f"Partida **#{self.pid}** em {i.channel.mention}\nPedido por {i.user.mention}\n\nToca em **Aceitar** e depois em **Ver a tela** pra entrar na chamada.")
         await ch.send(cargo_ss.mention if cargo_ss else "", embed=e, view=AceitarSS(i.channel.id, self.pid, url))
 
