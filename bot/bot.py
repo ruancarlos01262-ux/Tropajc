@@ -49,6 +49,7 @@ def cfg(k, padrao=""):
 
 
 def banner(): return cfg("banner", IMG + "banner.jpg")
+def emo(): return cfg("emoji", "🔥")
 def logo(): return cfg("logo", IMG + "logo.png")
 def nome(): return cfg("nome", "TROPA JC")
 
@@ -395,8 +396,27 @@ class AceitarSS(discord.ui.View):
             return await i.response.send_message("Essa partida já acabou.", ephemeral=True)
         await sala.set_permissions(i.user, view_channel=True, send_messages=True, attach_files=True)
         b.disabled = True; b.label = f"Aceito por {i.user.display_name}"
-        await i.response.edit_message(view=self)
-        await sala.send(embed=caixa("🔎 SS NA SALA", f"{i.user.mention} vai analisar os jogadores. Segue o que ele pedir."))
+        await i.message.edit(view=self)
+        await i.response.send_modal(ModalTela(sala.id, i.user.id))
+
+
+class ModalTela(discord.ui.Modal, title="Link pra transmitir a tela"):
+    link = discord.ui.TextInput(label="Link do Google Meet", placeholder="https://meet.google.com/abc-defg-hij", max_length=120)
+
+    def __init__(self, sala_id, ss_id):
+        super().__init__(); self.sala_id = sala_id
+        salvo = cfg(f"meet_{ss_id}")
+        if salvo: self.link.default = salvo
+
+    async def on_submit(self, i: discord.Interaction):
+        url = self.link.value.strip()
+        if not url.startswith("http"): url = "https://" + url
+        db.execute("INSERT OR REPLACE INTO cfg VALUES (?,?)", (f"meet_{i.user.id}", url)); db.commit()   # lembra o link do SS
+        sala = i.guild.get_channel(self.sala_id)
+        e = caixa("📺 TRANSMITIR TELA", f"{i.user.mention} vai analisar.\n\n**1.** Toca no botão abaixo\n**2.** Entra na chamada\n**3.** Toca em **Compartilhar tela** e deixa o SS ver o celular\n\nQuem não transmitir perde a partida.")
+        v = discord.ui.View(); v.add_item(discord.ui.Button(label="Entrar e transmitir tela", url=url, emoji="📺"))
+        await sala.send(embed=e, view=v)
+        await i.response.send_message("✅ Link mandado na sala.", ephemeral=True)
 
 
 @arv.command(description="(ADM) Cria as filas de um modo neste canal (uma por valor)")
@@ -452,10 +472,10 @@ async def config(i: discord.Interaction, cargo_adm: discord.Role | None = None, 
 
 
 @arv.command(description="(ADM) Muda o visual: banner (foto ou GIF), logo, nome e cor")
-async def visual(i: discord.Interaction, banner_url: str | None = None, logo_url: str | None = None, nome_org: str | None = None, cor_hex: str | None = None):
+async def visual(i: discord.Interaction, banner_url: str | None = None, logo_url: str | None = None, nome_org: str | None = None, cor_hex: str | None = None, emoji: str | None = None):
     if not eh_adm(i):
         return await i.response.send_message("Só ADM.", ephemeral=True)
-    for k, v in (("banner", banner_url), ("logo", logo_url), ("nome", nome_org)):
+    for k, v in (("banner", banner_url), ("logo", logo_url), ("nome", nome_org), ("emoji", emoji)):
         if v: db.execute("INSERT OR REPLACE INTO cfg VALUES (?,?)", (k, v.strip()))
     if cor_hex:
         try: db.execute("INSERT OR REPLACE INTO cfg VALUES ('cor', ?)", (str(int(cor_hex.strip().lstrip("#"), 16)),))
@@ -566,7 +586,7 @@ async def setup(i: discord.Interaction):
         avisos = await canal("📢・avisos", c_info, so_ler)
         await canal("🏆・ranking", c_info, so_ler)
         await canal("📝・vagas", c_info, so_ler)
-        await canal("❄️・transmitir-tela", c_info, so_ler)
+        await canal(f"{emo()}・transmitir-tela", c_info, so_ler)
         await canal("📊・feedback-adm", c_info)
         await canal("🎰・lojinha", c_info, so_ler)
         await canal("💬・chat", c_info)
@@ -577,14 +597,14 @@ async def setup(i: discord.Interaction):
         c_part = await cat("partidas", staff)
         c_tick = await cat("atendimento")
         abrir = await canal("📢・ticket", c_tick, so_ler)
-        for n in ("🎄・suporte", "🎄・reembolso", "🎄・receber-evento", "🎄・vaga-adm", "🎄・divulgação"):
+        for n in (f"{emo()}・suporte", f"{emo()}・reembolso", f"{emo()}・receber-evento", f"{emo()}・vaga-adm", f"{emo()}・divulgação"):
             await canal(n, c_tick, so_ler)
         c_tickets = await cat("tickets", staff)
         filas = {}
         for nomecat, suf in (("mob", "mobile"), ("misto", "misto"), ("emu", "emulador")):
             c = await cat(nomecat)
             for m in [k for k in MODOS if k.endswith(suf)]:
-                filas[m] = await canal(f"❄️・{m}", c, so_ler)
+                filas[m] = await canal(f"{emo()}・{m}", c, so_ler)
         await canal("🏆・ranking-diario", c_info, so_ler)
         c_tel = await cat("telagem")
         await canal("🔎・regras-telagem", c_tel, so_ler)
