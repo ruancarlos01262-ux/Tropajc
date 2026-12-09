@@ -107,11 +107,33 @@ def eh_mediador(i: discord.Interaction):
 intents = discord.Intents.default()
 intents.members = os.environ.get("JC_MEMBROS", "0") == "1"   # precisa ligar "Server Members Intent" no portal
 bot = discord.Client(intents=intents)
-arv = app_commands.CommandTree(bot)
+LIVRES = {"ativar", "licenca", "gerarkey", "ajuda"}
+DONO_BOT: set[int] = set()
+
+
+def licenca_ate(gid) -> float:
+    return float(cfg(f"lic_{gid}", "0") or 0)
+
+
+class Arvore(app_commands.CommandTree):
+    """Servidor sem licença ativa não usa o bot (menos /ativar, /licenca e /ajuda)."""
+    async def interaction_check(self, i: discord.Interaction) -> bool:
+        if i.user.id in DONO_BOT or not i.guild_id or (i.command and i.command.name in LIVRES) or licenca_ate(i.guild_id) > time.time():
+            return True
+        await i.response.send_message(embed=caixa("🔒 Bot sem licença", "Esse servidor não tem licença ativa.\nCompra uma key e usa `/ativar`."), ephemeral=True)
+        return False
+
+
+arv = Arvore(bot)
 
 
 @bot.event
 async def on_ready():
+    try:
+        app = await bot.application_info()
+        DONO_BOT.add(app.owner.id)
+        if app.team: DONO_BOT.update(m.id for m in app.team.members)
+    except Exception: pass
     for v in todos_valores():
         for mo in MODOS: bot.add_view(BotoesFila(v, mo))
     bot.add_view(PainelTicket()); bot.add_view(FecharTicket())
@@ -280,6 +302,8 @@ class BotoesFila(discord.ui.View):
 
 
 async def entrar_fila(i: discord.Interaction, modo: str, valor: int, gelo: str):
+    if licenca_ate(i.guild_id) < time.time() and i.user.id not in DONO_BOT:
+        return await i.response.send_message("🔒 A licença desse servidor acabou. Fala com o dono do servidor.", ephemeral=True)
     if any(i.user.id in l for l in FILAS.values()):
         return await i.response.send_message("Tu já tá numa fila. Sai dela primeiro.", ephemeral=True)
     falta = valor - jog(i.user.id)[0]
@@ -548,6 +572,47 @@ async def recado(i: discord.Interaction, mensagem: str):
         return await i.response.send_message("Só ADM/mediador.", ephemeral=True)
     db.execute("INSERT OR REPLACE INTO cfg VALUES (?,?)", (f"recado_{i.user.id}", mensagem)); db.commit()
     await i.response.send_message(f"✅ Tua mensagem: {mensagem}", ephemeral=True)
+
+
+# ---------------- licença (venda do bot) ----------------
+db.execute("CREATE TABLE IF NOT EXISTS keys (k TEXT PRIMARY KEY, dias INTEGER, usada INTEGER DEFAULT 0, guild INTEGER)")
+PLANOS = {"7 dias": 7, "15 dias": 15, "30 dias": 30, "1 ano": 365}
+
+
+@arv.command(description="(Dono do bot) Gera keys de licença pra vender")
+@app_commands.choices(plano=[app_commands.Choice(name=n, value=d) for n, d in PLANOS.items()])
+async def gerarkey(i: discord.Interaction, plano: app_commands.Choice[int], quantidade: app_commands.Range[int, 1, 20] = 1):
+    if i.user.id not in DONO_BOT:
+        return await i.response.send_message("Só o dono do bot.", ephemeral=True)
+    ks = []
+    for _ in range(quantidade):
+        k = "TJC-" + "-".join("".join(random.choices(string.ascii_uppercase + string.digits, k=4)) for _ in range(3))
+        db.execute("INSERT INTO keys (k, dias) VALUES (?,?)", (k, plano.value)); ks.append(k)
+    db.commit()
+    await i.response.send_message(embed=caixa(f"🔑 Keys · {plano.name}", "\n".join(f"`{k}`" for k in ks)), ephemeral=True)
+
+
+@arv.command(description="Ativa a licença do bot neste servidor com a tua key")
+async def ativar(i: discord.Interaction, key: str):
+    if not (isinstance(i.user, discord.Member) and i.user.guild_permissions.manage_guild):
+        return await i.response.send_message("Só o dono do servidor ativa.", ephemeral=True)
+    r = db.execute("SELECT dias, usada FROM keys WHERE k=?", (key.strip().upper(),)).fetchone()
+    if not r: return await i.response.send_message("❌ Key inválida.", ephemeral=True)
+    if r[1]: return await i.response.send_message("❌ Essa key já foi usada.", ephemeral=True)
+    base = max(time.time(), licenca_ate(i.guild_id))   # se já tem, soma os dias
+    ate = base + r[0] * 86400
+    db.execute("UPDATE keys SET usada=1, guild=? WHERE k=?", (i.guild_id, key.strip().upper()))
+    db.execute("INSERT OR REPLACE INTO cfg VALUES (?,?)", (f"lic_{i.guild_id}", str(ate))); db.commit()
+    await i.response.send_message(embed=caixa("✅ Licença ativada", f"+{r[0]} dias · válida até {discord.utils.format_dt(discord.utils.utcnow() + __import__('datetime').timedelta(seconds=ate - time.time()), 'F')}"))
+
+
+@arv.command(description="Mostra quanto tempo de licença falta neste servidor")
+async def licenca(i: discord.Interaction):
+    ate = licenca_ate(i.guild_id)
+    if ate < time.time():
+        return await i.response.send_message(embed=caixa("🔒 Sem licença", "Usa `/ativar` com uma key."), ephemeral=True)
+    dias = int((ate - time.time()) // 86400)
+    await i.response.send_message(embed=caixa("🔑 Licença", f"Faltam **{dias} dias**."), ephemeral=True)
 
 
 # ---------------- mensagem automática ----------------
