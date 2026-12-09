@@ -1,8 +1,8 @@
 """Bot da Tropa JC (Discord) — moeda JC só de diversão (não compra nem vira dinheiro).
 
 Comandos (barra /):
-  Jogadores: /diario /saldo /rank /desafiar /fila /sairfila /resgatar /loja /comprar /ajuda
-  ADM (permissão "Gerenciar servidor" ou cargo ADM): /dar /tirar /resultado /entregar /codigo /cargoloja
+  Jogadores: /diario /saldo /rank /perfil /desafiar /resgatar /loja /comprar /ajuda (filas: botões do /painel)
+  ADM (permissão "Gerenciar servidor" ou cargo ADM): /painel /visual /dar /tirar /resultado /codigo /cargoloja
 
 Token: variável de ambiente DISCORD_TOKEN (nunca no código).
 """
@@ -57,7 +57,7 @@ def moderno(e: discord.Embed, com_banner=True):
     e.color = int(cfg("cor", str(COR)))
     e.set_author(name=nome(), icon_url=logo())
     if com_banner: e.set_image(url=banner())
-    e.set_footer(text=f"{nome()} · JC$ é dinheiro da Tropa", icon_url=logo())
+    e.set_footer(text=nome(), icon_url=logo())
     e.timestamp = discord.utils.utcnow()
     return e
 
@@ -182,46 +182,10 @@ async def resultado(i: discord.Interaction, numero: int, vencedor: discord.Membe
 
 
 # ---------------- fila e sala ----------------
-@arv.command(description="Entra na fila pra jogar (sem aposta)")
-@app_commands.choices(modo=[app_commands.Choice(name=m, value=m) for m in MODOS])
-async def fila(i: discord.Interaction, modo: app_commands.Choice[str]):
-    db.execute("INSERT OR IGNORE INTO fila VALUES (?,?,?)", (modo.value, i.user.id, time.time())); db.commit()
-    ids = [u for (u,) in db.execute("SELECT uid FROM fila WHERE modo=? ORDER BY em", (modo.value,)).fetchall()]
-    precisa = MODOS[modo.value]
-    if len(ids) < precisa:
-        return await i.response.send_message(embed=caixa(f"🎮 Fila {modo.value}", f"{i.user.mention} entrou. **{len(ids)}/{precisa}** jogadores."))
-    escolhidos = ids[:precisa]
-    db.executemany("DELETE FROM fila WHERE modo=? AND uid=?", [(modo.value, u) for u in escolhidos])
-    random.shuffle(escolhidos)
-    t1, t2 = escolhidos[:precisa // 2], escolhidos[precisa // 2:]
-    c = db.execute("INSERT INTO partida (modo, jogadores, canal, estado, em) VALUES (?,?,?,?,?)",
-                   (modo.value, ",".join(map(str, escolhidos)), i.channel_id, "esperando_sala", time.time())); db.commit()
-    txt = (f"**Time 1:** {' '.join(f'<@{u}>' for u in t1)}\n**Time 2:** {' '.join(f'<@{u}>' for u in t2)}\n\n"
-           f"⏳ Criando a sala… o ID e a senha chegam no teu privado.\n(ADM: `/entregar {c.lastrowid} ID SENHA`)")
-    await i.response.send_message(" ".join(f"<@{u}>" for u in escolhidos), embed=caixa(f"✅ Partida #{c.lastrowid} · {modo.value}", txt))
 
 
-@arv.command(description="Sai da fila")
-async def sairfila(i: discord.Interaction):
-    db.execute("DELETE FROM fila WHERE uid=?", (i.user.id,)); db.commit()
-    await i.response.send_message("Saiu da fila.", ephemeral=True)
 
 
-@arv.command(description="(ADM ou bot de sala) Manda ID e senha da sala pros jogadores da partida")
-async def entregar(i: discord.Interaction, partida: int, sala_id: str, senha: str):
-    if not eh_adm(i):
-        return await i.response.send_message("Só ADM.", ephemeral=True)
-    r = db.execute("SELECT jogadores, modo FROM partida WHERE id=?", (partida,)).fetchone()
-    if not r:
-        return await i.response.send_message("Partida não encontrada.", ephemeral=True)
-    falhou = []
-    for u in map(int, r[0].split(",")):
-        try:
-            await (await bot.fetch_user(u)).send(embed=caixa(f"🎮 Tua sala · Partida #{partida} ({r[1]})", f"**ID:** `{sala_id}`\n**Senha:** `{senha}`\nBoa partida! 🔥"))
-        except Exception:
-            falhou.append(f"<@{u}>")
-    db.execute("UPDATE partida SET estado='sala_entregue' WHERE id=?", (partida,)); db.commit()
-    await i.response.send_message("✅ Sala enviada no privado." + (f"\nNão consegui mandar pra: {' '.join(falhou)} (privado fechado)." if falhou else ""), ephemeral=True)
 
 
 
@@ -242,6 +206,7 @@ def embed_fila(valor, modo):
     e = discord.Embed(title=f"⚔️  {modo.upper()}  ·  {jc(valor)}",
                       description=(f"```\n💰 Valor   {jc(valor)}\n🏆 Prêmio  {jc(valor * MODOS[modo])}\n```\n" + "\n\n".join(linhas)))
     moderno(e)
+    e.set_image(url=cfg(f"img_{modo}", banner()))   # foto/GIF que o ADM escolheu pra essa fila
     e.set_thumbnail(url=logo())
     return e
 
@@ -272,7 +237,8 @@ class BotoesFila(discord.ui.View):
         for g in GELOS:
             l = FILAS.get((self.valor, self.modo, g), [])
             if i.user.id in l: l.remove(i.user.id); somar(i.user.id, self.valor); saiu = True
-        await i.response.send_message("Saiu da fila, o valor voltou pro teu saldo." if saiu else "Tu não tá nessa fila.", ephemeral=True)
+        if saiu: await i.response.defer()
+        else: await i.response.send_message("Tu não tá nessa fila.", ephemeral=True)
         await atualizar(self.valor, self.modo)
 
 
@@ -286,11 +252,11 @@ async def entrar_fila(i: discord.Interaction, modo: str, valor: int, gelo: str):
     somar(i.user.id, -valor); l.append(i.user.id)
     precisa = MODOS[modo]
     if len(l) < precisa:
-        await i.response.send_message(f"✅ Tu entrou na fila **{modo} · {jc(valor)} · {GELOS[gelo]}**.", ephemeral=True)
+        await i.response.defer()          # sem mensagem: o nome só aparece na lista da fila
         return await atualizar(valor, modo)
     jogadores = l[:precisa]; del l[:precisa]
     random.shuffle(jogadores)
-    await i.response.send_message("✅ Fila fechou! Abrindo a sala…", ephemeral=True)
+    await i.response.defer()
     await atualizar(valor, modo)
     await abrir_sala(i.guild, modo, valor, gelo, jogadores)
 
@@ -390,9 +356,12 @@ class Mediador(discord.ui.View):
 
 @arv.command(description="(ADM) Cria as filas de um modo neste canal (uma por valor)")
 @app_commands.choices(modo=[app_commands.Choice(name=m, value=m) for m in MODOS])
-async def painel(i: discord.Interaction, modo: app_commands.Choice[str]):
+@app_commands.describe(imagem="Link da foto ou GIF que aparece embaixo dessas filas")
+async def painel(i: discord.Interaction, modo: app_commands.Choice[str], imagem: str | None = None):
     if not eh_adm(i):
         return await i.response.send_message("Só ADM.", ephemeral=True)
+    if imagem:
+        db.execute("INSERT OR REPLACE INTO cfg VALUES (?,?)", (f"img_{modo.value}", imagem.strip())); db.commit()
     await i.response.send_message(f"✅ Criando as filas **{modo.value}**…", ephemeral=True)
     for v in VALORES:
         msg = await i.followup.send(embed=embed_fila(v, modo.value), view=BotoesFila(v, modo.value), wait=True)
@@ -493,7 +462,7 @@ async def cargoloja(i: discord.Interaction, cargo: discord.Role, reais: app_comm
 async def ajuda(i: discord.Interaction):
     await i.response.send_message(embed=caixa("📖 Bot da Tropa JC", (
         "**/diario** pega moedas todo dia\n**/saldo** · **/rank**\n**/resgatar** código dos vídeos\n"
-        "**/desafiar** x1 valendo moeda JC\n**/fila** 1v1, 2v2 ou 4v4 (a sala chega no privado) · **/sairfila**\n"
+        "**/desafiar** x1\n"
         "**/loja** · **/comprar** cargos\n**/painel** (ADM) põe o painel de filas\n\n💵 JC$ é o dinheiro da Tropa: não se compra e não vira dinheiro de verdade.")), ephemeral=True)
 
 
