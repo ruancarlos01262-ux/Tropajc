@@ -369,9 +369,14 @@ class Mediador(discord.ui.View):
         if not ch:
             return await i.response.send_message("Não tem canal de SS. Roda o /setup.", ephemeral=True)
         cargo_ss = g.get_role(int(cfg(f"cargo_ss_{g.id}", "0") or 0))
-        e = caixa("🔎 PEDIDO DE ANÁLISE", f"Partida **#{self.pid}** em {i.channel.mention}\nPedido por {i.user.mention}\n\nQuem aceitar entra na sala pra analisar os jogadores.")
-        await ch.send(cargo_ss.mention if cargo_ss else "", embed=e, view=AceitarSS(i.channel.id, self.pid))
-        await i.response.send_message("🔎 SS chamado! Aguarda um analista aceitar.")
+        url = f"https://meet.jit.si/TropaJC-{self.pid}-" + "".join(random.choices(string.ascii_letters + string.digits, k=10))
+        # pro jogador: entra na chamada e compartilha a tela já
+        t = caixa("📺 TRANSMITIR TELA", "O SS foi chamado.\n\n**1.** Toca no botão abaixo\n**2.** Entra na chamada\n**3.** Toca em **Compartilhar tela**\n\nO SS entra na tua chamada e analisa. Quem não transmitir perde a partida.")
+        vj = discord.ui.View(); vj.add_item(discord.ui.Button(label="Entrar e transmitir tela", url=url, emoji="📺"))
+        await i.response.send_message(embed=t, view=vj)
+        # pro SS: o mesmo link, vai direto pra chamada de quem tá transmitindo
+        e = caixa("🔎 PEDIDO DE ANÁLISE", f"Partida **#{self.pid}** em {i.channel.mention}\nPedido por {i.user.mention}\n\nToca em **Aceitar** e depois em **Ver a tela** pra entrar na chamada.")
+        await ch.send(cargo_ss.mention if cargo_ss else "", embed=e, view=AceitarSS(i.channel.id, self.pid, url))
 
     @discord.ui.button(label="Time 1 venceu", style=discord.ButtonStyle.primary, emoji="🔵", row=1)
     async def v1(self, i, _): await self.fechar(i, self.t1)
@@ -384,8 +389,9 @@ class Mediador(discord.ui.View):
 
 
 class AceitarSS(discord.ui.View):
-    def __init__(self, canal_id, pid):
+    def __init__(self, canal_id, pid, url):
         super().__init__(timeout=None); self.canal_id, self.pid = canal_id, pid
+        self.add_item(discord.ui.Button(label="Ver a tela (entrar na chamada)", url=url, emoji="📺"))
 
     @discord.ui.button(label="Aceitar análise", style=discord.ButtonStyle.success, emoji="✅")
     async def aceitar(self, i: discord.Interaction, b):
@@ -396,27 +402,8 @@ class AceitarSS(discord.ui.View):
             return await i.response.send_message("Essa partida já acabou.", ephemeral=True)
         await sala.set_permissions(i.user, view_channel=True, send_messages=True, attach_files=True)
         b.disabled = True; b.label = f"Aceito por {i.user.display_name}"
-        await i.message.edit(view=self)
-        await i.response.send_modal(ModalTela(sala.id, i.user.id))
-
-
-class ModalTela(discord.ui.Modal, title="Link pra transmitir a tela"):
-    link = discord.ui.TextInput(label="Link do Google Meet", placeholder="https://meet.google.com/abc-defg-hij", max_length=120)
-
-    def __init__(self, sala_id, ss_id):
-        super().__init__(); self.sala_id = sala_id
-        salvo = cfg(f"meet_{ss_id}")
-        if salvo: self.link.default = salvo
-
-    async def on_submit(self, i: discord.Interaction):
-        url = self.link.value.strip()
-        if not url.startswith("http"): url = "https://" + url
-        db.execute("INSERT OR REPLACE INTO cfg VALUES (?,?)", (f"meet_{i.user.id}", url)); db.commit()   # lembra o link do SS
-        sala = i.guild.get_channel(self.sala_id)
-        e = caixa("📺 TRANSMITIR TELA", f"{i.user.mention} vai analisar.\n\n**1.** Toca no botão abaixo\n**2.** Entra na chamada\n**3.** Toca em **Compartilhar tela** e deixa o SS ver o celular\n\nQuem não transmitir perde a partida.")
-        v = discord.ui.View(); v.add_item(discord.ui.Button(label="Entrar e transmitir tela", url=url, emoji="📺"))
-        await sala.send(embed=e, view=v)
-        await i.response.send_message("✅ Link mandado na sala.", ephemeral=True)
+        await i.response.edit_message(view=self)
+        await sala.send(embed=caixa("🔎 SS NA SALA", f"{i.user.mention} aceitou e tá entrando na chamada pra ver a tela."))
 
 
 @arv.command(description="(ADM) Cria as filas de um modo neste canal (uma por valor)")
