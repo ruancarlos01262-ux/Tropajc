@@ -56,8 +56,9 @@ summary{list-style:none;cursor:pointer;padding:16px 0;font-weight:700;font-size:
 summary::after{content:"+";color:var(--lar);font-size:20px;line-height:1}
 details[open] summary::after{content:"–"}
 details p{color:var(--fraco);font-size:14px;line-height:1.5;padding-bottom:16px}
-.video{position:relative;margin-top:18px;border-radius:22px;overflow:hidden;border:1px solid var(--borda);background:#000;aspect-ratio:9/16;max-height:560px;width:100%}
-.video video{width:100%;height:100%;object-fit:cover;display:block}
+.video{position:relative;margin:18px auto 0;border-radius:22px;overflow:hidden;border:1px solid var(--borda);background:#000;aspect-ratio:9/16;width:100%;max-width:400px}
+.video video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+video:fullscreen,video:-webkit-full-screen{object-fit:contain!important;width:100%;height:100%;background:#000}
 .aviso{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;background:rgba(255,209,102,.07);border:1px solid rgba(255,209,102,.35);margin-top:16px;font-size:13.5px;line-height:1.5}
 .aviso .ponto{width:9px;height:9px;border-radius:50%;background:#FFD166;flex:none;margin-top:6px}
 .inapp{display:none;padding:14px;border-radius:16px;border:1px solid rgba(255,209,102,.4);background:rgba(255,209,102,.07);margin-top:14px;font-size:13.5px;line-height:1.5}
