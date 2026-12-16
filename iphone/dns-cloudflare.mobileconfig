@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>DNSSettings</key>
+      <dict>
+        <key>DNSProtocol</key><string>HTTPS</string>
+        <key>ServerURL</key><string>https://cloudflare-dns.com/dns-query</string>
+        <key>ServerAddresses</key>
+        <array><string>1.1.1.1</string><string>1.0.0.1</string><string>2606:4700:4700::1111</string><string>2606:4700:4700::1001</string></array>
+      </dict>
+      <key>PayloadDisplayName</key><string>DNS rápido (Cloudflare)</string>
+      <key>PayloadIdentifier</key><string>com.tropajc.dns.cloudflare.config</string>
+      <key>PayloadType</key><string>com.apple.dnsSettings.managed</string>
+      <key>PayloadUUID</key><string>08E5718F-996D-4418-A5F9-3D29D1C0111E</string>
+      <key>PayloadVersion</key><integer>1</integer>
+    </dict>
+  </array>
+  <key>PayloadDescription</key><string>Troca o DNS pelo da Cloudflare (1.1.1.1). Pra tirar: Ajustes → Geral → VPN e Gerenciamento de Dispositivo.</string>
+  <key>PayloadDisplayName</key><string>PRO JC · DNS rápido</string>
+  <key>PayloadIdentifier</key><string>com.tropajc.dns.cloudflare</string>
+  <key>PayloadRemovalDisallowed</key><false/>
+  <key>PayloadType</key><string>Configuration</string>
+  <key>PayloadUUID</key><string>6F9A3FB0-AF9C-4A8F-B0F3-A7533805B45F</string>
+  <key>PayloadVersion</key><integer>1</integer>
+</dict>
+</plist>

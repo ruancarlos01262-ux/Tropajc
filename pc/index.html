@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>PRO JC · PC</title>
+<link rel="icon" href="../sensi/icone.png">
+<link rel="stylesheet" href="../app.css">
+</head>
+<body>
+<div id="abertura"><div class="ab-logo">JC</div><div class="ab-txt">PRO JC <span>PC</span></div><div class="ab-bar"><i></i></div></div>
+<main id="app">
+  <div class="topo"><div class="logo">JC</div><b>PRO <span>JC</span></b><span class="plat">PC</span></div>
+
+  <!-- ============ INÍCIO / CONECTAR ============ -->
+  <section data-tela="inicio" class="tela ativa">
+    <div class="rot">◆ PRO JC · Computador</div>
+    <h1>Ativa pelo <span>PC</span>,<br>sem pareamento</h1>
+    <p class="sub">Liga o celular Android no computador com o cabo USB e ativa as funções do PRO JC direto daqui. Não precisa instalar nada no PC.</p>
+
+    <div id="semSuporte" class="erro oculto">Teu navegador não conecta no USB. Abre esse site no <b>Google Chrome</b> ou no <b>Microsoft Edge</b> do computador (no celular e no iPhone não funciona).</div>
+
+    <div class="card destaque">
+      <div class="status"><span class="ponto" id="ponto"></span><span id="statusTxt">Celular desconectado</span></div>
+      <p class="fraco" id="aparelho" style="margin-top:10px"></p>
+      <button class="btn" id="conectar">Conectar celular</button>
+      <button class="btn2 oculto" id="desconectar">Desconectar</button>
+    </div>
+
+    <div class="card">
+      <div class="passo"><span class="n">1</span>Liga a depuração USB no celular</div>
+      <ol class="passos">
+        <li>Configurações → <b>Sobre o telefone</b> → toca <b>7 vezes</b> em <b>Número da versão</b> (no Xiaomi: “Versão da MIUI/HyperOS”).</li>
+        <li>Volta em Configurações → <b>Opções do desenvolvedor</b> → liga <b>Depuração USB</b>.</li>
+        <li>No Xiaomi, liga também <b>Depuração USB (configurações de segurança)</b>.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <div class="passo"><span class="n">2</span>Liga o cabo e toca em Conectar</div>
+      <ol class="passos">
+        <li>Usa um cabo que <b>passa dados</b> (cabo só de carregar não funciona).</li>
+        <li>Toca em <b>Conectar celular</b> aqui em cima e escolhe o teu celular na lista.</li>
+        <li>No celular vai aparecer <b>“Permitir depuração USB?”</b> → marca <b>Sempre permitir</b> → <b>Permitir</b>.</li>
+      </ol>
+      <div class="aviso">Se der “aparelho ocupado”: fecha qualquer outro programa de ADB aberto no PC (ex.: scrcpy, Android Studio) e tenta de novo.</div>
+    </div>
+  </section>
+
+  <!-- ============ FUNÇÕES ============ -->
+  <section data-tela="funcoes" class="tela">
+    <div class="rot">◆ Funções</div>
+    <h1>Ativar no <span>celular</span></h1>
+    <div id="precisaConectar" class="aviso">Conecta o celular primeiro (aba Início).</div>
+
+    <div class="card">
+      <div class="passo"><span class="n">🎮</span>Jogo</div>
+      <div class="chips" id="jogoSel"><span class="chip sel" data-v="com.dts.freefireth">Free Fire</span><span class="chip" data-v="com.dts.freefiremax">Free Fire MAX</span></div>
+    </div>
+
+    <div class="card" id="funcs">
+      <div class="func"><span class="bi">🟠</span><div><b>Gráfico de massinha</b><small>Textura leve só no jogo (usa o ANGLE do Android)</small></div><button data-f="massinha">Ativar</button></div>
+      <div style="padding:0 0 10px 56px"><div class="chips" id="nivel"><span class="chip sel" data-v="1">Leve</span><span class="chip" data-v="2">Média</span><span class="chip" data-v="3">Forte</span><span class="chip" data-v="4">Extrema</span></div></div>
+      <div class="func"><span class="bi">⚡</span><div><b>Modo Foco</b><small>Fecha os apps de trás, tira animações, desempenho no máximo</small></div><button data-f="foco">Ativar</button></div>
+      <div class="func"><span class="bi">📊</span><div><b>FPS do sistema</b><small>Contador do próprio celular no canto da tela</small></div><button data-f="fps">Ativar</button></div>
+      <div class="func"><span class="bi">🖥</span><div><b>Taxa de atualização máxima</b><small>Trava a tela no máximo de Hz do celular</small></div><button data-f="hz">Ativar</button></div>
+      <div class="func"><span class="bi">🔕</span><div><b>Não Perturbe</b><small>Sem notificação no meio da partida</small></div><button data-f="dnd">Ativar</button></div>
+      <div class="func"><span class="bi">🌐</span><div><b>DNS rápido</b><small>DNS privado da Cloudflare (1.1.1.1)</small></div><button data-f="dns">Ativar</button></div>
+      <div class="func"><span class="bi">🛡</span><div><b>Liberar PRO JC e RAIZ</b><small>Dá as permissões e tira da economia de bateria (menu flutuante e FPS não somem mais)</small></div><button data-f="liberar">Liberar</button></div>
+    </div>
+
+    <div class="card">
+      <div class="passo"><span class="n">📱</span>Largura da tela (DPI)</div>
+      <p class="fraco">Igual “Largura mínima” das Opções do desenvolvedor. Número maior = tudo menor na tela.</p>
+      <div class="linha"><div class="t"><span>Largura mínima</span><b id="largVal">--</b></div></div>
+      <input type="range" id="larg" min="300" max="800" step="10" disabled>
+      <button class="btn" id="aplicarLarg" disabled>Aplicar largura</button>
+      <button class="btn2" id="fabricaLarg">Voltar de fábrica</button>
+      <div id="manter" class="ok oculto">Ficou bom? <b id="manterSeg">15</b>s pra voltar sozinho. <button class="btn" id="manterSim">Manter</button></div>
+    </div>
+
+    <button class="btn2" id="normal">↺ Voltar tudo ao normal</button>
+    <div class="terminal" id="log">PRO JC PC pronto.</div>
+  </section>
+
+  <!-- ============ SENSI ============ -->
+  <section data-tela="sensi" class="tela">
+    <div class="rot">◆ Sensibilidade · 0 a 200</div>
+    <h1>Gerador de <span>Sensi</span></h1>
+    <div class="abas2"><button class="ab sel" data-sub="gerar">Gerar a minha</button><button class="ab" data-sub="famosos">Sensi dos famosos</button></div>
+    <div data-subtela="gerar">
+      <div class="card">
+        <div class="passo"><span class="n">1</span>Teu celular</div>
+        <p class="fraco" id="celInfo">Conectado, a gente lê o tamanho da tela sozinho. Sem conectar, escolhe abaixo.</p>
+        <div class="linha"><div class="t"><span>Tela (polegadas)</span><b id="polVal">6.5</b></div></div><input type="range" id="pol" min="5" max="7.2" step="0.1" value="6.5">
+        <div class="chips" id="hz" style="margin-top:12px"><span class="chip sel" data-v="60">60 Hz</span><span class="chip" data-v="90">90 Hz</span><span class="chip" data-v="120">120 Hz</span><span class="chip" data-v="144">144 Hz</span></div>
+      </div>
+      <div class="card">
+        <div class="passo"><span class="n">2</span>Dedos</div>
+        <div class="chips" id="dedos"><span class="chip" data-v="2">2 dedos</span><span class="chip sel" data-v="3">3 dedos</span><span class="chip" data-v="4">4+ dedos</span></div>
+        <div class="passo" style="margin-top:16px"><span class="n">3</span>Estilo</div>
+        <div class="chips" id="estilo"><span class="chip" data-v="rush">Rush</span><span class="chip sel" data-v="eq">Equilibrado</span><span class="chip" data-v="prec">Preciso</span></div>
+        <div class="passo" style="margin-top:16px"><span class="n">4</span>A mira passa da cabeça?</div>
+        <div class="chips" id="ajuste"><span class="chip" data-v="-12">Passa muito</span><span class="chip sel" data-v="0">Tá certa</span><span class="chip" data-v="12">Não chega</span></div>
+      </div>
+      <button class="btn" id="gerar">Gerar minha sensi</button>
+      <div id="resSensi" class="card oculto"></div>
+    </div>
+    <div data-subtela="famosos" class="oculto">
+      <p class="sub">Valores divulgados na internet. Mudam toda hora: usa como ponto de partida.</p>
+      <div id="listaFamosos"></div>
+      <div class="aviso">Sem sensi publicada de forma confiável pra outros nomes ainda. A gente não inventa número.</div>
+    </div>
+  </section>
+
+  <!-- ============ TREINO ============ -->
+  <section data-tela="treino" class="tela">
+    <div class="rot">◆ Treino · 30 segundos</div>
+    <h1>Treino de <span>capa</span></h1>
+    <p class="sub">Arrasta com o mouse pra mirar e clica em <b>ATIRAR</b>. Cabeça vale 3.</p>
+    <div class="jogo-wrap"><canvas id="jogo" width="720" height="960"></canvas>
+      <div id="jogoTela" class="jogo-tela"><b id="jogoTit">PRONTO?</b><span id="jogoSub">Recorde: <i id="recorde">0</i></span><button class="btn" id="jogoIni">Começar</button></div>
+      <button id="atirar" class="atirar">ATIRAR</button>
+    </div>
+  </section>
+
+  <!-- ============ COMANDOS ============ -->
+  <section data-tela="comandos" class="tela">
+    <div class="rot">◆ Comandos</div>
+    <h1>Terminal <span>JC</span></h1>
+    <p class="sub">Pra quem sabe o que tá fazendo. Comandos de tela pedem confirmação de 15 s.</p>
+    <div class="card">
+      <input type="text" id="cmd" placeholder="ex.: wm size" autocapitalize="off" autocomplete="off">
+      <button class="btn" id="rodar">Rodar</button>
+      <div class="chips" id="prontos" style="margin-top:10px"><span class="chip" data-c="wm size">wm size</span><span class="chip" data-c="wm density">wm density</span><span class="chip" data-c="getprop ro.product.model">modelo</span><span class="chip" data-c="dumpsys battery | grep -E 'level|temperature'">bateria</span><span class="chip" data-c="settings get system peak_refresh_rate">Hz</span></div>
+      <div class="terminal" id="saida">$</div>
+    </div>
+  </section>
+  <footer>PRO JC · Tropa JC · <a href="../">Voltar pro site</a><br>Funções oficiais do Android, sem mexer nos arquivos do jogo.</footer>
+</main>
+<nav class="barra">
+  <button data-vai="inicio" class="sel">⌂<small>Início</small></button>
+  <button data-vai="funcoes">⚡<small>Funções</small></button>
+  <button data-vai="sensi">◎<small>Sensi</small></button>
+  <button data-vai="treino">✦<small>Treino</small></button>
+  <button data-vai="comandos">›_<small>Comandos</small></button>
+</nav>
+<script src="adb.js"></script>
+<script src="../app-comum.js"></script>
+<script src="pc.js"></script>
+</body>
+</html>

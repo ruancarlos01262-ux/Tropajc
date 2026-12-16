@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0A090C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PRO JC">
+<title>PRO JC · iPhone</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="../sensi/icone.png">
+<link rel="stylesheet" href="../app.css">
+</head>
+<body>
+<div id="abertura"><div class="ab-logo">JC</div><div class="ab-txt">PRO JC <span>iPhone</span></div><div class="ab-bar"><i></i></div></div>
+
+<main id="app">
+  <div class="topo"><div class="logo">JC</div><b>PRO <span>JC</span></b><span class="plat">iPhone</span></div>
+
+  <!-- ================= INÍCIO ================= -->
+  <section data-tela="inicio" class="tela ativa">
+    <div class="rot">◆ PRO JC · iPhone</div>
+    <h1>Teu iPhone <span>pronto</span><br>pra jogar</h1>
+    <p class="sub">Tudo que a Apple deixa fazer, num lugar só. Sem hack, sem risco de ban.</p>
+
+    <div id="instalar" class="card destaque oculto">
+      <div class="passo"><span class="n">!</span>Salva o PRO JC na tela inicial</div>
+      <p class="fraco">Toca em <b>Compartilhar</b> <span class="ico-share">⬆</span> no Safari e depois em <b>“Adicionar à Tela de Início”</b>. Vira um app, em tela cheia.</p>
+    </div>
+
+    <div class="grade">
+      <button class="bloco" data-vai="modo"><span class="bi">⚡</span><b>Modo JC</b><small>Atalho que prepara o iPhone quando abre o jogo</small></button>
+      <button class="bloco" data-vai="sensi"><span class="bi">🎯</span><b>Sensi</b><small>Gerador + sensi dos famosos</small></button>
+      <button class="bloco" data-vai="treino"><span class="bi">🔥</span><b>Treino de capa</b><small>Minijogo de mira com placar</small></button>
+      <button class="bloco" data-vai="testes"><span class="bi">📶</span><b>Testes</b><small>Ping, toque e reflexo</small></button>
+      <button class="bloco" data-vai="hud"><span class="bi">🖐</span><b>HUDs prontos</b><small>2, 3 e 4 dedos</small></button>
+      <button class="bloco" data-vai="guia"><span class="bi">⚙</span><b>Ajustes do iPhone</b><small>O que ligar e desligar</small></button>
+    </div>
+
+    <div class="card">
+      <div class="passo"><span class="n">i</span>O que dá e o que não dá no iPhone</div>
+      <p class="fraco">A Apple não deixa nenhum app mexer no gráfico do jogo. Por isso <b>massinha, DPI, tela esticada e menu flutuante não existem no iPhone</b> — nem aqui nem em lugar nenhum. Se alguém promete isso no iPhone, é golpe.</p>
+    </div>
+  </section>
+
+  <!-- ================= MODO JC (Atalhos) ================= -->
+  <section data-tela="modo" class="tela">
+    <button class="voltar" data-vai="inicio">‹ Início</button>
+    <div class="rot">◆ Atalhos da Apple</div>
+    <h1>Modo <span>JC</span></h1>
+    <p class="sub">Uma automação do app <b>Atalhos</b> (já vem no iPhone). Quando tu abrir o Free Fire, ela prepara o celular sozinha. Quando fechar, volta tudo.</p>
+
+    <div class="card">
+      <div class="passo"><span class="n">✓</span>O que o Modo JC faz</div>
+      <ul class="lista">
+        <li>Liga o <b>Não Perturbe</b> — nada de notificação no meio da partida</li>
+        <li>Desliga o <b>Modo Pouca Energia</b> — ele segura o desempenho</li>
+        <li>Brilho no <b>máximo</b></li>
+        <li>Avisa se a <b>bateria</b> estiver abaixo de 20%</li>
+        <li>Quando fecha o jogo, desliga o Não Perturbe de novo</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="passo"><span class="n">1</span>Quando ABRIR o jogo</div>
+      <ol class="passos">
+        <li>Abre o app <b>Atalhos</b> → aba <b>Automação</b> → <b>+</b> (Nova Automação).</li>
+        <li>Escolhe <b>App</b> → toca em <b>Escolher</b> → marca o <b>Free Fire</b> (e o Free Fire MAX, se tiver).</li>
+        <li>Deixa marcado <b>“É Aberto”</b> e escolhe <b>“Executar Imediatamente”</b>. Toca em <b>Seguinte</b>.</li>
+        <li>Toca em <b>Nova Automação em Branco</b> e adiciona as ações (usa a busca lá embaixo):
+          <div class="acoes"><span>Definir Foco → Não Perturbe → Ativado</span><span>Definir Modo Pouca Energia → Desativado</span><span>Definir Brilho → 100%</span><span>Obter Nível da Bateria</span><span>Se → Nível da Bateria → é menor que → 20</span><span>Mostrar Notificação → “Bateria baixa! Coloca no carregador 🔋”</span><span>Fim do Se</span></div></li>
+        <li>Toca em <b>OK</b>. Pronto!</li>
+      </ol>
+    </div>
+    <div class="card">
+      <div class="passo"><span class="n">2</span>Quando FECHAR o jogo</div>
+      <ol class="passos">
+        <li>Nova Automação → <b>App</b> → Free Fire → marca só <b>“É Fechado”</b> → <b>Executar Imediatamente</b>.</li>
+        <li>Adiciona: <div class="acoes"><span>Definir Foco → Não Perturbe → Desativado</span><span>Definir Brilho → 60%</span></div></li>
+      </ol>
+    </div>
+    <div class="card">
+      <div class="passo"><span class="n">★</span>Botão na tela inicial (opcional)</div>
+      <p class="fraco">Faz um atalho comum (aba <b>Atalhos</b> → <b>+</b>) com as mesmas ações da parte 1 e no fim <b>Abrir App → Free Fire</b>. Depois segura o dedo na tela inicial → <b>+</b> → <b>Atalhos</b> e coloca o widget. Um toque: prepara o iPhone e já abre o jogo.</p>
+    </div>
+    <div class="aviso">O iPhone 15 em diante já liga o <b>Modo de Jogo</b> sozinho quando o jogo está em tela cheia (diminui o que roda em segundo plano). O Modo JC soma com ele.</div>
+
+    <div class="card">
+      <div class="passo"><span class="n">🌐</span>DNS rápido (opcional)</div>
+      <p class="fraco">Perfil oficial de configuração que troca o DNS pelo da Cloudflare (1.1.1.1). Ajuda os jogos e sites a <b>encontrar o servidor mais rápido</b> e às vezes estabiliza a conexão. Não é milagre no ping.</p>
+      <a class="btn" href="dns-cloudflare.mobileconfig">Baixar perfil de DNS</a>
+      <p class="dica">Depois de baixar: Ajustes → <b>Perfil Transferido</b> → Instalar. Pra tirar: Ajustes → Geral → VPN e Gerenciamento de Dispositivo → apagar o perfil.</p>
+    </div>
+  </section>
+
+  <!-- ================= SENSI ================= -->
+  <section data-tela="sensi" class="tela">
+    <button class="voltar" data-vai="inicio">‹ Início</button>
+    <div class="rot">◆ Sensibilidade · 0 a 200</div>
+    <h1>Gerador de <span>Sensi</span></h1>
+    <div class="abas2"><button class="ab sel" data-sub="gerar">Gerar a minha</button><button class="ab" data-sub="famosos">Sensi dos famosos</button></div>
+
+    <div data-subtela="gerar">
+      <div class="card">
+        <div class="passo"><span class="n">1</span>Teu iPhone</div>
+        <select id="modelo"></select>
+        <p class="dica" id="modeloInfo"></p>
+      </div>
+      <div class="card">
+        <div class="passo"><span class="n">2</span>Quantos dedos tu joga?</div>
+        <div class="chips" id="dedos"><span class="chip" data-v="2">2 dedos</span><span class="chip sel" data-v="3">3 dedos</span><span class="chip" data-v="4">4+ dedos</span></div>
+        <div class="passo" style="margin-top:16px"><span class="n">3</span>Teu estilo</div>
+        <div class="chips" id="estilo"><span class="chip" data-v="rush">Rush (rápido)</span><span class="chip sel" data-v="eq">Equilibrado</span><span class="chip" data-v="prec">Preciso / sniper</span></div>
+        <div class="passo" style="margin-top:16px"><span class="n">4</span>A mira passa da cabeça?</div>
+        <div class="chips" id="ajuste"><span class="chip" data-v="-12">Passa muito</span><span class="chip sel" data-v="0">Tá certa / não sei</span><span class="chip" data-v="12">Não chega</span></div>
+      </div>
+      <button class="btn" id="gerar">Gerar minha sensi</button>
+      <div id="resSensi" class="card oculto"></div>
+    </div>
+
+    <div data-subtela="famosos" class="oculto">
+      <p class="sub">Valores que foram divulgados na internet. Cada site mostra um número diferente e eles mudam de sensi toda hora — usa como ponto de partida e ajusta no teu celular. Quando o valor é de antes da escala ir até 200, a gente avisa.</p>
+      <div id="listaFamosos"></div>
+      <div class="aviso">Não achamos sensi publicada de forma confiável para outros nomes (Bak, Marechal, Thurzin, El Gato...). Quando eles divulgarem, a gente coloca aqui. Não inventamos número.</div>
+    </div>
+  </section>
+
+  <!-- ================= TREINO ================= -->
+  <section data-tela="treino" class="tela">
+    <button class="voltar" data-vai="inicio">‹ Início</button>
+    <div class="rot">◆ Treino · 30 segundos</div>
+    <h1>Treino de <span>capa</span></h1>
+    <p class="sub">Arrasta o dedo pra mover a mira e toca em <b>ATIRAR</b>. Cabeça vale 3, corpo vale 1.</p>
+    <div class="jogo-wrap"><canvas id="jogo" width="720" height="960"></canvas>
+      <div id="jogoTela" class="jogo-tela"><b id="jogoTit">PRONTO?</b><span id="jogoSub">Recorde: <i id="recorde">0</i></span><button class="btn" id="jogoIni">Começar</button></div>
+      <button id="atirar" class="atirar">ATIRAR</button>
+    </div>
+  </section>
+
+  <!-- ================= TESTES ================= -->
+  <section data-tela="testes" class="tela">
+    <button class="voltar" data-vai="inicio">‹ Início</button>
+    <div class="rot">◆ Testes</div>
+    <h1>Testa teu <span>iPhone</span></h1>
+    <div class="card">
+      <div class="passo"><span class="n">📶</span>Teste de ping</div>
+      <p class="fraco">Mede quanto tempo a internet demora pra responder agora (Brasil).</p>
+      <div class="medidor"><b id="pingVal">--</b><span>ms</span></div>
+      <p class="dica" id="pingTxt">Toca pra testar</p>
+      <button class="btn" id="pingBtn">Testar ping</button>
+    </div>
+    <div class="card">
+      <div class="passo"><span class="n">🖐</span>Teste de toque</div>
+      <p class="fraco">Coloca vários dedos na área abaixo e mexe.</p>
+      <div id="toqueArea" class="toque-area"><span>Toca aqui</span></div>
+      <div class="linhas"><div><span>Dedos ao mesmo tempo</span><b id="tDedos">0</b></div><div><span>Máximo</span><b id="tMax">0</b></div><div><span>Leituras por segundo</span><b id="tHz">0</b></div></div>
+    </div>
+    <div class="card">
+      <div class="passo"><span class="n">⚡</span>Teste de reflexo</div>
+      <div id="reflexo" class="reflexo">Toca pra começar</div>
+      <p class="dica">Toca quando ficar <b>laranja</b>. Média de jogador bom: 200–250 ms.</p>
+    </div>
+  </section>
+
+  <!-- ================= HUD ================= -->
+  <section data-tela="hud" class="tela">
+    <button class="voltar" data-vai="inicio">‹ Início</button>
+    <div class="rot">◆ HUDs prontos</div>
+    <h1>Onde pôr os <span>botões</span></h1>
+    <div class="abas2"><button class="ab" data-hud="2">2 dedos</button><button class="ab sel" data-hud="3">3 dedos</button><button class="ab" data-hud="4">4 dedos</button></div>
+    <div class="card"><svg id="hudSvg" viewBox="0 0 800 380"></svg><p class="fraco" id="hudTxt"></p></div>
+    <p class="dica">No jogo: Configurações → Controles → Personalizar HUD. Arrasta cada botão pro lugar do desenho.</p>
+  </section>
+
+  <!-- ================= GUIA ================= -->
+  <section data-tela="guia" class="tela">
+    <button class="voltar" data-vai="inicio">‹ Início</button>
+    <div class="rot">◆ Ajustes do iPhone</div>
+    <h1>Deixa o iPhone <span>liso</span></h1>
+    <div id="guiaLista"></div>
+  </section>
+
+  <footer>PRO JC · Tropa JC · <a href="../">Voltar pro site</a><br>Não somos ligados à Garena nem à Apple.</footer>
+</main>
+
+<nav class="barra">
+  <button data-vai="inicio" class="sel">⌂<small>Início</small></button>
+  <button data-vai="sensi">◎<small>Sensi</small></button>
+  <button data-vai="treino">✦<small>Treino</small></button>
+  <button data-vai="testes">≋<small>Testes</small></button>
+  <button data-vai="guia">⚙<small>Ajustes</small></button>
+</nav>
+<script src="../app-comum.js"></script>
+<script src="iphone.js"></script>
+</body>
+</html>
