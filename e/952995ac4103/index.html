@@ -1,0 +1,29 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Bruxa FF</title><style>
+body{margin:0;background:#050003;color:#fff;font-family:system-ui,sans-serif;display:flex;justify-content:center}
+main{max-width:460px;width:100%;padding:24px 16px}
+.topo{text-align:center}.topo img{width:96px;border-radius:50%;box-shadow:0 0 30px #ff1a2e88}
+h1{margin:10px 0 0;font-size:40px;letter-spacing:2px}h1 b{color:#ff1a2e}
+.sub{color:#d9a0a5;letter-spacing:3px;font-size:13px}
+.c{margin-top:18px;padding:18px;border-radius:18px;background:linear-gradient(160deg,#22050a,#0c0204);border:1px solid #ff1a2e55}
+.c h2{margin:0 0 6px;font-size:18px}.c p{margin:0 0 12px;color:#d9a0a5;font-size:14px}
+a.b,button{display:block;width:100%;box-sizing:border-box;text-align:center;padding:14px;border-radius:14px;border:0;font-weight:800;font-size:16px;color:#fff;text-decoration:none;background:linear-gradient(90deg,#b0001a,#ff1a2e);cursor:pointer}
+button.s{background:#2a070d;border:1px solid #ff1a2e55;margin-top:8px}
+input{width:100%;box-sizing:border-box;padding:13px;border-radius:12px;border:1px solid #ff1a2e55;background:#0c0204;color:#fff;font-size:16px;margin-bottom:8px}
+#dono{display:none}.ok{color:#25d366;font-size:13px;text-align:center;margin-top:6px}.err{color:#ff8a93;font-size:13px}
+</style></head><body><main>
+<div class="topo"><img src="icone.png" alt=""><h1>BRUXA <b>FF</b></h1><div class="sub">OTIMIZADOR PRO</div></div>
+<div class="c"><h2>📲 Baixar o app</h2><p>Link público: pode compartilhar com todo mundo.</p>
+<a class="b" href="Bruxa_FF_1.0.apk" download>BAIXAR BRUXA FF</a>
+<button class="s" onclick="copiar()">Copiar link do app</button><div class="ok" id="cop"></div></div>
+<div class="c"><h2>🔒 Área do dono</h2><p>Código do app, chave, guia e termo. Só pra quem tem a senha.</p>
+<div id="trava"><input id="sen" type="password" placeholder="Senha do dono"><button onclick="entrar()">ENTRAR</button><div class="err" id="err"></div></div>
+<div id="dono"><a class="b" href="Bruxa_FF_completo.zip" download>BAIXAR PACOTE DO DONO</a>
+<p style="margin-top:10px">Pra abrir o ZIP, use a mesma senha. Dentro: <b>LEIA_PRIMEIRO.md</b> (como mudar o app) e <b>CODIGO_PRA_IA.txt</b> (código num texto só, pra colar na IA). Guarde a chave (bruxaff.keystore) em lugar seguro.</p></div></div>
+</main><script>
+const H="8610c890dcb59c6fbd1460396c4b8acfcd3f50c1f00f5aab553f9ec581fc4de7";
+async function entrar(){const t=new TextEncoder().encode(document.getElementById('sen').value.trim());
+const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',t))].map(x=>x.toString(16).padStart(2,'0')).join('');
+if(h===H){document.getElementById('trava').style.display='none';document.getElementById('dono').style.display='block'}else document.getElementById('err').textContent='Senha errada.'}
+function copiar(){const u=new URL('Bruxa_FF_1.0.apk',location.href).href;navigator.clipboard.writeText(u).then(()=>document.getElementById('cop').textContent='Link copiado!')}
+</script></body></html>
