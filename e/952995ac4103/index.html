@@ -21,7 +21,7 @@ input{width:100%;box-sizing:border-box;padding:13px;border-radius:12px;border:1p
 <div id="dono"><a class="b" href="Bruxa_FF_completo.zip" download>BAIXAR PACOTE DO DONO</a>
 <p style="margin-top:10px">Pra abrir o ZIP, use a mesma senha. Dentro: <b>LEIA_PRIMEIRO.md</b> (como mudar o app) e <b>CODIGO_PRA_IA.txt</b> (código num texto só, pra colar na IA). Guarde a chave (bruxaff.keystore) em lugar seguro.</p></div></div>
 </main><script>
-const H="8610c890dcb59c6fbd1460396c4b8acfcd3f50c1f00f5aab553f9ec581fc4de7";
+const H="085a83693e7ded0707bedf70bbd97620adc67de8648016ed3426130652c312fa";
 async function entrar(){const t=new TextEncoder().encode(document.getElementById('sen').value.trim());
 const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',t))].map(x=>x.toString(16).padStart(2,'0')).join('');
 if(h===H){document.getElementById('trava').style.display='none';document.getElementById('dono').style.display='block'}else document.getElementById('err').textContent='Senha errada.'}
