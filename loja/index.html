@@ -1,75 +1,207 @@
 <!doctype html><html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Loja JC Labs</title><meta name="description" content="Apps e cursos da JC Labs">
+<title>JC Labs Store · Apps, cursos e serviços</title>
+<meta name="description" content="Loja oficial da JC Labs: apps grátis (PRO JC e PRO JC RAIZ), cursos de criação com IA e serviços sob encomenda. Pagamento via Pix e atendimento no WhatsApp.">
+<meta property="og:title" content="JC Labs Store"><meta property="og:image" content="../logo.png"><link rel="icon" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--f:#050507;--c:#121216;--b:#2a1216;--p:#ff2340;--t:#fff;--tf:#b9a6a9}
-*{box-sizing:border-box}body{margin:0;background:var(--f);color:var(--t);font-family:system-ui,sans-serif}
-header{padding:28px 18px 10px;text-align:center;background:radial-gradient(circle at 50% 0,#ff234033,transparent 70%)}
-h1{margin:0;font-size:34px;letter-spacing:3px}h1 b{color:var(--p)}.sub{color:var(--tf);letter-spacing:3px;font-size:12px;margin-top:4px}
-main{max-width:520px;margin:0 auto;padding:12px 16px 120px}
-.filtro{display:flex;gap:8px;overflow:auto;padding:8px 0}.filtro button{flex:none;border:1px solid var(--b);background:var(--c);color:var(--t);border-radius:99px;padding:8px 14px;font-weight:700}
-.filtro button.on{background:var(--p);border-color:var(--p)}
-.p{display:flex;gap:12px;align-items:center;margin:10px 0;padding:14px;border-radius:18px;background:linear-gradient(160deg,#1a0c10,#0c0a0b);border:1px solid var(--b)}
-.p .e{width:52px;height:52px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:26px;background:radial-gradient(#ff234055,#ff234011);border:1px solid #ff234055}
-.p h3{margin:0;font-size:16px}.p p{margin:2px 0 6px;color:var(--tf);font-size:13px}.p .v{font-weight:900;color:var(--p)}.p .tag{font-size:11px;color:var(--tf);letter-spacing:1px}
-.p button{flex:none;border:0;border-radius:12px;padding:10px 12px;font-weight:800;color:#fff;background:var(--p)}
-.p button:disabled{background:#2a2a30;color:#888}
-.barra{position:fixed;left:0;right:0;bottom:0;padding:12px 16px;background:#0b0b0ee6;border-top:1px solid var(--b);backdrop-filter:blur(8px)}
-.barra .in{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:12px}
-.barra button{flex:1;border:0;border-radius:14px;padding:14px;font-weight:900;font-size:16px;color:#fff;background:linear-gradient(90deg,#a80018,var(--p))}
-#tot{font-weight:900;font-size:18px}
-dialog{border:1px solid var(--b);border-radius:20px;background:#0e0e11;color:var(--t);width:min(94vw,480px);padding:18px}
-dialog::backdrop{background:#000a}.it{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #222}
-.it button{background:#222;color:#fff;border:0;border-radius:8px;width:30px;height:30px;font-weight:900}
-input{width:100%;padding:13px;border-radius:12px;border:1px solid var(--b);background:#08080a;color:#fff;font-size:16px;margin:10px 0}
-.big{width:100%;border:0;border-radius:14px;padding:14px;font-weight:900;font-size:16px;color:#fff;background:#1fa855;margin-top:6px}
-.fraco{color:var(--tf);font-size:13px}.pix{margin-top:12px;padding:12px;border-radius:12px;border:1px dashed var(--p);word-break:break-all}
+:root{--bg:#0a0a0d;--bg2:#101015;--card:#15151b;--card2:#1b1b23;--line:#25252f;--t:#f4f4f6;--t2:#a7a7b3;--t3:#6f6f7c;--p:#ff2340;--p2:#ff5a6e;--ok:#22c55e;--r:18px}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.45}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* topo */
+.top{position:sticky;top:0;z-index:20;background:rgba(10,10,13,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:62px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.3px}.marca img{width:34px;height:34px;border-radius:10px}
+.marca small{display:block;font-weight:600;font-size:11px;color:var(--t3);letter-spacing:1.5px}
+.top nav{margin-left:auto;display:flex;gap:6px;align-items:center}
+.top nav a{padding:8px 10px;border-radius:10px;color:var(--t2);font-size:14px;font-weight:600}.top nav a:hover{background:var(--card)}
+.bcar{position:relative;border:1px solid var(--line);background:var(--card);color:var(--t);border-radius:12px;height:40px;padding:0 12px;display:flex;align-items:center;gap:6px;font-weight:700}
+.bcar i{font-style:normal;position:absolute;top:-6px;right:-6px;background:var(--p);color:#fff;font-size:11px;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px}
+@media(max-width:640px){.top nav a{display:none}}
+/* hero */
+.hero{padding:44px 0 26px;background:radial-gradient(900px 340px at 50% -40px,#ff234026,transparent 70%)}
+.hero h1{font-size:clamp(30px,6vw,52px);line-height:1.05;font-weight:900;letter-spacing:-1px;max-width:760px}
+.hero h1 b{color:var(--p)}.hero p{color:var(--t2);font-size:17px;max-width:620px;margin-top:14px}
+.selos{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.selos span{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--bg2);border-radius:99px;padding:8px 13px;font-size:13px;color:var(--t2);font-weight:600}
+/* busca */
+.busca{position:sticky;top:62px;z-index:15;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid transparent}
+.campo{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;height:52px}
+.campo:focus-within{border-color:var(--p)}.campo input{flex:1;background:none;border:0;color:var(--t);font-size:16px;outline:none}
+.chips{display:flex;gap:8px;overflow:auto;padding-top:10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--t2);border-radius:99px;padding:8px 14px;font-weight:700;font-size:14px}
+.chips button.on{background:var(--t);color:#000;border-color:var(--t)}
+/* produtos */
+h2{font-size:22px;font-weight:900;letter-spacing:-.3px;margin:28px 0 4px}.sub{color:var(--t3);font-size:14px;margin-bottom:14px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+.prod:hover{transform:translateY(-2px);border-color:#3a3a48}
+.capa{position:relative;height:150px;display:grid;place-items:center;background:linear-gradient(160deg,#1f1f29,#121218);border-bottom:1px solid var(--line)}
+.capa img{width:84px;height:84px;border-radius:22px;box-shadow:0 12px 30px #0008}.capa .em{font-size:58px;filter:drop-shadow(0 10px 20px #0008)}
+.capa .selo{position:absolute;top:12px;left:12px;background:#000a;border:1px solid #ffffff22;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.8px;padding:5px 9px;border-radius:8px}
+.capa .gr{position:absolute;top:12px;right:12px;background:var(--ok);color:#03210f;font-size:11px;font-weight:900;padding:5px 9px;border-radius:8px}
+.info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.info .cat{font-size:11px;letter-spacing:1.2px;color:var(--t3);font-weight:700;text-transform:uppercase}
+.info h3{font-size:17px;font-weight:800}.info p{color:var(--t2);font-size:14px}
+.rod{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:12px;gap:10px}
+.preco{font-weight:900;font-size:18px}.preco.g{color:var(--ok)}.preco small{display:block;font-size:11px;color:var(--t3);font-weight:600}
+.btn{border:0;border-radius:12px;padding:11px 14px;font-weight:800;font-size:14px;background:var(--p);color:#fff;white-space:nowrap}
+.btn.cl{background:var(--card2);border:1px solid var(--line);color:var(--t)}.btn.ok{background:var(--ok);color:#03210f}
+.vazio{color:var(--t3);padding:30px 0;text-align:center;display:none}
+/* blocos */
+.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.passo{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.passo b{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#ff234022;color:var(--p2);font-weight:900;margin-bottom:10px}
+.passo h4{font-size:15px;margin-bottom:4px}.passo p{color:var(--t2);font-size:14px}
+.form{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:10px}
+.form .l2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.form .l2{grid-template-columns:1fr}}
+label{font-size:13px;color:var(--t2);font-weight:600;display:grid;gap:6px}
+input,select,textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--t);font:inherit;font-size:15px;padding:12px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p)}
+details{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:8px}
+summary{font-weight:700;cursor:pointer}details p{color:var(--t2);margin-top:8px;font-size:14px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 110px;color:var(--t3);font-size:13px}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}footer b{color:var(--t);display:block;margin-bottom:6px}
+footer a{display:block;color:var(--t2);margin:4px 0}
+/* modal e carrinho */
+.fundo{position:fixed;inset:0;background:#000b;z-index:40;display:none;align-items:flex-end;justify-content:center}
+.fundo.on{display:flex}@media(min-width:700px){.fundo{align-items:center}}
+.folha{background:var(--bg2);border:1px solid var(--line);border-radius:22px 22px 0 0;width:min(100%,560px);max-height:92vh;overflow:auto;padding:20px;animation:sobe .22s ease}
+@media(min-width:700px){.folha{border-radius:22px}}@keyframes sobe{from{transform:translateY(30px);opacity:0}}
+.folha .x{float:right;background:var(--card);border:1px solid var(--line);color:var(--t);width:36px;height:36px;border-radius:10px}
+.folha h3{font-size:22px;font-weight:900;margin:6px 0}.folha ul{padding-left:18px;color:var(--t2);margin:12px 0;display:grid;gap:6px}
+.lin{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);gap:10px}
+.qtd{display:flex;align-items:center;gap:8px}.qtd button{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--t);font-weight:900}
+.tot{display:flex;justify-content:space-between;font-weight:900;font-size:18px;margin:14px 0}
+.aviso{background:#22c55e14;border:1px solid #22c55e44;color:#b6f0c9;border-radius:12px;padding:12px;font-size:14px;margin-top:10px}
+.barra{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none}
+.barra button{width:100%;max-width:560px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;border:0;border-radius:16px;padding:16px 18px;background:var(--p);color:#fff;font-weight:900;font-size:16px;box-shadow:0 12px 30px #ff234055}
 </style></head><body>
-<header><h1>LOJA <b>JC</b></h1><div class="sub">APPS · CURSOS · SERVIÇOS</div></header>
-<main><div class="filtro" id="filtro"></div><div id="lista"></div>
-<p class="fraco" style="text-align:center;margin-top:18px">Pagamento por Pix. Depois de finalizar, a conversa abre no WhatsApp com teu pedido pronto.</p></main>
-<div class="barra"><div class="in"><div><div class="fraco">Total</div><div id="tot">R$ 0,00</div></div><button id="ver">🛒 Carrinho (0)</button></div></div>
-<dialog id="dlg"><h2 style="margin:0 0 8px">Teu carrinho</h2><div id="itens"></div>
-<input id="nome" placeholder="Teu nome" autocomplete="name">
-<div style="display:flex;justify-content:space-between;font-weight:900;margin:6px 0"><span>Total</span><span id="tot2"></span></div>
-<button class="big" id="fim">Finalizar no WhatsApp</button><div id="pix"></div>
-<button class="big" style="background:#222" onclick="dlg.close()">Continuar comprando</button></dialog>
-<script src="config.js"></script>
+<header class="top"><div class="wrap">
+  <a class="marca" href="#"><img src="../logo.png" alt=""><div>JC LABS<small>STORE OFICIAL</small></div></a>
+  <nav><a href="#produtos">Produtos</a><a href="#parcerias">Parcerias</a><a href="#duvidas">Dúvidas</a>
+  <button class="bcar" id="abrirCar" aria-label="Carrinho">🛒<span>Carrinho</span><i id="nCar">0</i></button></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <h1>Apps, cursos e serviços pra quem <b>joga</b> e pra quem <b>cria</b>.</h1>
+  <p>Loja oficial da JC Labs. Os apps PRO JC e PRO JC RAIZ são grátis. Os cursos e serviços são pagos via Pix, com atendimento direto no WhatsApp.</p>
+  <div class="selos"><span>🎁 Apps 100% grátis</span><span>⚡ Pagamento via Pix</span><span>💬 Atendimento no WhatsApp</span><span>🛡️ Não mexe em arquivo do jogo</span></div>
+</div></section>
+
+<div class="busca" id="produtos"><div class="wrap">
+  <div class="campo">🔎<input id="q" type="search" placeholder="Pesquisar produto, curso ou serviço..." autocomplete="off"></div>
+  <div class="chips" id="chips"></div>
+</div></div>
+
+<main class="wrap">
+  <div id="secoes"></div><p class="vazio" id="vazio">Nenhum produto encontrado. Tenta outra palavra.</p>
+
+  <h2>Como funciona a compra</h2><p class="sub">Simples, seguro e sem cadastro.</p>
+  <div class="passos">
+    <div class="passo"><b>1</b><h4>Escolhe</h4><p>Coloca os cursos ou serviços no carrinho. Os apps grátis tu baixa direto.</p></div>
+    <div class="passo"><b>2</b><h4>Finaliza no WhatsApp</h4><p>O pedido vai pronto pro nosso WhatsApp, com teu nome, os itens e o total.</p></div>
+    <div class="passo"><b>3</b><h4>Paga no Pix</h4><p>Tu recebe a chave Pix e manda o comprovante na mesma conversa.</p></div>
+    <div class="passo"><b>4</b><h4>Recebe</h4><p>Curso: acesso pelo WhatsApp. Serviço: prévia, ajustes e entrega.</p></div>
+  </div>
+
+  <h2 id="parcerias">Parcerias e agendamento</h2><p class="sub">Quer fechar parceria, divulgação ou agendar um serviço? Manda aqui que a gente responde no WhatsApp.</p>
+  <form class="form" id="formP">
+    <div class="l2"><label>Teu nome<input id="pNome" required placeholder="Como tu quer ser chamado"></label>
+    <label>Assunto<select id="pTipo"><option>Parceria / divulgação</option><option>Agendar um serviço (app ou vídeo)</option><option>Dúvida sobre curso</option><option>Outro assunto</option></select></label></div>
+    <div class="l2"><label>Instagram ou canal (opcional)<input id="pRede" placeholder="@teuperfil"></label>
+    <label>Data preferida (opcional)<input id="pData" type="date"></label></div>
+    <label>Mensagem<textarea id="pMsg" rows="3" required placeholder="Conta rapidinho o que tu precisa"></textarea></label>
+    <button class="btn" type="submit">Enviar pelo WhatsApp</button>
+  </form>
+
+  <h2 id="duvidas">Dúvidas frequentes</h2><p class="sub">&nbsp;</p>
+  <details><summary>Os apps são grátis mesmo?</summary><p>Sim. PRO JC e PRO JC RAIZ são 100% grátis, sem pagamento escondido.</p></details>
+  <details><summary>Os apps dão ban?</summary><p>Não mexem em nenhum arquivo do Free Fire. Eles usam opções do próprio Android (gráfico, taxa da tela, memória).</p></details>
+  <details><summary>Como recebo o curso depois de pagar?</summary><p>Depois que o Pix cair, tu recebe o acesso pelo WhatsApp.</p></details>
+  <details><summary>Preciso pagar alguma IA pra fazer o curso?</summary><p>Não. Todo método tem uma versão com ferramentas grátis.</p></details>
+  <details><summary>Como funciona o app ou vídeo sob encomenda?</summary><p>Tu manda a ideia, a gente fecha preço e prazo antes de começar, tu vê uma prévia e pode pedir ajuste antes da entrega.</p></details>
+  <details><summary>E se eu não ficar satisfeito?</summary><p>Nos serviços tu aprova a prévia antes da entrega final. Qualquer problema, chama no WhatsApp que a gente resolve.</p></details>
+</main>
+
+<footer><div class="wrap cols">
+  <div><b>JC Labs Store</b>Apps, cursos e serviços da JC Labs. Não afiliado à Garena nem ao Free Fire.</div>
+  <div><b>Atendimento</b><a id="fZap" href="#">WhatsApp</a><a id="fIg" href="#">Instagram</a><a href="../">Link da bio</a></div>
+  <div><b>Pagamento</b>Pix · confirmação manual pelo WhatsApp<br>© JC Labs</div>
+</div></footer>
+
+<div class="barra" id="barra"><button id="barraBtn"><span id="barraN">Ver carrinho</span><span id="barraT">R$ 0,00</span></button></div>
+<div class="fundo" id="fundo"><div class="folha" id="folha"></div></div>
+
+<script src="config.js?v=2"></script>
 <script>
-const L=window.LOJA, R=v=>'R$ '+v.toFixed(2).replace('.',','), car={};
-let filtro='Tudo';
-try{Object.assign(car,JSON.parse(localStorage.getItem('car')||'{}'))}catch(e){}
-const salvar=()=>{try{localStorage.setItem('car',JSON.stringify(car))}catch(e){}};
-const prod=id=>L.PRODUTOS.find(p=>p.id===id);
-function total(){return Object.entries(car).reduce((s,[id,q])=>s+((prod(id)||{}).preco||0)*q,0)}
-function desenhar(){
-  const tipos=['Tudo',...new Set(L.PRODUTOS.map(p=>p.tipo))];
-  document.getElementById('filtro').innerHTML=tipos.map(t=>`<button class="${t===filtro?'on':''}" onclick="filtro='${t}';desenhar()">${t}</button>`).join('');
-  document.getElementById('lista').innerHTML=L.PRODUTOS.filter(p=>filtro==='Tudo'||p.tipo===filtro).map(p=>`
-   <div class="p"><div class="e">${p.emoji}</div><div style="flex:1"><div class="tag">${p.tipo.toUpperCase()}</div><h3>${p.nome}</h3><p>${p.desc}</p>
-   <div class="v">${p.faixa||(p.preco==null?'Em breve':R(p.preco))}</div></div>
-   <button ${p.preco==null&&!p.faixa?'disabled':''} onclick="add('${p.id}')">${car[p.id]?'+1 ('+car[p.id]+')':'Adicionar'}</button></div>`).join('');
-  const n=Object.values(car).reduce((a,b)=>a+b,0);
-  document.getElementById('tot').textContent=R(total());document.getElementById('ver').textContent=`🛒 Carrinho (${n})`;
+const L = window.LOJA, $ = (s) => document.querySelector(s);
+const R = (v) => "R$ " + v.toFixed(2).replace(".", ",");
+const zap = (txt) => "https://wa.me/" + L.WHATSAPP + "?text=" + encodeURIComponent(txt);
+const car = {}; let filtro = "Todos", busca = "";
+try { Object.assign(car, JSON.parse(localStorage.getItem("car2") || "{}")); } catch (e) {}
+const salvar = () => { try { localStorage.setItem("car2", JSON.stringify(car)); } catch (e) {} };
+const prod = (id) => L.PRODUTOS.find((p) => p.id === id);
+Object.keys(car).forEach((id) => { const p = prod(id); if (!p || p.gratis) delete car[id]; });
+const total = () => Object.entries(car).reduce((s, [id, q]) => s + ((prod(id) || {}).preco || 0) * q, 0);
+const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+$("#fZap").href = zap("Olá! Vim pela JC Labs Store."); $("#fIg").href = "https://instagram.com/" + L.INSTAGRAM;
+
+function capa(p) { return `<div class="capa">${p.selo ? `<span class="selo">${p.selo}</span>` : ""}${p.gratis ? '<span class="gr">GRÁTIS</span>' : ""}${p.img ? `<img src="${p.img}" alt="">` : `<span class="em">${p.emoji}</span>`}</div>`; }
+function preco(p) { return p.gratis ? '<div class="preco g">Grátis<small>download direto</small></div>' : p.faixa ? `<div class="preco">${p.faixa}<small>combina no WhatsApp</small></div>` : `<div class="preco">${R(p.preco)}<small>no Pix</small></div>`; }
+function botao(p) { return p.gratis ? `<a class="btn ok" href="${p.link}">Baixar</a>` : `<button class="btn" onclick="event.stopPropagation();add('${p.id}')">${car[p.id] ? "No carrinho ✓" : p.faixa ? "Pedir" : "Comprar"}</button>`; }
+
+function desenhar() {
+  const cats = ["Todos", ...new Set(L.PRODUTOS.map((p) => p.tipo))];
+  $("#chips").innerHTML = cats.map((c) => `<button class="${c === filtro ? "on" : ""}" onclick="filtro='${c}';desenhar()">${c}</button>`).join("");
+  const q = norm(busca);
+  const lista = L.PRODUTOS.filter((p) => (filtro === "Todos" || p.tipo === filtro) && (!q || norm(p.nome + " " + p.resumo + " " + p.desc + " " + p.tipo + " " + (p.itens || []).join(" ")).includes(q)));
+  const grupos = [...new Set(lista.map((p) => p.tipo))];
+  const subs = { "Apps grátis": "Baixa direto, sem pagar nada.", "Cursos": "Aprende a criar vídeos, apps e jogos com IA.", "Serviços": "A gente faz pra ti, do teu jeito." };
+  $("#secoes").innerHTML = grupos.map((g) => `<h2>${g}</h2><p class="sub">${subs[g] || ""}</p><div class="grade">${lista.filter((p) => p.tipo === g).map((p) => `
+    <article class="prod" onclick="abrir('${p.id}')">${capa(p)}<div class="info"><span class="cat">${p.tipo}</span><h3>${p.nome}</h3><p>${p.resumo}</p>
+    <div class="rod">${preco(p)}${botao(p)}</div></div></article>`).join("")}</div>`).join("");
+  $("#vazio").style.display = lista.length ? "none" : "block";
+  const n = Object.values(car).reduce((a, b) => a + b, 0);
+  $("#nCar").textContent = n; $("#barra").style.display = n ? "block" : "none";
+  $("#barraN").textContent = `Ver carrinho (${n})`; $("#barraT").textContent = R(total()) + (Object.keys(car).some((id) => prod(id).faixa) ? " +" : "");
 }
-function add(id){car[id]=(car[id]||0)+1;salvar();desenhar()}
-function mudar(id,d){car[id]=(car[id]||0)+d;if(car[id]<=0)delete car[id];salvar();desenhar();abrir()}
-function abrir(){
-  const ids=Object.keys(car);
-  document.getElementById('itens').innerHTML=ids.length?ids.map(id=>{const p=prod(id);return p?`<div class="it"><div>${p.emoji} ${p.nome}<div class="fraco">${p.faixa?p.faixa+' · a combinar':R(p.preco)}</div></div><div><button onclick="mudar('${id}',-1)">−</button> ${car[id]} <button onclick="mudar('${id}',1)">+</button></div></div>`:''}).join(''):'<p class="fraco">Carrinho vazio.</p>';
-  document.getElementById('tot2').textContent=R(total());document.getElementById('pix').innerHTML='';
-  if(!dlg.open)dlg.showModal();
+function modal(html) { $("#folha").innerHTML = '<button class="x" onclick="fechar()" aria-label="Fechar">✕</button>' + html; $("#fundo").classList.add("on"); }
+function fechar() { $("#fundo").classList.remove("on"); }
+$("#fundo").onclick = (e) => { if (e.target.id === "fundo") fechar(); };
+function abrir(id) {
+  const p = prod(id);
+  modal(`<span class="cat" style="font-size:11px;letter-spacing:1.2px;color:var(--t3);font-weight:700">${p.tipo.toUpperCase()}</span><h3>${p.nome}</h3>
+    <p style="color:var(--t2)">${p.desc}</p><ul>${(p.itens || []).map((i) => `<li>${i}</li>`).join("")}</ul>
+    <div class="rod" style="border-top:1px solid var(--line);padding-top:14px">${preco(p)}${p.gratis ? `<a class="btn ok" href="${p.link}">Baixar grátis</a>` : `<button class="btn" onclick="add('${p.id}');verCar()">${p.faixa ? "Pedir orçamento" : "Adicionar ao carrinho"}</button>`}</div>`);
 }
-document.getElementById('ver').onclick=abrir;
-document.getElementById('fim').onclick=()=>{
-  const nome=document.getElementById('nome').value.trim(), ids=Object.keys(car);
-  if(!ids.length)return alert('Teu carrinho tá vazio.');
-  if(!nome)return alert('Coloca teu nome.');
-  if(!L.WHATSAPP)return alert('A loja ainda não configurou o WhatsApp. Tenta mais tarde.');
-  const linhas=ids.map(id=>{const p=prod(id);return `• ${car[id]}x ${p.nome} — ${p.faixa?p.faixa+' (a combinar)':R(p.preco*car[id])}`}).join('\n');
-  const msg=`Olá! Quero fazer um pedido na Loja JC:\n\nNome: ${nome}\n${linhas}\n\nTotal: ${R(total())}${ids.some(id=>prod(id).faixa)?' + serviços a combinar':''}\nPagamento: Pix`;
-  if(L.PIX)document.getElementById('pix').innerHTML=`<div class="pix">Chave Pix:<br><b>${L.PIX}</b><br><span class="fraco">Manda o comprovante na conversa do WhatsApp.</span></div>`;
-  else document.getElementById('pix').innerHTML=`<div class="pix">A chave Pix é enviada na conversa do WhatsApp.</div>`;
-  window.open('https://wa.me/'+L.WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');
+function add(id) { car[id] = (car[id] || 0) + 1; salvar(); desenhar(); }
+function mudar(id, d) { car[id] = (car[id] || 0) + d; if (car[id] <= 0) delete car[id]; salvar(); desenhar(); verCar(); }
+function verCar() {
+  const ids = Object.keys(car);
+  modal(`<h3>Teu carrinho</h3>${ids.length ? ids.map((id) => { const p = prod(id); return `<div class="lin"><div><b>${p.nome}</b><div style="color:var(--t3);font-size:13px">${p.faixa ? p.faixa + " · a combinar" : R(p.preco)}</div></div>
+    <div class="qtd"><button onclick="mudar('${id}',-1)">−</button>${car[id]}<button onclick="mudar('${id}',1)">+</button></div></div>`; }).join("") : '<p style="color:var(--t3);padding:14px 0">Teu carrinho tá vazio.</p>'}
+    <div class="tot"><span>Total no Pix</span><span>${R(total())}${ids.some((id) => prod(id).faixa) ? " + serviços a combinar" : ""}</span></div>
+    <label>Teu nome<input id="cNome" placeholder="Pra gente saber quem é" autocomplete="name"></label>
+    <button class="btn" style="width:100%;margin-top:12px;padding:15px" onclick="finalizar()">Finalizar pedido no WhatsApp</button>
+    <div id="cPix"></div>`);
+}
+function finalizar() {
+  const ids = Object.keys(car), nome = ($("#cNome").value || "").trim();
+  if (!ids.length) return alert("Teu carrinho tá vazio.");
+  if (!nome) { $("#cNome").focus(); return alert("Coloca teu nome."); }
+  const linhas = ids.map((id) => { const p = prod(id); return `• ${car[id]}x ${p.nome} — ${p.faixa ? p.faixa + " (a combinar)" : R(p.preco * car[id])}`; }).join("\n");
+  const extra = ids.some((id) => prod(id).faixa) ? " + serviços a combinar" : "";
+  window.open(zap(`Olá! Quero fazer um pedido na ${L.NOME}:\n\nNome: ${nome}\n${linhas}\n\nTotal: ${R(total())}${extra}\nPagamento: Pix`), "_blank");
+  $("#cPix").innerHTML = `<div class="aviso">${L.PIX ? `Chave Pix: <b>${L.PIX}</b><br>` : "A chave Pix vai chegar na conversa do WhatsApp.<br>"}Manda o comprovante na mesma conversa. ✅</div>`;
+}
+$("#abrirCar").onclick = verCar; $("#barraBtn").onclick = verCar;
+$("#q").oninput = (e) => { busca = e.target.value; desenhar(); };
+$("#formP").onsubmit = (e) => {
+  e.preventDefault();
+  const d = $("#pData").value ? new Date($("#pData").value + "T12:00").toLocaleDateString("pt-BR") : "";
+  window.open(zap(`Olá! Vim pela ${L.NOME}.\n\nNome: ${$("#pNome").value}\nAssunto: ${$("#pTipo").value}${$("#pRede").value ? "\nRede: " + $("#pRede").value : ""}${d ? "\nData preferida: " + d : ""}\n\n${$("#pMsg").value}`), "_blank");
 };
 desenhar();
 </script></body></html>
