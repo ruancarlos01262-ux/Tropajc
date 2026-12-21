@@ -1,207 +1,277 @@
 <!doctype html><html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JC Labs Store · Apps, cursos e serviços</title>
-<meta name="description" content="Loja oficial da JC Labs: apps grátis (PRO JC e PRO JC RAIZ), cursos de criação com IA e serviços sob encomenda. Pagamento via Pix e atendimento no WhatsApp.">
-<meta property="og:title" content="JC Labs Store"><meta property="og:image" content="../logo.png"><link rel="icon" href="../logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<title>JC Labs Store · Apps grátis, cursos e serviços</title>
+<meta name="description" content="Loja oficial da JC Labs: apps grátis PRO JC e PRO JC RAIZ, cursos de criação com IA e serviços sob encomenda. Pagamento via Pix e atendimento pelo WhatsApp.">
+<meta property="og:title" content="JC Labs Store"><meta property="og:description" content="Apps grátis, cursos e serviços da JC Labs."><meta property="og:image" content="../logo.png"><link rel="icon" href="../logo.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0a0d;--bg2:#101015;--card:#15151b;--card2:#1b1b23;--line:#25252f;--t:#f4f4f6;--t2:#a7a7b3;--t3:#6f6f7c;--p:#ff2340;--p2:#ff5a6e;--ok:#22c55e;--r:18px}
+:root{--bg:#f4f6fa;--card:#fff;--t:#111827;--t2:#4b5563;--t3:#6b7280;--line:#e5e7eb;--p:#1d4ed8;--p2:#1e40af;--pl:#eff4ff;--ok:#15803d;--okl:#ecfdf3;--sh:0 1px 2px rgba(16,24,40,.06),0 6px 18px rgba(16,24,40,.06);--r:16px}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--t);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.45}
-a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
-.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+body{background:var(--bg);color:var(--t);font-family:Inter,system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}img{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* topo */
-.top{position:sticky;top:0;z-index:20;background:rgba(10,10,13,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:12px;height:62px}
-.marca{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.3px}.marca img{width:34px;height:34px;border-radius:10px}
-.marca small{display:block;font-weight:600;font-size:11px;color:var(--t3);letter-spacing:1.5px}
-.top nav{margin-left:auto;display:flex;gap:6px;align-items:center}
-.top nav a{padding:8px 10px;border-radius:10px;color:var(--t2);font-size:14px;font-weight:600}.top nav a:hover{background:var(--card)}
-.bcar{position:relative;border:1px solid var(--line);background:var(--card);color:var(--t);border-radius:12px;height:40px;padding:0 12px;display:flex;align-items:center;gap:6px;font-weight:700}
-.bcar i{font-style:normal;position:absolute;top:-6px;right:-6px;background:var(--p);color:#fff;font-size:11px;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px}
-@media(max-width:640px){.top nav a{display:none}}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.lin1{display:flex;align-items:center;gap:12px;height:64px}
+.marca{display:flex;align-items:center;gap:10px}.marca img{width:38px;height:38px;border-radius:10px}
+.marca b{display:block;font-size:17px;font-weight:800;line-height:1.1}.marca span{font-size:12px;color:var(--t3);font-weight:600}
+.menu{margin-left:auto;display:flex;align-items:center;gap:4px}
+.menu a{padding:9px 12px;border-radius:10px;color:var(--t2);font-weight:600;font-size:15px}.menu a:hover{background:var(--bg)}
+.bcar{position:relative;display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:700;color:var(--t)}
+.bcar i{font-style:normal;position:absolute;top:-7px;right:-7px;min-width:22px;height:22px;border-radius:11px;background:var(--p);color:#fff;font-size:12px;display:grid;place-items:center;padding:0 6px}
+.busca{padding:0 0 12px}.campo{display:flex;align-items:center;gap:10px;height:50px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--t3)}
+.campo:focus-within{border-color:var(--p);background:#fff;box-shadow:0 0 0 3px #1d4ed81f}
+.campo input{flex:1;border:0;background:none;font-size:16px;color:var(--t);outline:none}
+@media(min-width:860px){.lin1{height:72px}.busca{position:absolute;left:50%;top:11px;transform:translateX(-50%);width:420px;padding:0}.menu{margin-left:auto}}
+@media(max-width:700px){.menu a{display:none}.bcar span{display:none}}
+/* faixa de confiança */
+.faixa{background:#0f172a;color:#e2e8f0;font-size:13.5px;font-weight:600}
+.faixa .wrap{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;padding-top:9px;padding-bottom:9px}
+.faixa span{display:flex;align-items:center;gap:7px}.faixa svg.i{width:16px;height:16px}
 /* hero */
-.hero{padding:44px 0 26px;background:radial-gradient(900px 340px at 50% -40px,#ff234026,transparent 70%)}
-.hero h1{font-size:clamp(30px,6vw,52px);line-height:1.05;font-weight:900;letter-spacing:-1px;max-width:760px}
-.hero h1 b{color:var(--p)}.hero p{color:var(--t2);font-size:17px;max-width:620px;margin-top:14px}
-.selos{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.selos span{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--bg2);border-radius:99px;padding:8px 13px;font-size:13px;color:var(--t2);font-weight:600}
-/* busca */
-.busca{position:sticky;top:62px;z-index:15;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid transparent}
-.campo{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;height:52px}
-.campo:focus-within{border-color:var(--p)}.campo input{flex:1;background:none;border:0;color:var(--t);font-size:16px;outline:none}
-.chips{display:flex;gap:8px;overflow:auto;padding-top:10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
-.chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--t2);border-radius:99px;padding:8px 14px;font-weight:700;font-size:14px}
-.chips button.on{background:var(--t);color:#000;border-color:var(--t)}
-/* produtos */
-h2{font-size:22px;font-weight:900;letter-spacing:-.3px;margin:28px 0 4px}.sub{color:var(--t3);font-size:14px;margin-bottom:14px}
-.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.prod{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
-.prod:hover{transform:translateY(-2px);border-color:#3a3a48}
-.capa{position:relative;height:150px;display:grid;place-items:center;background:linear-gradient(160deg,#1f1f29,#121218);border-bottom:1px solid var(--line)}
-.capa img{width:84px;height:84px;border-radius:22px;box-shadow:0 12px 30px #0008}.capa .em{font-size:58px;filter:drop-shadow(0 10px 20px #0008)}
-.capa .selo{position:absolute;top:12px;left:12px;background:#000a;border:1px solid #ffffff22;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.8px;padding:5px 9px;border-radius:8px}
-.capa .gr{position:absolute;top:12px;right:12px;background:var(--ok);color:#03210f;font-size:11px;font-weight:900;padding:5px 9px;border-radius:8px}
-.info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
-.info .cat{font-size:11px;letter-spacing:1.2px;color:var(--t3);font-weight:700;text-transform:uppercase}
-.info h3{font-size:17px;font-weight:800}.info p{color:var(--t2);font-size:14px}
-.rod{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:12px;gap:10px}
-.preco{font-weight:900;font-size:18px}.preco.g{color:var(--ok)}.preco small{display:block;font-size:11px;color:var(--t3);font-weight:600}
-.btn{border:0;border-radius:12px;padding:11px 14px;font-weight:800;font-size:14px;background:var(--p);color:#fff;white-space:nowrap}
-.btn.cl{background:var(--card2);border:1px solid var(--line);color:var(--t)}.btn.ok{background:var(--ok);color:#03210f}
-.vazio{color:var(--t3);padding:30px 0;text-align:center;display:none}
-/* blocos */
-.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.passo{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:18px}
-.passo b{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#ff234022;color:var(--p2);font-weight:900;margin-bottom:10px}
-.passo h4{font-size:15px;margin-bottom:4px}.passo p{color:var(--t2);font-size:14px}
-.form{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:10px}
-.form .l2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.form .l2{grid-template-columns:1fr}}
-label{font-size:13px;color:var(--t2);font-weight:600;display:grid;gap:6px}
-input,select,textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--t);font:inherit;font-size:15px;padding:12px}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p)}
-details{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:8px}
-summary{font-weight:700;cursor:pointer}details p{color:var(--t2);margin-top:8px;font-size:14px}
-footer{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 110px;color:var(--t3);font-size:13px}
-footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}footer b{color:var(--t);display:block;margin-bottom:6px}
-footer a{display:block;color:var(--t2);margin:4px 0}
-/* modal e carrinho */
-.fundo{position:fixed;inset:0;background:#000b;z-index:40;display:none;align-items:flex-end;justify-content:center}
-.fundo.on{display:flex}@media(min-width:700px){.fundo{align-items:center}}
-.folha{background:var(--bg2);border:1px solid var(--line);border-radius:22px 22px 0 0;width:min(100%,560px);max-height:92vh;overflow:auto;padding:20px;animation:sobe .22s ease}
-@media(min-width:700px){.folha{border-radius:22px}}@keyframes sobe{from{transform:translateY(30px);opacity:0}}
-.folha .x{float:right;background:var(--card);border:1px solid var(--line);color:var(--t);width:36px;height:36px;border-radius:10px}
-.folha h3{font-size:22px;font-weight:900;margin:6px 0}.folha ul{padding-left:18px;color:var(--t2);margin:12px 0;display:grid;gap:6px}
-.lin{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);gap:10px}
-.qtd{display:flex;align-items:center;gap:8px}.qtd button{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--t);font-weight:900}
-.tot{display:flex;justify-content:space-between;font-weight:900;font-size:18px;margin:14px 0}
-.aviso{background:#22c55e14;border:1px solid #22c55e44;color:#b6f0c9;border-radius:12px;padding:12px;font-size:14px;margin-top:10px}
+.hero{background:#fff;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding-top:40px;padding-bottom:40px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-top:26px;padding-bottom:28px}.hero .vit{display:none}}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.12;font-weight:800;letter-spacing:-.8px}
+.hero p{font-size:18px;color:var(--t2);margin-top:12px;max-width:560px}
+.acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;border:0;font-weight:700;font-size:16px;background:var(--p);color:#fff}
+.btn:hover{background:var(--p2)}.btn.sec{background:#fff;color:var(--t);border:1px solid var(--line)}.btn.sec:hover{background:var(--bg)}
+.btn.ok{background:var(--ok)}.btn.ok:hover{background:#166534}.btn.cheio{width:100%}
+.vit{position:relative;height:330px}
+.vit img{position:absolute;width:150px;border-radius:22px;border:6px solid #111;box-shadow:0 20px 40px rgba(15,23,42,.25)}
+.vit img:nth-child(1){left:6%;top:30px;transform:rotate(-6deg)}.vit img:nth-child(2){left:35%;top:0;z-index:2}.vit img:nth-child(3){left:64%;top:30px;transform:rotate(6deg)}
+/* categorias */
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.cat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;gap:12px;align-items:center;box-shadow:var(--sh);text-align:left;color:var(--t)}
+.cat .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;flex:none}
+.cat b{display:block;font-size:16px}.cat small{color:var(--t3);font-size:13.5px}
+.cat.on{border-color:var(--p);box-shadow:0 0 0 2px var(--p) inset}
+@media(max-width:700px){.cats{grid-template-columns:1fr;gap:8px}.cat{padding:12px}}
+/* seções e produtos */
+.sec{margin-top:34px}.sec h2{font-size:24px;font-weight:800;letter-spacing:-.4px}.sec .sub{color:var(--t3);margin:2px 0 14px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.prod{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh);cursor:pointer;transition:box-shadow .15s,transform .15s}
+.prod:hover{box-shadow:0 10px 28px rgba(16,24,40,.12);transform:translateY(-2px)}
+.app{display:flex;gap:14px;padding:16px}.app img{width:72px;height:72px;border-radius:18px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.capa{height:132px;padding:16px;color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.capa .tg{align-self:flex-start;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);font-size:12px;font-weight:700;padding:4px 9px;border-radius:99px}
+.capa b{font-size:22px;font-weight:800;letter-spacing:-.3px}
+.corpo{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.corpo h3{font-size:17px;font-weight:700}.corpo p{color:var(--t2);font-size:15px}
+.etq{font-size:12px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.6px}
+.pe{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px}
+.pr{font-size:20px;font-weight:800}.pr small{display:block;font-size:12.5px;color:var(--t3);font-weight:500}
+.pr.g{color:var(--ok)}
+.vazio{display:none;text-align:center;color:var(--t3);padding:30px 0}
+/* blocos info */
+.caixa{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh)}
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}@media(max-width:860px){.passos{grid-template-columns:1fr 1fr}}@media(max-width:520px){.passos{grid-template-columns:1fr}}
+.passo .n{width:36px;height:36px;border-radius:10px;background:var(--pl);color:var(--p);font-weight:800;display:grid;place-items:center;margin-bottom:10px}
+.passo b{display:block;margin-bottom:2px}.passo p{color:var(--t2);font-size:15px}
+.quem{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}.quem img{width:84px;height:84px;border-radius:20px}
+@media(max-width:520px){.quem{grid-template-columns:1fr}}
+.quem p{color:var(--t2);margin-top:6px}.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.form{display:grid;gap:12px}.duas{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.duas{grid-template-columns:1fr}}
+label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--t2)}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--t);background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:12px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px #1d4ed81f}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 18px;margin-bottom:8px}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}summary::after{content:"+";font-size:22px;line-height:1;color:var(--t3)}
+details[open] summary::after{content:"–"}details p{color:var(--t2);margin-top:8px}
+footer{background:#0f172a;color:#94a3b8;margin-top:44px;padding:32px 0 110px;font-size:14px}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}footer b{color:#fff;display:block;margin-bottom:8px}footer a{display:block;color:#cbd5e1;margin:5px 0}
+/* modal */
+.fundo{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.55);display:none;align-items:flex-end;justify-content:center}
+.fundo.on{display:flex}@media(min-width:760px){.fundo{align-items:center;padding:20px}}
+.folha{background:#fff;width:min(100%,640px);max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;animation:sobe .2s ease}
+@media(min-width:760px){.folha{border-radius:20px}}@keyframes sobe{from{transform:translateY(24px);opacity:0}}
+.cab{position:sticky;top:0;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);z-index:2}
+.cab b{font-size:16px}.x{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;display:grid;place-items:center}
+.miolo{padding:18px}.miolo h3{font-size:24px;font-weight:800;letter-spacing:-.4px}
+.prints{display:flex;gap:10px;overflow-x:auto;margin:14px -18px;padding:0 18px 6px;scroll-snap-type:x mandatory}
+.prints img{width:150px;border-radius:14px;border:1px solid var(--line);scroll-snap-align:start}
+.lista{display:grid;gap:8px;margin:12px 0;padding:0;list-style:none}.lista li{display:flex;gap:10px;color:var(--t2)}.lista li svg{color:var(--ok);margin-top:2px}
+.ficha{display:grid;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0}
+.ficha div{display:flex;justify-content:space-between;gap:10px;padding:11px 14px;font-size:15px}.ficha div:nth-child(odd){background:var(--bg)}.ficha span{color:var(--t3)}
+.compra{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.qtd{display:flex;align-items:center;gap:10px;font-weight:700}.qtd button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:18px;font-weight:700}
+.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin:16px 0}
+.nota{background:var(--okl);border:1px solid #bbf7d0;color:#166534;border-radius:12px;padding:12px 14px;font-size:15px;margin-top:12px}
 .barra{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none}
-.barra button{width:100%;max-width:560px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;border:0;border-radius:16px;padding:16px 18px;background:var(--p);color:#fff;font-weight:900;font-size:16px;box-shadow:0 12px 30px #ff234055}
+.barra button{width:100%;max-width:560px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;border:0;border-radius:14px;padding:15px 18px;background:var(--p);color:#fff;font-weight:700;font-size:16px;box-shadow:0 10px 26px rgba(29,78,216,.35)}
 </style></head><body>
-<header class="top"><div class="wrap">
-  <a class="marca" href="#"><img src="../logo.png" alt=""><div>JC LABS<small>STORE OFICIAL</small></div></a>
-  <nav><a href="#produtos">Produtos</a><a href="#parcerias">Parcerias</a><a href="#duvidas">Dúvidas</a>
-  <button class="bcar" id="abrirCar" aria-label="Carrinho">🛒<span>Carrinho</span><i id="nCar">0</i></button></nav>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.7 7 9 4-1.3 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.3 7.9L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></symbol>
+<symbol id="i-pix" viewBox="0 0 24 24"><path d="m12 2 4 4-4 4-4-4zM12 14l4 4-4 4-4-4zM2 12l4-4 4 4-4 4zM14 12l4-4 4 4-4 4z"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></symbol>
+<symbol id="i-app" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+<symbol id="i-livro" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></symbol>
+<symbol id="i-ferr" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></symbol>
+</defs></svg>
+
+<div class="faixa"><div class="wrap">
+  <span><svg class="i"><use href="#i-escudo"/></svg>Apps grátis e sem pegadinha</span>
+  <span><svg class="i"><use href="#i-pix"/></svg>Pagamento via Pix</span>
+  <span><svg class="i"><use href="#i-zap"/></svg>Atendimento pelo WhatsApp</span>
+</div></div>
+
+<header><div class="wrap" style="position:relative">
+  <div class="lin1">
+    <a class="marca" href="#"><img src="../logo.png" alt="JC Labs"><div><b>JC Labs Store</b><span>Loja oficial</span></div></a>
+    <nav class="menu"><a href="#produtos">Produtos</a><a href="#quem">Quem somos</a><a href="#contato">Contato</a>
+      <button class="bcar" id="abrirCar" aria-label="Abrir carrinho"><svg class="i"><use href="#i-car"/></svg><span>Carrinho</span><i id="nCar">0</i></button></nav>
+  </div>
+  <div class="busca"><label class="campo" aria-label="Pesquisar"><svg class="i"><use href="#i-busca"/></svg><input id="q" type="search" placeholder="Pesquisar apps, cursos e serviços" autocomplete="off"></label></div>
 </div></header>
 
 <section class="hero"><div class="wrap">
-  <h1>Apps, cursos e serviços pra quem <b>joga</b> e pra quem <b>cria</b>.</h1>
-  <p>Loja oficial da JC Labs. Os apps PRO JC e PRO JC RAIZ são grátis. Os cursos e serviços são pagos via Pix, com atendimento direto no WhatsApp.</p>
-  <div class="selos"><span>🎁 Apps 100% grátis</span><span>⚡ Pagamento via Pix</span><span>💬 Atendimento no WhatsApp</span><span>🛡️ Não mexe em arquivo do jogo</span></div>
+  <div>
+    <h1>Apps grátis pro seu celular, cursos e serviços da JC Labs.</h1>
+    <p>Baixe o PRO JC e o PRO JC RAIZ sem pagar nada. Se quiser aprender a criar ou encomendar um app ou vídeo, é só escolher aqui embaixo.</p>
+    <div class="acoes"><a class="btn ok" href="#apps"><svg class="i"><use href="#i-down"/></svg>Baixar apps grátis</a><a class="btn sec" href="#cursos">Ver cursos</a></div>
+  </div>
+  <div class="vit"><img src="img/pj3.jpg" alt="Tela do gerador de sensibilidade"><img src="img/pj2.jpg" alt="Tela do gráfico de massinha"><img src="img/pj4.jpg" alt="Tela do Hz"></div>
 </div></section>
 
-<div class="busca" id="produtos"><div class="wrap">
-  <div class="campo">🔎<input id="q" type="search" placeholder="Pesquisar produto, curso ou serviço..." autocomplete="off"></div>
-  <div class="chips" id="chips"></div>
-</div></div>
+<main class="wrap" id="produtos">
+  <div class="cats" id="cats"></div>
+  <div id="secoes"></div><p class="vazio" id="vazio">Nenhum resultado. Tente outra palavra.</p>
 
-<main class="wrap">
-  <div id="secoes"></div><p class="vazio" id="vazio">Nenhum produto encontrado. Tenta outra palavra.</p>
+  <section class="sec"><h2>Como comprar</h2><p class="sub">Sem cadastro e sem cartão. Leva menos de 2 minutos.</p>
+    <div class="caixa passos">
+      <div class="passo"><div class="n">1</div><b>Escolha</b><p>Adicione cursos ou serviços ao carrinho. Os apps grátis são baixados direto.</p></div>
+      <div class="passo"><div class="n">2</div><b>Envie o pedido</b><p>O pedido vai pronto pro nosso WhatsApp, com o seu nome, os itens e o total.</p></div>
+      <div class="passo"><div class="n">3</div><b>Pague no Pix</b><p>Você recebe a chave Pix na conversa e manda o comprovante ali mesmo.</p></div>
+      <div class="passo"><div class="n">4</div><b>Receba</b><p>Curso: acesso pelo WhatsApp. Serviço: prévia, ajustes e entrega.</p></div>
+    </div></section>
 
-  <h2>Como funciona a compra</h2><p class="sub">Simples, seguro e sem cadastro.</p>
-  <div class="passos">
-    <div class="passo"><b>1</b><h4>Escolhe</h4><p>Coloca os cursos ou serviços no carrinho. Os apps grátis tu baixa direto.</p></div>
-    <div class="passo"><b>2</b><h4>Finaliza no WhatsApp</h4><p>O pedido vai pronto pro nosso WhatsApp, com teu nome, os itens e o total.</p></div>
-    <div class="passo"><b>3</b><h4>Paga no Pix</h4><p>Tu recebe a chave Pix e manda o comprovante na mesma conversa.</p></div>
-    <div class="passo"><b>4</b><h4>Recebe</h4><p>Curso: acesso pelo WhatsApp. Serviço: prévia, ajustes e entrega.</p></div>
-  </div>
+  <section class="sec" id="quem"><h2>Quem somos</h2><p class="sub">Quem está por trás da loja.</p>
+    <div class="caixa quem"><img src="../logo.png" alt="">
+      <div><b style="font-size:18px">JC Labs · Tropa JC</b>
+      <p>A JC Labs cria apps pra quem joga no celular e ensina a criar vídeos, apps e jogos com inteligência artificial. Os apps PRO JC e PRO JC RAIZ são gratuitos e não mexem em nenhum arquivo do jogo. Todo atendimento é feito por uma pessoa de verdade, pelo WhatsApp.</p>
+      <div class="links"><a class="btn sec" id="lIg" href="#"><svg class="i"><use href="#i-insta"/></svg>@tropajcff</a><a class="btn sec" id="lZap" href="#"><svg class="i"><use href="#i-zap"/></svg>Falar no WhatsApp</a></div></div>
+    </div></section>
 
-  <h2 id="parcerias">Parcerias e agendamento</h2><p class="sub">Quer fechar parceria, divulgação ou agendar um serviço? Manda aqui que a gente responde no WhatsApp.</p>
-  <form class="form" id="formP">
-    <div class="l2"><label>Teu nome<input id="pNome" required placeholder="Como tu quer ser chamado"></label>
-    <label>Assunto<select id="pTipo"><option>Parceria / divulgação</option><option>Agendar um serviço (app ou vídeo)</option><option>Dúvida sobre curso</option><option>Outro assunto</option></select></label></div>
-    <div class="l2"><label>Instagram ou canal (opcional)<input id="pRede" placeholder="@teuperfil"></label>
-    <label>Data preferida (opcional)<input id="pData" type="date"></label></div>
-    <label>Mensagem<textarea id="pMsg" rows="3" required placeholder="Conta rapidinho o que tu precisa"></textarea></label>
-    <button class="btn" type="submit">Enviar pelo WhatsApp</button>
-  </form>
+  <section class="sec" id="contato"><h2>Parcerias e agendamento</h2><p class="sub">Parceria, divulgação ou agendar um serviço. A resposta chega no WhatsApp.</p>
+    <form class="caixa form" id="formP">
+      <div class="duas"><label>Seu nome<input id="pNome" required></label>
+      <label>Assunto<select id="pTipo"><option>Parceria ou divulgação</option><option>Agendar um serviço (app ou vídeo)</option><option>Dúvida sobre um curso</option><option>Outro assunto</option></select></label></div>
+      <div class="duas"><label>Instagram ou canal (opcional)<input id="pRede" placeholder="@seuperfil"></label>
+      <label>Data que prefere (opcional)<input id="pData" type="date"></label></div>
+      <label>Mensagem<textarea id="pMsg" rows="3" required placeholder="Conte rapidinho o que você precisa"></textarea></label>
+      <button class="btn" type="submit"><svg class="i"><use href="#i-zap"/></svg>Enviar pelo WhatsApp</button>
+    </form></section>
 
-  <h2 id="duvidas">Dúvidas frequentes</h2><p class="sub">&nbsp;</p>
-  <details><summary>Os apps são grátis mesmo?</summary><p>Sim. PRO JC e PRO JC RAIZ são 100% grátis, sem pagamento escondido.</p></details>
-  <details><summary>Os apps dão ban?</summary><p>Não mexem em nenhum arquivo do Free Fire. Eles usam opções do próprio Android (gráfico, taxa da tela, memória).</p></details>
-  <details><summary>Como recebo o curso depois de pagar?</summary><p>Depois que o Pix cair, tu recebe o acesso pelo WhatsApp.</p></details>
-  <details><summary>Preciso pagar alguma IA pra fazer o curso?</summary><p>Não. Todo método tem uma versão com ferramentas grátis.</p></details>
-  <details><summary>Como funciona o app ou vídeo sob encomenda?</summary><p>Tu manda a ideia, a gente fecha preço e prazo antes de começar, tu vê uma prévia e pode pedir ajuste antes da entrega.</p></details>
-  <details><summary>E se eu não ficar satisfeito?</summary><p>Nos serviços tu aprova a prévia antes da entrega final. Qualquer problema, chama no WhatsApp que a gente resolve.</p></details>
+  <section class="sec" id="duvidas"><h2>Perguntas frequentes</h2><p class="sub">&nbsp;</p>
+    <details><summary>Os apps são grátis mesmo?</summary><p>Sim. O PRO JC e o PRO JC RAIZ são gratuitos, sem pagamento escondido.</p></details>
+    <details><summary>Os apps podem dar banimento no jogo?</summary><p>Eles não mexem em nenhum arquivo do Free Fire. Só usam opções do próprio Android, como gráfico, taxa da tela e memória.</p></details>
+    <details><summary>Qual app eu baixo?</summary><p>Comece pelo PRO JC. Se o gráfico de massinha não funcionar no seu celular, baixe o PRO JC RAIZ, feito pra celular mais simples.</p></details>
+    <details><summary>Como recebo o curso depois de pagar?</summary><p>Assim que o Pix for confirmado, você recebe o acesso pelo WhatsApp.</p></details>
+    <details><summary>Preciso pagar alguma inteligência artificial pra fazer o curso?</summary><p>Não. Todo método tem uma versão com ferramentas gratuitas.</p></details>
+    <details><summary>Como funciona o app ou vídeo sob encomenda?</summary><p>Você conta a ideia, a gente combina preço e prazo antes de começar, mostra uma prévia e você pode pedir ajustes antes da entrega.</p></details>
+    <details><summary>Tive um problema, o que faço?</summary><p>Chame no WhatsApp. Todo atendimento é feito por uma pessoa da equipe.</p></details>
+  </section>
 </main>
 
 <footer><div class="wrap cols">
-  <div><b>JC Labs Store</b>Apps, cursos e serviços da JC Labs. Não afiliado à Garena nem ao Free Fire.</div>
-  <div><b>Atendimento</b><a id="fZap" href="#">WhatsApp</a><a id="fIg" href="#">Instagram</a><a href="../">Link da bio</a></div>
-  <div><b>Pagamento</b>Pix · confirmação manual pelo WhatsApp<br>© JC Labs</div>
+  <div><b>JC Labs Store</b>Apps grátis, cursos e serviços da JC Labs.<br>Não somos afiliados à Garena nem ao Free Fire.</div>
+  <div><b>Atendimento</b><a id="fZap" href="#">WhatsApp</a><a id="fIg" href="#">Instagram @tropajcff</a><a href="../">Página inicial</a></div>
+  <div><b>Pagamento</b>Pix, com confirmação pelo WhatsApp.<br>© JC Labs</div>
 </div></footer>
 
 <div class="barra" id="barra"><button id="barraBtn"><span id="barraN">Ver carrinho</span><span id="barraT">R$ 0,00</span></button></div>
-<div class="fundo" id="fundo"><div class="folha" id="folha"></div></div>
+<div class="fundo" id="fundo" role="dialog" aria-modal="true"><div class="folha" id="folha"></div></div>
 
-<script src="config.js?v=2"></script>
+<script src="config.js?v=3"></script>
 <script>
 const L = window.LOJA, $ = (s) => document.querySelector(s);
 const R = (v) => "R$ " + v.toFixed(2).replace(".", ",");
-const zap = (txt) => "https://wa.me/" + L.WHATSAPP + "?text=" + encodeURIComponent(txt);
-const car = {}; let filtro = "Todos", busca = "";
-try { Object.assign(car, JSON.parse(localStorage.getItem("car2") || "{}")); } catch (e) {}
-const salvar = () => { try { localStorage.setItem("car2", JSON.stringify(car)); } catch (e) {} };
+const ic = (n, c = "") => `<svg class="i" ${c}><use href="#i-${n}"/></svg>`;
+const zap = (t) => "https://wa.me/" + L.WHATSAPP + "?text=" + encodeURIComponent(t);
+const car = {}; let filtro = null, busca = "";
+try { Object.assign(car, JSON.parse(localStorage.getItem("car3") || "{}")); } catch (e) {}
+const salvar = () => { try { localStorage.setItem("car3", JSON.stringify(car)); } catch (e) {} };
 const prod = (id) => L.PRODUTOS.find((p) => p.id === id);
 Object.keys(car).forEach((id) => { const p = prod(id); if (!p || p.gratis) delete car[id]; });
 const total = () => Object.entries(car).reduce((s, [id, q]) => s + ((prod(id) || {}).preco || 0) * q, 0);
+const temFaixa = () => Object.keys(car).some((id) => prod(id).faixa);
 const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-$("#fZap").href = zap("Olá! Vim pela JC Labs Store."); $("#fIg").href = "https://instagram.com/" + L.INSTAGRAM;
+["#fZap", "#lZap"].forEach((s) => $(s).href = zap("Olá! Vim pela JC Labs Store."));
+["#fIg", "#lIg"].forEach((s) => $(s).href = "https://instagram.com/" + L.INSTAGRAM);
 
-function capa(p) { return `<div class="capa">${p.selo ? `<span class="selo">${p.selo}</span>` : ""}${p.gratis ? '<span class="gr">GRÁTIS</span>' : ""}${p.img ? `<img src="${p.img}" alt="">` : `<span class="em">${p.emoji}</span>`}</div>`; }
-function preco(p) { return p.gratis ? '<div class="preco g">Grátis<small>download direto</small></div>' : p.faixa ? `<div class="preco">${p.faixa}<small>combina no WhatsApp</small></div>` : `<div class="preco">${R(p.preco)}<small>no Pix</small></div>`; }
-function botao(p) { return p.gratis ? `<a class="btn ok" href="${p.link}">Baixar</a>` : `<button class="btn" onclick="event.stopPropagation();add('${p.id}')">${car[p.id] ? "No carrinho ✓" : p.faixa ? "Pedir" : "Comprar"}</button>`; }
+const CATS = [{ t: "Apps grátis", ic: "app", cor: "#ecfdf3", c2: "#15803d", s: "Baixe sem pagar nada", id: "apps" },
+  { t: "Cursos", ic: "livro", cor: "#eff4ff", c2: "#1d4ed8", s: "Aprenda a criar com IA", id: "cursos" },
+  { t: "Serviços", ic: "ferr", cor: "#fff7ed", c2: "#c2410c", s: "A gente faz pra você", id: "servicos" }];
 
+function precoHtml(p) { return p.gratis ? '<div class="pr g">Grátis<small>Download direto</small></div>' : p.faixa ? `<div class="pr">${p.faixa}<small>Valor combinado antes</small></div>` : `<div class="pr">${R(p.preco)}<small>Pagamento no Pix</small></div>`; }
+function botao(p) { return p.gratis ? `<a class="btn ok" href="${p.link}" onclick="event.stopPropagation()">${ic("down")}Baixar</a>` : `<button class="btn" onclick="event.stopPropagation();add('${p.id}')">${car[p.id] ? ic("ok") + "Adicionado" : p.faixa ? "Pedir" : "Comprar"}</button>`; }
+function cartao(p) {
+  const topo = p.icone ? `<div class="app"><img src="${p.icone}" alt=""><div><span class="etq">${p.tipo}</span><h3 style="font-size:18px;font-weight:700">${p.nome}</h3><p style="color:var(--t2);font-size:15px">${p.resumo}</p></div></div>`
+    : `<div class="capa" style="background:linear-gradient(135deg,${p.cor[0]},${p.cor[1]})">${p.tag ? `<span class="tg">${p.tag}</span>` : "<span></span>"}<b>${p.nome}</b></div>`;
+  const corpo = p.icone ? `<div class="corpo" style="padding-top:0">` : `<div class="corpo"><span class="etq">${p.tipo}</span><p>${p.resumo}</p>`;
+  return `<article class="prod" onclick="abrir('${p.id}')">${topo}${corpo}<div class="pe">${precoHtml(p)}${botao(p)}</div></div></article>`;
+}
 function desenhar() {
-  const cats = ["Todos", ...new Set(L.PRODUTOS.map((p) => p.tipo))];
-  $("#chips").innerHTML = cats.map((c) => `<button class="${c === filtro ? "on" : ""}" onclick="filtro='${c}';desenhar()">${c}</button>`).join("");
+  $("#cats").innerHTML = CATS.map((c) => `<button class="cat ${filtro === c.t ? "on" : ""}" onclick="filtro=filtro==='${c.t}'?null:'${c.t}';desenhar()">
+    <span class="ic" style="background:${c.cor};color:${c.c2}">${ic(c.ic)}</span><span><b>${c.t}</b><small>${c.s}</small></span></button>`).join("");
   const q = norm(busca);
-  const lista = L.PRODUTOS.filter((p) => (filtro === "Todos" || p.tipo === filtro) && (!q || norm(p.nome + " " + p.resumo + " " + p.desc + " " + p.tipo + " " + (p.itens || []).join(" ")).includes(q)));
-  const grupos = [...new Set(lista.map((p) => p.tipo))];
-  const subs = { "Apps grátis": "Baixa direto, sem pagar nada.", "Cursos": "Aprende a criar vídeos, apps e jogos com IA.", "Serviços": "A gente faz pra ti, do teu jeito." };
-  $("#secoes").innerHTML = grupos.map((g) => `<h2>${g}</h2><p class="sub">${subs[g] || ""}</p><div class="grade">${lista.filter((p) => p.tipo === g).map((p) => `
-    <article class="prod" onclick="abrir('${p.id}')">${capa(p)}<div class="info"><span class="cat">${p.tipo}</span><h3>${p.nome}</h3><p>${p.resumo}</p>
-    <div class="rod">${preco(p)}${botao(p)}</div></div></article>`).join("")}</div>`).join("");
+  const lista = L.PRODUTOS.filter((p) => (!filtro || p.tipo === filtro) && (!q || norm([p.nome, p.resumo, p.desc, p.tipo, ...(p.itens || [])].join(" ")).includes(q)));
+  $("#secoes").innerHTML = CATS.filter((c) => lista.some((p) => p.tipo === c.t)).map((c) => `<section class="sec" id="${c.id}"><h2>${c.t}</h2><p class="sub">${c.s}</p>
+    <div class="grade">${lista.filter((p) => p.tipo === c.t).map(cartao).join("")}</div></section>`).join("");
   $("#vazio").style.display = lista.length ? "none" : "block";
   const n = Object.values(car).reduce((a, b) => a + b, 0);
   $("#nCar").textContent = n; $("#barra").style.display = n ? "block" : "none";
-  $("#barraN").textContent = `Ver carrinho (${n})`; $("#barraT").textContent = R(total()) + (Object.keys(car).some((id) => prod(id).faixa) ? " +" : "");
+  $("#barraN").textContent = `Ver carrinho (${n})`; $("#barraT").textContent = R(total()) + (temFaixa() ? " +" : "");
 }
-function modal(html) { $("#folha").innerHTML = '<button class="x" onclick="fechar()" aria-label="Fechar">✕</button>' + html; $("#fundo").classList.add("on"); }
-function fechar() { $("#fundo").classList.remove("on"); }
+function modal(titulo, html) { $("#folha").innerHTML = `<div class="cab"><b>${titulo}</b><button class="x" onclick="fechar()" aria-label="Fechar">${ic("x")}</button></div>` + html; $("#fundo").classList.add("on"); document.body.style.overflow = "hidden"; }
+function fechar() { $("#fundo").classList.remove("on"); document.body.style.overflow = ""; }
 $("#fundo").onclick = (e) => { if (e.target.id === "fundo") fechar(); };
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") fechar(); });
 function abrir(id) {
   const p = prod(id);
-  modal(`<span class="cat" style="font-size:11px;letter-spacing:1.2px;color:var(--t3);font-weight:700">${p.tipo.toUpperCase()}</span><h3>${p.nome}</h3>
-    <p style="color:var(--t2)">${p.desc}</p><ul>${(p.itens || []).map((i) => `<li>${i}</li>`).join("")}</ul>
-    <div class="rod" style="border-top:1px solid var(--line);padding-top:14px">${preco(p)}${p.gratis ? `<a class="btn ok" href="${p.link}">Baixar grátis</a>` : `<button class="btn" onclick="add('${p.id}');verCar()">${p.faixa ? "Pedir orçamento" : "Adicionar ao carrinho"}</button>`}</div>`);
+  modal(p.tipo, `<div class="miolo">${p.icone ? `<img src="${p.icone}" alt="" style="width:76px;height:76px;border-radius:18px;margin-bottom:10px">` : `<div class="capa" style="background:linear-gradient(135deg,${p.cor[0]},${p.cor[1]});border-radius:14px;margin-bottom:14px">${p.tag ? `<span class="tg">${p.tag}</span>` : "<span></span>"}<b>${p.nome}</b></div>`}
+    <h3>${p.nome}</h3><p style="color:var(--t2);margin-top:6px">${p.desc}</p>
+    ${p.prints ? `<div class="prints">${p.prints.map((s) => `<img src="${s}" alt="Tela do ${p.nome}" loading="lazy">`).join("")}</div>` : ""}
+    ${p.pra ? `<p style="margin-top:12px"><b>Pra quem é:</b> <span style="color:var(--t2)">${p.pra}</span></p>` : ""}
+    <p style="font-weight:700;margin-top:14px">${p.tipo === "Cursos" ? "O que você vai aprender" : p.gratis ? "O que o app faz" : "Como funciona"}</p>
+    <ul class="lista">${(p.itens || []).map((i) => `<li>${ic("ok")}<span>${i}</span></li>`).join("")}</ul>
+    ${p.ficha ? `<div class="ficha">${p.ficha.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join("")}</div>` : ""}</div>
+    <div class="compra">${precoHtml(p)}${p.gratis ? `<a class="btn ok" href="${p.link}">${ic("down")}Baixar grátis</a>` : `<button class="btn" onclick="add('${p.id}');verCar()">${p.faixa ? "Pedir orçamento" : ic("car") + "Adicionar ao carrinho"}</button>`}</div>`);
 }
 function add(id) { car[id] = (car[id] || 0) + 1; salvar(); desenhar(); }
 function mudar(id, d) { car[id] = (car[id] || 0) + d; if (car[id] <= 0) delete car[id]; salvar(); desenhar(); verCar(); }
 function verCar() {
   const ids = Object.keys(car);
-  modal(`<h3>Teu carrinho</h3>${ids.length ? ids.map((id) => { const p = prod(id); return `<div class="lin"><div><b>${p.nome}</b><div style="color:var(--t3);font-size:13px">${p.faixa ? p.faixa + " · a combinar" : R(p.preco)}</div></div>
-    <div class="qtd"><button onclick="mudar('${id}',-1)">−</button>${car[id]}<button onclick="mudar('${id}',1)">+</button></div></div>`; }).join("") : '<p style="color:var(--t3);padding:14px 0">Teu carrinho tá vazio.</p>'}
-    <div class="tot"><span>Total no Pix</span><span>${R(total())}${ids.some((id) => prod(id).faixa) ? " + serviços a combinar" : ""}</span></div>
-    <label>Teu nome<input id="cNome" placeholder="Pra gente saber quem é" autocomplete="name"></label>
-    <button class="btn" style="width:100%;margin-top:12px;padding:15px" onclick="finalizar()">Finalizar pedido no WhatsApp</button>
-    <div id="cPix"></div>`);
+  modal("Seu carrinho", `<div class="miolo">${ids.length ? ids.map((id) => { const p = prod(id); return `<div class="item"><div><b>${p.nome}</b><div style="color:var(--t3);font-size:14px">${p.faixa ? p.faixa + " · valor combinado" : R(p.preco)}</div></div>
+    <div class="qtd"><button onclick="mudar('${id}',-1)" aria-label="Menos">−</button>${car[id]}<button onclick="mudar('${id}',1)" aria-label="Mais">+</button></div></div>`; }).join("") : '<p style="color:var(--t3);padding:10px 0">Seu carrinho está vazio.</p>'}
+    <div class="tot"><span>Total no Pix</span><span>${R(total())}${temFaixa() ? " + serviço" : ""}</span></div>
+    <label>Seu nome<input id="cNome" placeholder="Pra gente saber quem é" autocomplete="name"></label>
+    <button class="btn cheio" style="margin-top:14px" onclick="finalizar()">${ic("zap")}Enviar pedido pelo WhatsApp</button>
+    <p style="color:var(--t3);font-size:13.5px;margin-top:10px;text-align:center">Você só paga depois de falar com a gente no WhatsApp.</p><div id="cPix"></div></div>`);
 }
 function finalizar() {
   const ids = Object.keys(car), nome = ($("#cNome").value || "").trim();
-  if (!ids.length) return alert("Teu carrinho tá vazio.");
-  if (!nome) { $("#cNome").focus(); return alert("Coloca teu nome."); }
+  if (!ids.length) return alert("Seu carrinho está vazio.");
+  if (!nome) { $("#cNome").focus(); return alert("Coloque o seu nome."); }
   const linhas = ids.map((id) => { const p = prod(id); return `• ${car[id]}x ${p.nome} — ${p.faixa ? p.faixa + " (a combinar)" : R(p.preco * car[id])}`; }).join("\n");
-  const extra = ids.some((id) => prod(id).faixa) ? " + serviços a combinar" : "";
-  window.open(zap(`Olá! Quero fazer um pedido na ${L.NOME}:\n\nNome: ${nome}\n${linhas}\n\nTotal: ${R(total())}${extra}\nPagamento: Pix`), "_blank");
-  $("#cPix").innerHTML = `<div class="aviso">${L.PIX ? `Chave Pix: <b>${L.PIX}</b><br>` : "A chave Pix vai chegar na conversa do WhatsApp.<br>"}Manda o comprovante na mesma conversa. ✅</div>`;
+  window.open(zap(`Olá! Quero fazer um pedido na ${L.NOME}:\n\nNome: ${nome}\n${linhas}\n\nTotal: ${R(total())}${temFaixa() ? " + serviço a combinar" : ""}\nPagamento: Pix`), "_blank");
+  $("#cPix").innerHTML = `<div class="nota">${L.PIX ? `Chave Pix: <b>${L.PIX}</b><br>` : "A chave Pix é enviada na conversa do WhatsApp.<br>"}Depois de pagar, mande o comprovante na mesma conversa.</div>`;
 }
 $("#abrirCar").onclick = verCar; $("#barraBtn").onclick = verCar;
-$("#q").oninput = (e) => { busca = e.target.value; desenhar(); };
+$("#q").oninput = (e) => { busca = e.target.value; desenhar(); if (busca) document.getElementById("produtos").scrollIntoView({ behavior: "smooth" }); };
 $("#formP").onsubmit = (e) => {
   e.preventDefault();
   const d = $("#pData").value ? new Date($("#pData").value + "T12:00").toLocaleDateString("pt-BR") : "";
-  window.open(zap(`Olá! Vim pela ${L.NOME}.\n\nNome: ${$("#pNome").value}\nAssunto: ${$("#pTipo").value}${$("#pRede").value ? "\nRede: " + $("#pRede").value : ""}${d ? "\nData preferida: " + d : ""}\n\n${$("#pMsg").value}`), "_blank");
+  window.open(zap(`Olá! Vim pela ${L.NOME}.\n\nNome: ${$("#pNome").value}\nAssunto: ${$("#pTipo").value}${$("#pRede").value ? "\nRede: " + $("#pRede").value : ""}${d ? "\nData que prefere: " + d : ""}\n\n${$("#pMsg").value}`), "_blank");
 };
 desenhar();
 </script></body></html>
