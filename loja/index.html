@@ -1,0 +1,74 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loja JC Labs</title><meta name="description" content="Apps e cursos da JC Labs">
+<style>
+:root{--f:#050507;--c:#121216;--b:#2a1216;--p:#ff2340;--t:#fff;--tf:#b9a6a9}
+*{box-sizing:border-box}body{margin:0;background:var(--f);color:var(--t);font-family:system-ui,sans-serif}
+header{padding:28px 18px 10px;text-align:center;background:radial-gradient(circle at 50% 0,#ff234033,transparent 70%)}
+h1{margin:0;font-size:34px;letter-spacing:3px}h1 b{color:var(--p)}.sub{color:var(--tf);letter-spacing:3px;font-size:12px;margin-top:4px}
+main{max-width:520px;margin:0 auto;padding:12px 16px 120px}
+.filtro{display:flex;gap:8px;overflow:auto;padding:8px 0}.filtro button{flex:none;border:1px solid var(--b);background:var(--c);color:var(--t);border-radius:99px;padding:8px 14px;font-weight:700}
+.filtro button.on{background:var(--p);border-color:var(--p)}
+.p{display:flex;gap:12px;align-items:center;margin:10px 0;padding:14px;border-radius:18px;background:linear-gradient(160deg,#1a0c10,#0c0a0b);border:1px solid var(--b)}
+.p .e{width:52px;height:52px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:26px;background:radial-gradient(#ff234055,#ff234011);border:1px solid #ff234055}
+.p h3{margin:0;font-size:16px}.p p{margin:2px 0 6px;color:var(--tf);font-size:13px}.p .v{font-weight:900;color:var(--p)}.p .tag{font-size:11px;color:var(--tf);letter-spacing:1px}
+.p button{flex:none;border:0;border-radius:12px;padding:10px 12px;font-weight:800;color:#fff;background:var(--p)}
+.p button:disabled{background:#2a2a30;color:#888}
+.barra{position:fixed;left:0;right:0;bottom:0;padding:12px 16px;background:#0b0b0ee6;border-top:1px solid var(--b);backdrop-filter:blur(8px)}
+.barra .in{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.barra button{flex:1;border:0;border-radius:14px;padding:14px;font-weight:900;font-size:16px;color:#fff;background:linear-gradient(90deg,#a80018,var(--p))}
+#tot{font-weight:900;font-size:18px}
+dialog{border:1px solid var(--b);border-radius:20px;background:#0e0e11;color:var(--t);width:min(94vw,480px);padding:18px}
+dialog::backdrop{background:#000a}.it{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #222}
+.it button{background:#222;color:#fff;border:0;border-radius:8px;width:30px;height:30px;font-weight:900}
+input{width:100%;padding:13px;border-radius:12px;border:1px solid var(--b);background:#08080a;color:#fff;font-size:16px;margin:10px 0}
+.big{width:100%;border:0;border-radius:14px;padding:14px;font-weight:900;font-size:16px;color:#fff;background:#1fa855;margin-top:6px}
+.fraco{color:var(--tf);font-size:13px}.pix{margin-top:12px;padding:12px;border-radius:12px;border:1px dashed var(--p);word-break:break-all}
+</style></head><body>
+<header><h1>LOJA <b>JC</b></h1><div class="sub">APPS · CURSOS · SERVIÇOS</div></header>
+<main><div class="filtro" id="filtro"></div><div id="lista"></div>
+<p class="fraco" style="text-align:center;margin-top:18px">Pagamento por Pix. Depois de finalizar, a conversa abre no WhatsApp com teu pedido pronto.</p></main>
+<div class="barra"><div class="in"><div><div class="fraco">Total</div><div id="tot">R$ 0,00</div></div><button id="ver">🛒 Carrinho (0)</button></div></div>
+<dialog id="dlg"><h2 style="margin:0 0 8px">Teu carrinho</h2><div id="itens"></div>
+<input id="nome" placeholder="Teu nome" autocomplete="name">
+<div style="display:flex;justify-content:space-between;font-weight:900;margin:6px 0"><span>Total</span><span id="tot2"></span></div>
+<button class="big" id="fim">Finalizar no WhatsApp</button><div id="pix"></div>
+<button class="big" style="background:#222" onclick="dlg.close()">Continuar comprando</button></dialog>
+<script src="config.js"></script>
+<script>
+const L=window.LOJA, R=v=>'R$ '+v.toFixed(2).replace('.',','), car={};
+let filtro='Tudo';
+try{Object.assign(car,JSON.parse(localStorage.getItem('car')||'{}'))}catch(e){}
+const salvar=()=>{try{localStorage.setItem('car',JSON.stringify(car))}catch(e){}};
+const prod=id=>L.PRODUTOS.find(p=>p.id===id);
+function total(){return Object.entries(car).reduce((s,[id,q])=>s+((prod(id)||{}).preco||0)*q,0)}
+function desenhar(){
+  const tipos=['Tudo',...new Set(L.PRODUTOS.map(p=>p.tipo))];
+  document.getElementById('filtro').innerHTML=tipos.map(t=>`<button class="${t===filtro?'on':''}" onclick="filtro='${t}';desenhar()">${t}</button>`).join('');
+  document.getElementById('lista').innerHTML=L.PRODUTOS.filter(p=>filtro==='Tudo'||p.tipo===filtro).map(p=>`
+   <div class="p"><div class="e">${p.emoji}</div><div style="flex:1"><div class="tag">${p.tipo.toUpperCase()}</div><h3>${p.nome}</h3><p>${p.desc}</p>
+   <div class="v">${p.preco==null?'Em breve':R(p.preco)}</div></div>
+   <button ${p.preco==null?'disabled':''} onclick="add('${p.id}')">${car[p.id]?'+1 ('+car[p.id]+')':'Adicionar'}</button></div>`).join('');
+  const n=Object.values(car).reduce((a,b)=>a+b,0);
+  document.getElementById('tot').textContent=R(total());document.getElementById('ver').textContent=`🛒 Carrinho (${n})`;
+}
+function add(id){car[id]=(car[id]||0)+1;salvar();desenhar()}
+function mudar(id,d){car[id]=(car[id]||0)+d;if(car[id]<=0)delete car[id];salvar();desenhar();abrir()}
+function abrir(){
+  const ids=Object.keys(car);
+  document.getElementById('itens').innerHTML=ids.length?ids.map(id=>{const p=prod(id);return p?`<div class="it"><div>${p.emoji} ${p.nome}<div class="fraco">${R(p.preco)}</div></div><div><button onclick="mudar('${id}',-1)">−</button> ${car[id]} <button onclick="mudar('${id}',1)">+</button></div></div>`:''}).join(''):'<p class="fraco">Carrinho vazio.</p>';
+  document.getElementById('tot2').textContent=R(total());document.getElementById('pix').innerHTML='';
+  if(!dlg.open)dlg.showModal();
+}
+document.getElementById('ver').onclick=abrir;
+document.getElementById('fim').onclick=()=>{
+  const nome=document.getElementById('nome').value.trim(), ids=Object.keys(car);
+  if(!ids.length)return alert('Teu carrinho tá vazio.');
+  if(!nome)return alert('Coloca teu nome.');
+  if(!L.WHATSAPP)return alert('A loja ainda não configurou o WhatsApp. Tenta mais tarde.');
+  const linhas=ids.map(id=>{const p=prod(id);return `• ${car[id]}x ${p.nome} — ${R(p.preco*car[id])}`}).join('\n');
+  const msg=`Olá! Quero fazer um pedido na Loja JC:\n\nNome: ${nome}\n${linhas}\n\nTotal: ${R(total())}\nPagamento: Pix`;
+  if(L.PIX)document.getElementById('pix').innerHTML=`<div class="pix">Chave Pix:<br><b>${L.PIX}</b><br><span class="fraco">Manda o comprovante na conversa do WhatsApp.</span></div>`;
+  window.open('https://wa.me/'+L.WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');
+};
+desenhar();
+</script></body></html>
