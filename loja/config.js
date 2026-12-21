@@ -4,6 +4,9 @@ window.LOJA = {
   NOME: "JC Labs Store",
   WHATSAPP: "5592993659288",
   PIX: "a537e696-387e-4eab-8c96-ab3bb4c73885",
+  // PIX_AUTO: true = confirma o Pix e entrega o curso sozinho (precisa do Console 1.8 ligado). false = tudo pelo WhatsApp.
+  // Pra testar com ele desligado, abre a loja com ?teste=1 no fim do link.
+  PIX_AUTO: false,
   INSTAGRAM: "tropajcff",
   // tipo: "Apps grátis" | "Cursos" | "Serviços"
   // preco: valor fixo. faixa: preço que varia (combina no WhatsApp). gratis: true = baixa direto pelo link.

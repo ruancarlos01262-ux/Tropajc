@@ -150,7 +150,7 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr
     <div class="caixa passos">
       <div class="passo"><div class="n">1</div><b>Escolha</b><p>Adicione cursos ou serviços ao carrinho. Os apps grátis são baixados direto.</p></div>
       <div class="passo"><div class="n">2</div><b>Envie o pedido</b><p>O pedido vai pronto pro nosso WhatsApp, com o seu nome, os itens e o total.</p></div>
-      <div class="passo"><div class="n">3</div><b>Pague no Pix</b><p>Você recebe a chave Pix na conversa e manda o comprovante ali mesmo.</p></div>
+      <div class="passo"><div class="n">3</div><b>Pague no Pix</b><p>Você paga pelo app do seu banco e fala com a gente se precisar de ajuda.</p></div>
       <div class="passo"><div class="n">4</div><b>Receba</b><p>Curso: acesso pelo WhatsApp. Serviço: prévia, ajustes e entrega.</p></div>
     </div></section>
 
@@ -191,7 +191,7 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr
 <div class="barra" id="barra"><button id="barraBtn"><span id="barraN">Ver carrinho</span><span id="barraT">R$ 0,00</span></button></div>
 <div class="fundo" id="fundo" role="dialog" aria-modal="true"><div class="folha" id="folha"></div></div>
 
-<script src="config.js?v=4"></script>
+<script src="config.js?v=5"></script><script src="qrcode.js"></script><script src="pix.js"></script>
 <script>
 const L = window.LOJA, $ = (s) => document.querySelector(s);
 const R = (v) => "R$ " + v.toFixed(2).replace(".", ",");
@@ -254,9 +254,9 @@ function verCar() {
   modal("Seu carrinho", `<div class="miolo">${ids.length ? ids.map((id) => { const p = prod(id); return `<div class="item"><div><b>${p.nome}</b><div style="color:var(--t3);font-size:14px">${p.faixa ? p.faixa + " · valor combinado" : R(p.preco)}</div></div>
     <div class="qtd"><button onclick="mudar('${id}',-1)" aria-label="Menos">−</button>${car[id]}<button onclick="mudar('${id}',1)" aria-label="Mais">+</button></div></div>`; }).join("") : '<p style="color:var(--t3);padding:10px 0">Seu carrinho está vazio.</p>'}
     <div class="tot"><span>Total no Pix</span><span>${R(total())}${temFaixa() ? " + serviço" : ""}</span></div>
-    <label>Seu nome<input id="cNome" placeholder="Pra gente saber quem é" autocomplete="name"></label>
-    <button class="btn cheio" style="margin-top:14px" onclick="finalizar()">${ic("zap")}Enviar pedido pelo WhatsApp</button>
-    <p style="color:var(--t3);font-size:13.5px;margin-top:10px;text-align:center">Você só paga depois de falar com a gente no WhatsApp.</p><div id="cPix"></div></div>`);
+    <label>${podeAuto() ? "Nome completo de quem vai pagar (igual ao do banco)" : "Seu nome"}<input id="cNome" placeholder="${podeAuto() ? "Nome e sobrenome" : "Pra gente saber quem é"}" autocomplete="name"></label>
+    <button class="btn cheio" style="margin-top:14px" id="cFim" onclick="${podeAuto() ? "pagarPix()" : "finalizar()"}">${podeAuto() ? ic("pix") + "Pagar com Pix" : ic("zap") + "Enviar pedido pelo WhatsApp"}</button>
+    <p style="color:var(--t3);font-size:13.5px;margin-top:10px;text-align:center">${podeAuto() ? "O acesso aparece aqui na tela assim que o Pix for confirmado." : "Você só paga depois de falar com a gente no WhatsApp."}</p><div id="cPix"></div></div>`);
 }
 function finalizar() {
   const ids = Object.keys(car), nome = ($("#cNome").value || "").trim();
@@ -266,6 +266,70 @@ function finalizar() {
   window.open(zap(`Olá! Quero fazer um pedido na ${L.NOME}:\n\nNome: ${nome}\n${linhas}\n\nTotal: ${R(total())}${temFaixa() ? " + serviço a combinar" : ""}\nPagamento: Pix`), "_blank");
   $("#cPix").innerHTML = `<div class="nota">${L.PIX ? `Chave Pix: <b>${L.PIX}</b><br>` : "A chave Pix é enviada na conversa do WhatsApp.<br>"}Depois de pagar, mande o comprovante na mesma conversa.</div>`;
 }
+// ---------- Pix automático ----------
+// Só entra quando está ligado e todo o carrinho tem preço fixo (serviço a combinar vai sempre pelo WhatsApp).
+const podeAuto = () => (L.PIX_AUTO || new URLSearchParams(location.search).has("teste")) && !!L.PIX && !!window.PixAuto && Object.keys(car).length > 0 && !temFaixa();
+let espera = null;
+const guardaPed = (p) => { try { p ? localStorage.setItem("pedido", JSON.stringify(p)) : localStorage.removeItem("pedido"); } catch (e) {} };
+async function pagarPix() {
+  const nome = ($("#cNome").value || "").trim().replace(/\s+/g, " ");
+  if (nome.split(" ").length < 2) { $("#cNome").focus(); return alert("Coloque nome e sobrenome, igual ao do banco."); }
+  const b = $("#cFim"); b.disabled = true; b.textContent = "Gerando o Pix...";
+  const itens = Object.entries(car).flatMap(([id, q]) => Array(q).fill(id));
+  try {
+    if (itens.length > 10) throw new Error("muitos itens");
+    const p = await PixAuto.criar(nome, itens, Math.round(total() * 100)); p.nome = nome;
+    guardaPed(p); telaPix(p);
+  } catch (e) { finalizar(); b.disabled = false; b.textContent = "Tentar de novo"; }
+}
+function telaPix(p) {
+  const cod = PixAuto.copiaECola(L.PIX, p.valor), q = qrcode(0, "M"); q.addData(cod); q.make();
+  modal("Pagamento", `<div class="miolo" id="telaPix" style="text-align:center"><p style="color:var(--t2)">Pague exatamente</p><div style="font-size:34px;font-weight:800">${R(p.valor / 100)}</div>
+    <p style="color:var(--t3);font-size:14px">Os centavos mudam pra gente achar o seu pagamento. Pague pela conta de <b id="pxNome"></b>.</p>
+    <button class="btn cheio" style="margin:16px 0" id="copPix">Copiar código Pix</button>
+    <img src="${q.createDataURL(5, 10)}" alt="QR Code do Pix" style="width:210px;margin:0 auto;border:1px solid var(--line);border-radius:12px">
+    <p style="color:var(--t3);font-size:14px;margin-top:10px">No app do banco: Pix, depois <b>Pix copia e cola</b>.</p>
+    <div class="nota" id="pxSt" role="status">Aguardando o pagamento. Pode ir no app do banco e voltar.</div>
+    <a class="btn sec cheio" style="margin-top:12px" id="pxZap" target="_blank" rel="noopener">${ic("zap")}Preciso de ajuda</a></div>`);
+  $("#pxNome").textContent = p.nome;
+  $("#pxZap").href = zap(`Olá! Preciso de ajuda com um pedido na ${L.NOME}.\n\nNome: ${p.nome}\nValor: ${R(p.valor / 100)}\nPedido: ${p.id.slice(0, 8)}`);
+  $("#copPix").onclick = async () => { try { await navigator.clipboard.writeText(cod); $("#copPix").textContent = "Copiado! Cole no app do banco"; } catch (e) { prompt("Copie o código:", cod); } };
+  acompanhar(p);
+}
+function acompanhar(p) {
+  clearTimeout(espera);
+  const passo = async () => {
+    if (!$("#telaPix")) return;
+    const idade = Date.now() - p.criado;
+    if (idade > 3600000) { $("#pxSt").textContent = "Este Pix venceu. Se você já pagou, toque em \"Preciso de ajuda\". Se não pagou, faça um pedido novo."; $("#copPix").style.display = "none"; guardaPed(null); return; }
+    if (!document.hidden) try {
+      const r = await PixAuto.consultar(p.id);
+      if (!$("#telaPix")) return;
+      if (r.status === "pago") return telaPago(p, r.entrega);
+      if (r.status === "revisar") $("#pxSt").textContent = "Recebemos o pagamento e estamos conferindo. Se demorar, toque em \"Preciso de ajuda\".";
+      if (r.status === "recusado") { $("#pxSt").textContent = "Não conseguimos confirmar este pagamento. Toque em \"Preciso de ajuda\"."; guardaPed(null); return; }
+    } catch (e) {}
+    espera = setTimeout(passo, idade < 600000 ? 6000 : 20000);
+  };
+  passo();
+}
+function telaPago(p, entrega) {
+  if (!p.pago) { Object.keys(car).forEach((k) => delete car[k]); salvar(); desenhar(); }
+  modal("Pagamento confirmado", `<div class="miolo"><h3>Pagamento confirmado!</h3><p style="color:var(--t2);margin:6px 0 14px">Obrigado pela compra. Aqui está o seu acesso:</p><div id="pxEnt" style="display:grid;gap:10px"></div>
+    <div class="nota">Guarde o link. Você também pode reabrir esta tela voltando na loja por este mesmo aparelho.</div></div>`);
+  let falta = false;
+  entrega.forEach((e) => { if (!/^https:\/\//.test(e.link)) { falta = true; return; } const a = document.createElement("a"); a.className = "btn ok cheio"; a.href = e.link; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Acessar " + e.nome; $("#pxEnt").append(a); });
+  if (falta || !entrega.length) { const a = document.createElement("a"); a.className = "btn cheio"; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Receber o acesso pelo WhatsApp"; a.href = zap(`Olá! Meu pagamento na ${L.NOME} foi confirmado e quero receber o acesso.\n\nNome: ${p.nome}\nPedido: ${p.id.slice(0, 8)}`); $("#pxEnt").append(a); }
+  p.pago = true; p.entrega = entrega; guardaPed(p);
+}
+function pedidoGuardado() { try { return JSON.parse(localStorage.getItem("pedido") || "null"); } catch (e) { return null; } }
+(() => { const p = pedidoGuardado(); if (!p || !window.PixAuto) return;
+  if (!p.pago && Date.now() - p.criado > 3600000) return guardaPed(null);
+  const b = document.createElement("div"); b.className = "wrap"; b.style.paddingTop = "14px";
+  b.innerHTML = `<button class="btn ${p.pago ? "ok" : ""} cheio">${p.pago ? "Ver minha compra" : "Continuar meu pagamento"}</button>`;
+  b.firstChild.onclick = () => { const x = pedidoGuardado() || p; x.pago ? telaPago(x, x.entrega || []) : telaPix(x); };
+  document.querySelector("main").prepend(b);
+})();
 $("#abrirCar").onclick = verCar; $("#barraBtn").onclick = verCar;
 $("#q").oninput = (e) => { busca = e.target.value; desenhar(); if (busca) document.getElementById("produtos").scrollIntoView({ behavior: "smooth" }); };
 $("#formP").onsubmit = (e) => {
