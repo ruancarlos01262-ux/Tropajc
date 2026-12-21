@@ -46,8 +46,8 @@ function desenhar(){
   document.getElementById('filtro').innerHTML=tipos.map(t=>`<button class="${t===filtro?'on':''}" onclick="filtro='${t}';desenhar()">${t}</button>`).join('');
   document.getElementById('lista').innerHTML=L.PRODUTOS.filter(p=>filtro==='Tudo'||p.tipo===filtro).map(p=>`
    <div class="p"><div class="e">${p.emoji}</div><div style="flex:1"><div class="tag">${p.tipo.toUpperCase()}</div><h3>${p.nome}</h3><p>${p.desc}</p>
-   <div class="v">${p.preco==null?'Em breve':R(p.preco)}</div></div>
-   <button ${p.preco==null?'disabled':''} onclick="add('${p.id}')">${car[p.id]?'+1 ('+car[p.id]+')':'Adicionar'}</button></div>`).join('');
+   <div class="v">${p.faixa||(p.preco==null?'Em breve':R(p.preco))}</div></div>
+   <button ${p.preco==null&&!p.faixa?'disabled':''} onclick="add('${p.id}')">${car[p.id]?'+1 ('+car[p.id]+')':'Adicionar'}</button></div>`).join('');
   const n=Object.values(car).reduce((a,b)=>a+b,0);
   document.getElementById('tot').textContent=R(total());document.getElementById('ver').textContent=`🛒 Carrinho (${n})`;
 }
@@ -55,7 +55,7 @@ function add(id){car[id]=(car[id]||0)+1;salvar();desenhar()}
 function mudar(id,d){car[id]=(car[id]||0)+d;if(car[id]<=0)delete car[id];salvar();desenhar();abrir()}
 function abrir(){
   const ids=Object.keys(car);
-  document.getElementById('itens').innerHTML=ids.length?ids.map(id=>{const p=prod(id);return p?`<div class="it"><div>${p.emoji} ${p.nome}<div class="fraco">${R(p.preco)}</div></div><div><button onclick="mudar('${id}',-1)">−</button> ${car[id]} <button onclick="mudar('${id}',1)">+</button></div></div>`:''}).join(''):'<p class="fraco">Carrinho vazio.</p>';
+  document.getElementById('itens').innerHTML=ids.length?ids.map(id=>{const p=prod(id);return p?`<div class="it"><div>${p.emoji} ${p.nome}<div class="fraco">${p.faixa?p.faixa+' · a combinar':R(p.preco)}</div></div><div><button onclick="mudar('${id}',-1)">−</button> ${car[id]} <button onclick="mudar('${id}',1)">+</button></div></div>`:''}).join(''):'<p class="fraco">Carrinho vazio.</p>';
   document.getElementById('tot2').textContent=R(total());document.getElementById('pix').innerHTML='';
   if(!dlg.open)dlg.showModal();
 }
@@ -65,9 +65,10 @@ document.getElementById('fim').onclick=()=>{
   if(!ids.length)return alert('Teu carrinho tá vazio.');
   if(!nome)return alert('Coloca teu nome.');
   if(!L.WHATSAPP)return alert('A loja ainda não configurou o WhatsApp. Tenta mais tarde.');
-  const linhas=ids.map(id=>{const p=prod(id);return `• ${car[id]}x ${p.nome} — ${R(p.preco*car[id])}`}).join('\n');
-  const msg=`Olá! Quero fazer um pedido na Loja JC:\n\nNome: ${nome}\n${linhas}\n\nTotal: ${R(total())}\nPagamento: Pix`;
+  const linhas=ids.map(id=>{const p=prod(id);return `• ${car[id]}x ${p.nome} — ${p.faixa?p.faixa+' (a combinar)':R(p.preco*car[id])}`}).join('\n');
+  const msg=`Olá! Quero fazer um pedido na Loja JC:\n\nNome: ${nome}\n${linhas}\n\nTotal: ${R(total())}${ids.some(id=>prod(id).faixa)?' + serviços a combinar':''}\nPagamento: Pix`;
   if(L.PIX)document.getElementById('pix').innerHTML=`<div class="pix">Chave Pix:<br><b>${L.PIX}</b><br><span class="fraco">Manda o comprovante na conversa do WhatsApp.</span></div>`;
+  else document.getElementById('pix').innerHTML=`<div class="pix">A chave Pix é enviada na conversa do WhatsApp.</div>`;
   window.open('https://wa.me/'+L.WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');
 };
 desenhar();
