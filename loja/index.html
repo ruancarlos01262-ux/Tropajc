@@ -303,7 +303,6 @@ function acompanhar(p) {
   const passo = async () => {
     if (!$("#telaPix")) return;
     const idade = Date.now() - p.criado;
-    if (idade > 3600000) { $("#pxSt").textContent = "Este Pix venceu. Se você já pagou, toque em \"Preciso de ajuda\". Se não pagou, faça um pedido novo."; $("#copPix").style.display = "none"; guardaPed(null); return; }
     if (!document.hidden) try {
       const r = await PixAuto.consultar(p.id);
       if (!$("#telaPix")) return;
@@ -311,6 +310,7 @@ function acompanhar(p) {
       if (r.status === "revisar") $("#pxSt").textContent = "Recebemos o pagamento e estamos conferindo. Se demorar, toque em \"Preciso de ajuda\".";
       if (r.status === "recusado") { $("#pxSt").textContent = "Não conseguimos confirmar este pagamento. Toque em \"Preciso de ajuda\"."; guardaPed(null); return; }
     } catch (e) {}
+    if (idade > 3600000) { $("#pxSt").textContent = "Este Pix venceu. Se você já pagou, toque em \"Preciso de ajuda\". Se não pagou, faça um pedido novo."; $("#copPix").style.display = "none"; return; }
     espera = setTimeout(passo, idade < 600000 ? 6000 : 20000);
   };
   passo();
@@ -326,9 +326,9 @@ function telaPago(p, entrega) {
 }
 function pedidoGuardado() { try { return JSON.parse(localStorage.getItem("pedido") || "null"); } catch (e) { return null; } }
 (() => { const p = pedidoGuardado(); if (!p || !window.PixAuto) return;
-  if (!p.pago && Date.now() - p.criado > 3600000) return guardaPed(null);
+  if (!p.pago && Date.now() - p.criado > 7 * 86400000) return guardaPed(null);   // pago com atraso ou liberado na mão ainda aparece
   const b = document.createElement("div"); b.className = "wrap"; b.style.paddingTop = "14px";
-  b.innerHTML = `<button class="btn ${p.pago ? "ok" : ""} cheio">${p.pago ? "Ver minha compra" : "Continuar meu pagamento"}</button>`;
+  b.innerHTML = `<button class="btn ${p.pago ? "ok" : ""} cheio">${p.pago ? "Ver minha compra" : "Ver meu pedido"}</button>`;
   b.firstChild.onclick = () => { const x = pedidoGuardado() || p; x.pago ? telaPago(x, x.entrega || []) : telaPix(x); };
   document.querySelector("main").prepend(b);
 })();
