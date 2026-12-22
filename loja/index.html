@@ -102,6 +102,12 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr
 .nota{background:var(--okl);border:1px solid #bbf7d0;color:#166534;border-radius:12px;padding:12px 14px;font-size:15px;margin-top:12px}
 .barra{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none}
 .barra button{width:100%;max-width:560px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;border:0;border-radius:14px;padding:15px 18px;background:var(--p);color:#fff;font-weight:700;font-size:16px;box-shadow:0 10px 26px rgba(29,78,216,.35)}
+.btn.sec{margin-top:0}   /* .sec também é a classe das seções, que têm margem */
+.nota.erro{background:#fff7ed;border-color:#fed7aa;color:#9a3412}
+#barraPed{background:#0f172a;box-shadow:0 10px 26px rgba(15,23,42,.35)}#barraPed.ver{background:var(--ok)}#barraPed+button{margin-top:8px}
+.lk{border:0;background:none;color:var(--t3);text-decoration:underline;font-size:14px;padding:12px;margin-top:4px}
+.certo{width:72px;height:72px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;margin:6px auto 14px;animation:pula .45s ease}.certo svg{width:38px;height:38px}
+@keyframes pula{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}@media(prefers-reduced-motion:reduce){.certo,.folha{animation:none}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
@@ -143,6 +149,7 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr
 </div></section>
 
 <main class="wrap" id="produtos">
+  <button class="btn sec cheio" id="minhas" style="display:none;margin-bottom:14px"><svg class="i"><use href="#i-ok"/></svg>Minhas compras</button>
   <div class="cats" id="cats"></div>
   <div id="secoes"></div><p class="vazio" id="vazio">Nenhum resultado. Tente outra palavra.</p>
 
@@ -188,12 +195,39 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr
   <div><b>Pagamento</b>Pix, com confirmação pelo WhatsApp.<br>© JC Labs</div>
 </div></footer>
 
-<div class="barra" id="barra"><button id="barraBtn"><span id="barraN">Ver carrinho</span><span id="barraT">R$ 0,00</span></button></div>
+<div class="barra" id="barra"><button id="barraPed" style="display:none"></button><button id="barraBtn"><span id="barraN">Ver carrinho</span><span id="barraT">R$ 0,00</span></button></div>
 <div class="fundo" id="fundo" role="dialog" aria-modal="true"><div class="folha" id="folha"></div></div>
 
-<script src="config.js?v=5"></script><script src="qrcode.js"></script><script src="pix.js"></script>
+<script src="config.js?v=5"></script><script src="qrcode.js"></script><script src="pix.js?v=2"></script>
 <script>
 const L = window.LOJA, $ = (s) => document.querySelector(s);
+// Com o Pix automático ligado, os textos explicam o jeito automático.
+if (L.PIX_AUTO || new URLSearchParams(location.search).has("teste")) {
+  const t = [
+    [
+        "O pedido vai pronto pro nosso WhatsApp, com o seu nome, os itens e o total.",
+        "Nome e sobrenome de quem vai pagar, igual ao do banco. Serviço sob encomenda é combinado pelo WhatsApp."
+    ],
+    [
+        "Você paga pelo app do seu banco e fala com a gente se precisar de ajuda.",
+        "Copie o código, cole no app do seu banco e pague o valor exato que aparecer."
+    ],
+    [
+        "Curso: acesso pelo WhatsApp. Serviço: prévia, ajustes e entrega.",
+        "Curso: o acesso abre aqui na loja quando o Pix cai. Serviço: prévia, ajustes e entrega."
+    ],
+    [
+        "Assim que o Pix for confirmado, você recebe o acesso pelo WhatsApp.",
+        "O acesso abre aqui na loja assim que o Pix for confirmado, normalmente em menos de 1 minuto. Se você fechou a página, é só voltar. Se algo der errado, mande o comprovante no WhatsApp."
+    ],
+    [
+        "Pix, com confirmação pelo WhatsApp.",
+        "Pix, com confirmação automática."
+    ]
+];
+  document.querySelectorAll(".passo p, details p, footer div").forEach((e) => t.forEach(([a, b]) => { if (e.innerHTML.includes(a)) e.innerHTML = e.innerHTML.replace(a, b); }));
+  const n = document.querySelectorAll(".passo b")[1]; if (n) n.textContent = "Coloque o seu nome";
+}
 const R = (v) => "R$ " + v.toFixed(2).replace(".", ",");
 const ic = (n, c = "") => `<svg class="i" ${c}><use href="#i-${n}"/></svg>`;
 const zap = (t) => "https://wa.me/" + L.WHATSAPP + "?text=" + encodeURIComponent(t);
@@ -203,7 +237,7 @@ const car = {}; let filtro = null, busca = "";
 try { Object.assign(car, JSON.parse(localStorage.getItem("car3") || "{}")); } catch (e) {}
 const salvar = () => { try { localStorage.setItem("car3", JSON.stringify(car)); } catch (e) {} };
 const prod = (id) => L.PRODUTOS.find((p) => p.id === id);
-Object.keys(car).forEach((id) => { const p = prod(id); if (!p || p.gratis) delete car[id]; });
+Object.keys(car).forEach((id) => { const p = prod(id); if (!p || p.gratis) delete car[id]; else if (p.tipo === "Cursos") car[id] = 1; });
 const total = () => Object.entries(car).reduce((s, [id, q]) => s + ((prod(id) || {}).preco || 0) * q, 0);
 const temFaixa = () => Object.keys(car).some((id) => prod(id).faixa);
 const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -231,7 +265,7 @@ function desenhar() {
     <div class="grade">${lista.filter((p) => p.tipo === c.t).map(cartao).join("")}</div></section>`).join("");
   $("#vazio").style.display = lista.length ? "none" : "block";
   const n = Object.values(car).reduce((a, b) => a + b, 0);
-  $("#nCar").textContent = n; $("#barra").style.display = n ? "block" : "none";
+  $("#nCar").textContent = n; $("#barraBtn").style.display = n ? "" : "none"; $("#barra").style.display = n || $("#barraPed").style.display !== "none" ? "block" : "none";
   $("#barraN").textContent = `Ver carrinho (${n})`; $("#barraT").textContent = R(total()) + (temFaixa() ? " +" : "");
 }
 function modal(titulo, html) { $("#folha").innerHTML = `<div class="cab"><b>${titulo}</b><button class="x" onclick="fechar()" aria-label="Fechar">${ic("x")}</button></div>` + html; $("#fundo").classList.add("on"); document.body.style.overflow = "hidden"; }
@@ -249,16 +283,18 @@ function abrir(id) {
     ${p.ficha ? `<div class="ficha">${p.ficha.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join("")}</div>` : ""}</div>
     <div class="compra">${precoHtml(p)}${p.gratis ? `<a class="btn ok" href="${p.link}">${ic("down")}Baixar grátis</a>` : `<button class="btn" onclick="add('${p.id}');verCar()">${p.faixa ? "Pedir orçamento" : ic("car") + "Adicionar ao carrinho"}</button>`}</div>`);
 }
-function add(id) { car[id] = (car[id] || 0) + 1; salvar(); desenhar(); }
+const unico = (id) => prod(id).tipo === "Cursos";
+function add(id) { if (unico(id) && car[id]) return verCar(); car[id] = (car[id] || 0) + 1; salvar(); desenhar(); }
 function mudar(id, d) { car[id] = (car[id] || 0) + d; if (car[id] <= 0) delete car[id]; salvar(); desenhar(); verCar(); }
 function verCar() {
   const ids = Object.keys(car);
   modal("Seu carrinho", `<div class="miolo">${ids.length ? ids.map((id) => { const p = prod(id); return `<div class="item"><div><b>${p.nome}</b><div style="color:var(--t3);font-size:14px">${p.faixa ? p.faixa + " · valor combinado" : R(p.preco)}</div></div>
-    <div class="qtd"><button onclick="mudar('${id}',-1)" aria-label="Menos">−</button>${car[id]}<button onclick="mudar('${id}',1)" aria-label="Mais">+</button></div></div>`; }).join("") : '<p style="color:var(--t3);padding:10px 0">Seu carrinho está vazio.</p>'}
+    <div class="qtd"><button onclick="mudar('${id}',-1)" aria-label="Menos">−</button>${car[id]}${unico(id) ? "" : `<button onclick="mudar('${id}',1)" aria-label="Mais">+</button>`}</div></div>`; }).join("") : '<p style="color:var(--t3);padding:10px 0">Seu carrinho está vazio.</p>'}
     <div class="tot"><span>Total no Pix</span><span>${R(total())}${temFaixa() ? " + serviço" : ""}</span></div>
-    <label>${podeAuto() ? "Nome completo de quem vai pagar (igual ao do banco)" : "Seu nome"}<input id="cNome" placeholder="${podeAuto() ? "Nome e sobrenome" : "Pra gente saber quem é"}" autocomplete="name"></label>
+    <label>${podeAuto() ? "Nome completo de quem vai pagar (igual ao do banco)" : "Seu nome"}<input id="cNome" placeholder="${podeAuto() ? "Nome e sobrenome" : "Pra gente saber quem é"}" autocomplete="name" maxlength="80"></label>
     <button class="btn cheio" style="margin-top:14px" id="cFim" onclick="${podeAuto() ? "pagarPix()" : "finalizar()"}">${podeAuto() ? ic("pix") + "Pagar com Pix" : ic("zap") + "Enviar pedido pelo WhatsApp"}</button>
-    <p style="color:var(--t3);font-size:13.5px;margin-top:10px;text-align:center">${podeAuto() ? "O acesso aparece aqui na tela assim que o Pix for confirmado." : "Você só paga depois de falar com a gente no WhatsApp."}</p><div id="cPix"></div></div>`);
+    <p style="color:var(--t3);font-size:13.5px;margin-top:10px;text-align:center">${podeAuto() ? "Pagou, o acesso aparece aqui na loja sozinho." : "Você só paga depois de falar com a gente no WhatsApp."}</p><div id="cPix"></div></div>`);
+  try { $("#cNome").value = localStorage.getItem("nome") || ""; } catch (e) {}
 }
 function finalizar() {
   const ids = Object.keys(car), nome = ($("#cNome").value || "").trim();
@@ -270,67 +306,156 @@ function finalizar() {
 }
 // ---------- Pix automático ----------
 // Só entra quando está ligado e todo o carrinho tem preço fixo (serviço a combinar vai sempre pelo WhatsApp).
-const podeAuto = () => (L.PIX_AUTO || new URLSearchParams(location.search).has("teste")) && !!L.PIX && !!window.PixAuto && Object.keys(car).length > 0 && !temFaixa();
-let espera = null;
-const guardaPed = (p) => { try { p ? localStorage.setItem("pedido", JSON.stringify(p)) : localStorage.removeItem("pedido"); } catch (e) {} };
+const TESTE = new URLSearchParams(location.search).has("teste"), HORA = 3600000, DIA = 24 * HORA;
+const podeAuto = () => (L.PIX_AUTO || TESTE) && !!L.PIX && !!window.PixAuto && Object.keys(car).length > 0 && !temFaixa();
+
+// Pedidos deste aparelho (vários: a pessoa pode gerar dois e pagar o primeiro). Se o navegador bloquear o armazenamento, ficam na memória.
+let peds = [];
+try { peds = JSON.parse(localStorage.getItem("pedidos") || "[]"); const velho = JSON.parse(localStorage.getItem("pedido") || "null"); if (velho && !peds.some((p) => p.id === velho.id)) peds.unshift(velho); localStorage.removeItem("pedido"); } catch (e) {}
+peds = peds.filter((p) => p && p.id && (p.pago || Date.now() - p.criado < 7 * DIA)); peds.forEach((p) => { p.status = p.status || (p.pago ? "pago" : "aguardando"); });
+const guardaPeds = () => {
+  try { JSON.parse(localStorage.getItem("pedidos") || "[]").forEach((o) => { if (!peds.some((p) => p.id === o.id)) peds.push(o); }); } catch (e) {}   // outra aba aberta não perde pedido
+  peds = [...peds.filter((p) => p.pago), ...peds.filter((p) => !p.pago).slice(0, 8)]; try { localStorage.setItem("pedidos", JSON.stringify(peds)); } catch (e) {} barraPed(); };
+const pendentes = () => peds.filter((p) => !p.pago && p.status !== "recusado");
+const aberto = () => $("#fundo").classList.contains("on") && $("#telaPix") ? $("#telaPix").dataset.id : null;
+const linkPed = (p) => location.origin + location.pathname + "?" + (TESTE ? "teste=1&" : "") + "pedido=" + p.id;
+const zapPed = (p, txt) => zap(`${txt}\n\nNome: ${p.nome}\nValor: ${R(p.valor / 100)}\nCódigo do pedido: ${p.id.slice(0, 8)}`);
+const copiar = async (t, b, ok) => { try { await navigator.clipboard.writeText(t); const a = b.textContent; b.textContent = ok; setTimeout(() => { b.textContent = a; }, 4000); } catch (e) { prompt("Copie:", t); } };
+
 async function pagarPix() {
   const nome = ($("#cNome").value || "").trim().replace(/\s+/g, " ");
   if (nome.split(" ").length < 2) { $("#cNome").focus(); return alert("Coloque nome e sobrenome, igual ao do banco."); }
+  const itens = Object.entries(car).flatMap(([id, q]) => Array(q).fill(id)), chave = [...itens].sort().join();
+  // já tem um Pix aberto disso? Volta pra ele em vez de criar outro com outro valor.
+  const ja = pendentes().find((p) => !p.oculto && [...(p.itens || [])].sort().join() === chave && norm(p.nome) === norm(nome) && Date.now() - p.criado < HORA * 0.8);
+  if (ja) { limparCar(); return telaPix(ja); }
   const b = $("#cFim"); b.disabled = true; b.textContent = "Gerando o Pix...";
-  const itens = Object.entries(car).flatMap(([id, q]) => Array(q).fill(id));
   try {
     if (itens.length > 10) throw new Error("muitos itens");
-    const p = await PixAuto.criar(nome, itens, Math.round(total() * 100)); p.nome = nome;
-    guardaPed(p); telaPix(p);
-  } catch (e) { if (new URLSearchParams(location.search).has("teste")) alert("Erro no teste do Pix: " + e.message); else finalizar(); b.disabled = false; b.textContent = "Tentar de novo"; }
+    const p = await PixAuto.criar(nome, itens, Math.round(total() * 100)); p.nome = nome; p.status = "aguardando";
+    try { localStorage.setItem("nome", nome); } catch (e) {}
+    peds.unshift(p); guardaPeds(); limparCar(); telaPix(p); vigiar();
+  } catch (e) {
+    if (!$("#cPix")) return;
+    b.disabled = false; b.textContent = "Tentar de novo";
+    $("#cPix").innerHTML = `<div class="nota erro">Não deu pra gerar o Pix agora. Confira a sua internet e tente de novo, ou faça o pedido pelo WhatsApp.</div><button class="btn sec cheio" style="margin-top:10px" onclick="finalizar()">${ic("zap")}Pedir pelo WhatsApp</button>`;
+  }
 }
+function limparCar() { Object.keys(car).forEach((k) => delete car[k]); salvar(); desenhar(); }
+
 function telaPix(p) {
   const cod = PixAuto.copiaECola(L.PIX, p.valor), q = qrcode(0, "M"); q.addData(cod); q.make();
-  modal("Pagamento", `<div class="miolo" id="telaPix" style="text-align:center"><p style="color:var(--t2)">Pague exatamente</p><div style="font-size:34px;font-weight:800">${R(p.valor / 100)}</div>
-    <p style="font-weight:700;margin-top:4px">Não mude esse valor.</p><p style="color:var(--t3);font-size:14px">Você ganhou um desconto de centavos: é por ele que achamos o seu pagamento. Pague pela conta de <b id="pxNome"></b>.</p><p style="color:var(--t3);font-size:14px">Código do pedido: <b>${p.id.slice(0, 8)}</b></p>
+  modal("Pagamento", `<div class="miolo" id="telaPix" data-id="${p.id}" style="text-align:center"><div id="pxPagar"><p style="color:var(--t2)">Pague exatamente</p><div style="font-size:34px;font-weight:800">${R(p.valor / 100)}</div>
+    <p style="font-weight:700;margin-top:4px">Não mude esse valor.</p><p style="color:var(--t3);font-size:14px">O desconto de centavos é como a gente acha o seu pagamento. Pague pela conta de <b id="pxNome"></b>.</p>
     <button class="btn cheio" style="margin:16px 0" id="copPix">Copiar código Pix</button>
     <img src="${q.createDataURL(5, 10)}" alt="QR Code do Pix" style="width:210px;margin:0 auto;border:1px solid var(--line);border-radius:12px">
-    <p style="color:var(--t3);font-size:14px;margin-top:10px">No app do banco: Pix, depois <b>Pix copia e cola</b>.</p>
-    <div class="nota" id="pxSt" role="status">Aguardando o pagamento. Pode ir no app do banco e voltar.</div>
-    <a class="btn sec cheio" style="margin-top:12px" id="pxZap" target="_blank" rel="noopener">${ic("zap")}Preciso de ajuda</a></div>`);
+    <p style="color:var(--t3);font-size:14px;margin-top:10px">No app do banco: Pix, depois <b>Pix copia e cola</b>.</p></div>
+    <div class="nota" id="pxSt" role="status"></div>
+    <button class="btn ok cheio" style="margin-top:12px" id="pxJa">Já paguei</button>
+    <a class="btn sec cheio" style="margin-top:10px;display:none" id="pxZap" target="_blank" rel="noopener">${ic("zap")}Mandar o comprovante</a>
+    <button class="btn cheio" style="margin-top:10px;display:none" id="pxNovo">Gerar um Pix novo</button>
+    <p style="color:var(--t3);font-size:14px;margin-top:14px">Código do pedido: <b>${p.id.slice(0, 8)}</b></p>
+    <button class="lk" id="pxCancela">Cancelar este pedido</button></div>`);
   $("#pxNome").textContent = p.nome;
-  $("#pxZap").href = zap(`Olá! Preciso de ajuda com um pedido na ${L.NOME}.\n\nNome: ${p.nome}\nValor: ${R(p.valor / 100)}\nPedido: ${p.id.slice(0, 8)}`);
-  $("#copPix").onclick = async () => { try { await navigator.clipboard.writeText(cod); $("#copPix").textContent = "Copiado! Cole no app do banco"; } catch (e) { prompt("Copie o código:", cod); } };
-  acompanhar(p);
-}
-function acompanhar(p) {
-  clearTimeout(espera);
-  const passo = async () => {
-    if (!$("#telaPix")) return;
-    const idade = Date.now() - p.criado;
-    if (!document.hidden) try {
-      const r = await PixAuto.consultar(p.id);
-      if (!$("#telaPix")) return;
-      if (r.status === "pago") return telaPago(p, r.entrega);
-      if (r.status === "revisar") $("#pxSt").textContent = "Recebemos o pagamento e estamos conferindo. Se demorar, toque em \"Preciso de ajuda\".";
-      if (r.status === "recusado") { $("#pxSt").textContent = "Não conseguimos confirmar este pagamento. Toque em \"Preciso de ajuda\"."; guardaPed(null); return; }
-    } catch (e) {}
-    if (idade > 3600000) { $("#pxSt").textContent = "Este Pix venceu. Se você já pagou, toque em \"Preciso de ajuda\". Se não pagou, faça um pedido novo."; $("#copPix").style.display = "none"; return; }
-    espera = setTimeout(passo, idade < 600000 ? 6000 : 20000);
+  $("#pxZap").href = zapPed(p, `Olá! Já paguei um pedido na ${L.NOME} e ainda não foi confirmado. Vou mandar o comprovante aqui.`);
+  $("#copPix").onclick = () => copiar(cod, $("#copPix"), "Copiado! Cole no app do banco");
+  $("#pxJa").onclick = async () => {
+    const b = $("#pxJa"); b.disabled = true; b.textContent = "Procurando o seu pagamento...";
+    p.disse = p.disse || Date.now(); guardaPeds(); await conferir();
+    await new Promise((f) => setTimeout(f, 2500)); if (aberto() !== p.id) return;
+    await conferir(); if (aberto() !== p.id) return;
+    b.disabled = false; b.textContent = "Já paguei"; pintarPix(p);
   };
-  passo();
+  $("#pxNovo").onclick = () => { (p.itens || []).forEach((i) => { if (prod(i)) car[i] = 1; }); p.oculto = true; guardaPeds(); salvar(); desenhar(); verCar(); };
+  $("#pxCancela").onclick = () => { if (!confirm("Cancelar este pedido?\n\nSó cancele se você NÃO pagou.")) return; p.oculto = true; guardaPeds(); fechar(); };
+  pintarPix(p);
 }
-function telaPago(p, entrega) {
-  if (!p.pago) { Object.keys(car).forEach((k) => delete car[k]); salvar(); desenhar(); }
-  modal("Pagamento confirmado", `<div class="miolo"><h3>Pagamento confirmado!</h3><p style="color:var(--t2);margin:6px 0 14px">Obrigado pela compra. Aqui está o seu acesso:</p><div id="pxEnt" style="display:grid;gap:10px"></div>
-    <div class="nota">Guarde o link. Você também pode reabrir esta tela voltando na loja por este mesmo aparelho.</div></div>`);
-  let falta = false;
-  entrega.forEach((e) => { if (!/^https:\/\//.test(e.link)) { falta = true; return; } const a = document.createElement("a"); a.className = "btn ok cheio"; a.href = e.link; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Acessar " + e.nome; $("#pxEnt").append(a); });
-  if (falta || !entrega.length) { const a = document.createElement("a"); a.className = "btn cheio"; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Receber o acesso pelo WhatsApp"; a.href = zap(`Olá! Meu pagamento na ${L.NOME} foi confirmado e quero receber o acesso.\n\nNome: ${p.nome}\nPedido: ${p.id.slice(0, 8)}`); $("#pxEnt").append(a); }
-  p.pago = true; p.entrega = entrega; guardaPed(p);
+/** Mensagem da tela de pagamento conforme a situação do pedido. */
+function pintarPix(p) {
+  if (aberto() !== p.id) return;
+  const idade = Date.now() - p.criado, venceu = idade > HORA, st = $("#pxSt");
+  const mostra = (id, v) => { $(id).style.display = v ? "" : "none"; };
+  st.className = "nota";
+  if (p.status === "revisar") { st.textContent = "Recebemos o seu pagamento e uma pessoa está conferindo. Pode sair desta tela: o acesso aparece aqui na loja quando for liberado."; }
+  else if (p.status === "recusado") { st.className = "nota erro"; st.textContent = "Não conseguimos confirmar este pagamento. Se você pagou, mande o comprovante."; }
+  else if (navigator.onLine === false) { st.className = "nota erro"; st.textContent = "Você está sem internet. Se já pagou, fique tranquilo: a gente confere assim que a internet voltar."; }
+  else if (venceu) { st.className = "nota erro"; st.textContent = "Este Pix venceu, não pague mais ele. Se você já pagou, mande o comprovante que a gente libera."; }
+  else if (p.disse) { st.textContent = `Ainda não apareceu. Costuma levar menos de 1 minuto. Confira no banco se você pagou ${R(p.valor / 100)} certinho. Se já passou disso, mande o comprovante.`; }
+  else st.textContent = "Aguardando o pagamento. Pode ir no app do banco e voltar: a confirmação aparece sozinha.";
+  mostra("#pxPagar", !venceu && !["revisar", "recusado"].includes(p.status));
+  mostra("#pxJa", p.status === "aguardando" && !venceu);
+  mostra("#pxZap", venceu || p.disse || p.status !== "aguardando" || idade > 180000);
+  mostra("#pxNovo", venceu && p.status === "aguardando");
+  mostra("#pxCancela", p.status === "aguardando");
 }
-function pedidoGuardado() { try { return JSON.parse(localStorage.getItem("pedido") || "null"); } catch (e) { return null; } }
-(() => { const p = pedidoGuardado(); if (!p || !window.PixAuto) return;
-  if (!p.pago && Date.now() - p.criado > 7 * 86400000) return guardaPed(null);   // pago com atraso ou liberado na mão ainda aparece
-  const b = document.createElement("div"); b.className = "wrap"; b.style.paddingTop = "14px";
-  b.innerHTML = `<button class="btn ${p.pago ? "ok" : ""} cheio">${p.pago ? "Ver minha compra" : "Ver meu pedido"}</button>`;
-  b.firstChild.onclick = () => { const x = pedidoGuardado() || p; x.pago ? telaPago(x, x.entrega || []) : telaPix(x); };
-  document.querySelector("main").prepend(b);
+
+// Confere os pedidos em QUALQUER tela da loja. Quando um é pago, a confirmação abre sozinha.
+let conferindo = null, relogio = null;
+function conferir() { return conferindo || (conferindo = (async () => {
+  await Promise.all(pendentes().map(async (p) => {
+    try {
+      const r = await PixAuto.consultar(p.id);
+      if (r.status === "pago") { p.pago = true; p.status = "pago"; p.entrega = r.entrega; guardaPeds(); telaPago(p, true); return; }
+      if (r.status && r.status !== p.status) { p.status = r.status; guardaPeds(); }
+    } catch (e) {}
+    pintarPix(p);
+  }));
+})().finally(() => { conferindo = null; })); }
+function vigiar() {
+  clearTimeout(relogio); const l = pendentes(); if (!l.length) return;
+  const nova = Math.min(...l.map((p) => Date.now() - p.criado));
+  relogio = setTimeout(async () => { if (!document.hidden) await conferir(); vigiar(); }, nova < 600000 ? 6000 : nova < HORA ? 20000 : 60000);
+}
+const agora = () => { if (!document.hidden) { document.title = TITULO; conferir().then(vigiar); } };
+const TITULO = document.title;
+document.addEventListener("visibilitychange", agora); addEventListener("pageshow", agora); addEventListener("online", agora);
+addEventListener("offline", () => peds.forEach(pintarPix));
+
+function telaPago(p, agoraMesmo) {
+  if (agoraMesmo) { document.title = "✅ Pagamento confirmado!"; try { navigator.vibrate && navigator.vibrate([120, 60, 120]); } catch (e) {} }
+  modal("Pagamento confirmado", `<div class="miolo" style="text-align:center"><div class="certo">${ic("ok")}</div><h3>Pagamento confirmado!</h3><p style="color:var(--t2);margin:6px 0 16px">Obrigado pela compra. Aqui está o seu acesso:</p><div id="pxEnt" style="display:grid;gap:10px"></div>
+    <div class="nota" style="text-align:left"><b>Não perca o seu acesso.</b> Guarde o link da compra: ele abre em qualquer celular.</div>
+    <div style="display:grid;gap:10px;margin-top:12px"><a class="btn sec cheio" id="pxGuarda" target="_blank" rel="noopener">${ic("zap")}Guardar no meu WhatsApp</a><button class="btn sec cheio" id="pxCopia">Copiar link da compra</button></div>
+    <p style="color:var(--t3);font-size:14px;margin-top:14px">Código do pedido: <b>${p.id.slice(0, 8)}</b></p></div>`);
+  let falta = false; const ent = p.entrega || [];
+  ent.forEach((e) => { if (!/^https:\/\//.test(e.link)) { falta = true; return; } const a = document.createElement("a"); a.className = "btn ok cheio"; a.href = e.link; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Acessar " + e.nome; $("#pxEnt").append(a); });
+  if (falta || !ent.length) { const a = document.createElement("a"); a.className = "btn cheio"; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Receber o acesso pelo WhatsApp"; a.href = zapPed(p, `Olá! Meu pagamento na ${L.NOME} foi confirmado e quero receber o acesso.`); $("#pxEnt").append(a); }
+  $("#pxGuarda").href = "https://wa.me/?text=" + encodeURIComponent(`Minha compra na ${L.NOME}. Guarde este link, ele abre o seu acesso:\n${linkPed(p)}`);
+  $("#pxCopia").onclick = () => copiar(linkPed(p), $("#pxCopia"), "Link copiado!");
+}
+function compras() {
+  const l = peds.filter((p) => p.pago); if (l.length === 1) return telaPago(l[0]);
+  modal("Minhas compras", `<div class="miolo" id="listaC" style="display:grid;gap:10px"></div>`);
+  l.forEach((p) => { const b = document.createElement("button"); b.className = "btn sec cheio"; b.textContent = `${(p.entrega || []).map((e) => e.nome).join(" + ") || "Compra"} · ${new Date(p.criado).toLocaleDateString("pt-BR")}`; b.onclick = () => telaPago(p); $("#listaC").append(b); });
+}
+/** Faixa fixa embaixo: a pessoa fecha a tela do Pix e continua sabendo que tem pagamento em andamento. */
+function barraPed() {
+  const l = pendentes().filter((p) => !p.oculto && (p.status === "revisar" || Date.now() - p.criado < DIA)), p = l[0], b = $("#barraPed");
+  b.style.display = p ? "" : "none";
+  if (p) { const v = Date.now() - p.criado > HORA; b.className = p.status === "revisar" ? "ver" : ""; b.onclick = () => telaPix(p);
+    b.innerHTML = `<span>${p.status === "revisar" ? "Pagamento em conferência" : v ? "Seu Pix venceu" : "Aguardando o seu Pix"}</span><span>${R(p.valor / 100)} · Ver</span>`; }
+  $("#minhas").style.display = peds.some((x) => x.pago) ? "" : "none";
+  desenhar();
+}
+$("#minhas").onclick = compras;
+
+// Link da compra (?pedido=...): recupera o pedido em outro celular ou navegador.
+(async () => {
+  if (!window.PixAuto) return;
+  barraPed();
+  const id = new URLSearchParams(location.search).get("pedido");
+  if (id && /^[A-Za-z0-9]{24}$/.test(id)) {
+    history.replaceState(null, "", location.pathname + (TESTE ? "?teste=1" : ""));
+    let p = peds.find((x) => x.id === id);
+    try {
+      const r = await PixAuto.consultar(id);
+      if (!p) { p = { id, nome: r.nome, valor: r.valor, itens: r.itens, criado: r.criado }; peds.unshift(p); }
+      p.status = r.status; p.pago = r.status === "pago"; if (p.pago) p.entrega = r.entrega;
+      guardaPeds();
+    } catch (e) { if (!p) alert("Não achamos esse pedido agora. Confira a internet e abra o link de novo, ou chame no WhatsApp."); }
+    if (p) p.pago ? telaPago(p) : telaPix(p);
+  }
+  await conferir(); vigiar();
 })();
 $("#abrirCar").onclick = verCar; $("#barraBtn").onclick = verCar;
 $("#q").oninput = (e) => { busca = e.target.value; desenhar(); if (busca) document.getElementById("produtos").scrollIntoView({ behavior: "smooth" }); };

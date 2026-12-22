@@ -27,7 +27,7 @@
   async function consultar(id) {
     const r = await comTempo(`${BASE}${RAIZ}/pedidos/${id}`); if (!r.ok) throw new Error("consulta " + r.status);
     const f = (await r.json()).fields || {};
-    return { status: f.status?.stringValue, entrega: (f.entrega?.arrayValue?.values || []).map((v) => ({ nome: v.mapValue?.fields?.nome?.stringValue || "", link: v.mapValue?.fields?.link?.stringValue || "" })) };
+    return { status: f.status?.stringValue, nome: f.nome?.stringValue || "", valor: +(f.valor?.integerValue || 0), itens: (f.itens?.arrayValue?.values || []).map((v) => v.stringValue), criado: Date.parse(f.criado?.timestampValue) || Date.now(), entrega: (f.entrega?.arrayValue?.values || []).map((v) => ({ nome: v.mapValue?.fields?.nome?.stringValue || "", link: v.mapValue?.fields?.link?.stringValue || "" })) };
   }
   window.PixAuto = { copiaECola, criar, consultar };
 })();
