@@ -198,7 +198,7 @@ const R = (v) => "R$ " + v.toFixed(2).replace(".", ",");
 const ic = (n, c = "") => `<svg class="i" ${c}><use href="#i-${n}"/></svg>`;
 const zap = (t) => "https://wa.me/" + L.WHATSAPP + "?text=" + encodeURIComponent(t);
 // TESTE DO PIX (tirar antes de lançar): com ?teste=1 o Curso Simples custa 50 centavos.
-if (new URLSearchParams(location.search).has("teste")) L.PRODUTOS.forEach((p) => { if (p.id === "curso_simples") { p.preco = 0.5; p.nome = "TESTE do Pix"; } });
+if (new URLSearchParams(location.search).has("teste")) { L.PRODUTOS = L.PRODUTOS.filter((p) => p.id === "curso_simples"); L.PRODUTOS.forEach((p) => { p.preco = 0.5; p.nome = "TESTE do Pix"; }); }
 const car = {}; let filtro = null, busca = "";
 try { Object.assign(car, JSON.parse(localStorage.getItem("car3") || "{}")); } catch (e) {}
 const salvar = () => { try { localStorage.setItem("car3", JSON.stringify(car)); } catch (e) {} };
@@ -282,7 +282,7 @@ async function pagarPix() {
     if (itens.length > 10) throw new Error("muitos itens");
     const p = await PixAuto.criar(nome, itens, Math.round(total() * 100)); p.nome = nome;
     guardaPed(p); telaPix(p);
-  } catch (e) { finalizar(); b.disabled = false; b.textContent = "Tentar de novo"; }
+  } catch (e) { if (new URLSearchParams(location.search).has("teste")) alert("Erro no teste do Pix: " + e.message); else finalizar(); b.disabled = false; b.textContent = "Tentar de novo"; }
 }
 function telaPix(p) {
   const cod = PixAuto.copiaECola(L.PIX, p.valor), q = qrcode(0, "M"); q.addData(cod); q.make();
