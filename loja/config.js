@@ -16,8 +16,14 @@ window.LOJA = {
     { src: "img/v5", nome: "Celular quente", texto: "Faz um vídeo curto sobre por que o celular esquenta e o que fazer. Fundo claro, animação limpa, voz e legenda." },
     { src: "img/v1", nome: "Humor de celular", texto: "Cria um vídeo engraçado com coisas que todo mundo faz no celular. Estilo gibi, colorido, com voz e legenda." },
   ],
+  // "Veja um app sendo criado": cor = posição da cor e partes = posições da lista na página de pedido.
+  DEMO_APP: [
+    { nome: "Barbearia", app: "Barbearia do Léo", cor: 2, partes: [1, 4], texto: "Quero um app pra minha barbearia. O cliente vê os serviços e marca o horário.", itens: [["Corte", "30 minutos"], ["Barba", "20 minutos"], ["Horário livre", "Sexta, 15h"]], botao: "Marcar horário", feito: "Horário marcado!" },
+    { nome: "Loja de açaí", app: "Açaí da Praça", cor: 4, partes: [0, 2, 4], texto: "Quero um app da minha loja de açaí, com os tamanhos e um botão de pedir.", itens: [["Açaí pequeno", "300 ml"], ["Açaí médio", "500 ml"], ["Açaí grande", "700 ml"]], botao: "Fazer pedido", feito: "Pedido feito!" },
+    { nome: "Estudos", app: "Meus Estudos", cor: 3, partes: [1, 5], texto: "Quero um app que me lembra das provas e das tarefas da escola.", itens: [["Matemática", "Prova na terça"], ["História", "Trabalho na quinta"], ["Lembrete", "Estudar às 18h"]], botao: "Marcar como feito", feito: "Feito!" },
+  ],
   // Tabela dos cursos: [o que é, tem no Simples, tem no Pro]
-  COMPARA: [["Criar vídeos, apps e jogos passo a passo", 1, 1], ["Prompts prontos pra colar", 1, 1], ["Versão com IA grátis", 1, 1], ["Claude Code e GitHub do zero", 0, 1], ["Vídeo completo com voz e animação 2D/3D", 0, 1], ["Postagem automática e páginas de venda", 0, 1], ["Portfólio, preço e clientes", 0, 1]],
+  COMPARA: [["Criar vídeos, apps e jogos passo a passo", 1, 1], ["Comandos prontos pra copiar e colar", 1, 1], ["Funciona com IA grátis", 1, 1], ["Claude Code e GitHub, os programas que a gente usa", 0, 1], ["Vídeo completo com voz e animação 2D/3D", 0, 1], ["Postagem automática e páginas de venda", 0, 1], ["Como conseguir clientes e cobrar", 0, 1]],
   // tipo: "Apps grátis" | "Cursos" | "Serviços"
   // preco: valor fixo. faixa: preço que varia (combina no WhatsApp). gratis: true = baixa direto pelo link.
   PRODUTOS: [
@@ -35,17 +41,17 @@ window.LOJA = {
       como: { src: "img/como_raiz.mp4", poster: "img/como_raiz.jpg", tempo: "1 minuto" }, nota: "No Android 8, 9 ou 10, a ativação é pelo app Shizuku, ligado uma vez por um PC.",
       ficha: [["Preço", "Grátis"], ["Sistema", "Android 8 ou mais novo"], ["Precisa de root?", "Não"]] },
     { id: "curso_simples", mini: "img/mascote.jpg", nome: "Curso Simples", tipo: "Cursos", preco: 7.99, capa: { tipo: "chat", src: "img/mascote.jpg", texto: "Cria um vídeo de 20 segundos com 3 dicas pra bateria durar mais." }, tag: "Pré-venda",
-      resumo: "O básico pra criar seus primeiros vídeos e apps com IA.",
+      resumo: "Pra quem nunca criou nada. Ensina o básico pra fazer vídeo e app com IA.",
       desc: "Os métodos que a JC Labs usa no dia a dia, explicados do zero, com comandos prontos pra copiar e colar. Cada método tem uma versão com ferramentas grátis.",
       pra: "Pra quem nunca criou nada e quer começar do jeito certo.",
-      itens: ["Passo a passo pra criar vídeos, apps e jogos", "Como usar IA paga e IA grátis", "Prompts prontos pra colar na sua IA", "Quais conectores usar e como ligar", "Como transformar isso em trabalho"],
-      modulos: [["Nossos métodos", "O passo a passo pra criar vídeos, apps e jogos."], ["IA paga e IA grátis", "Claude Code e as ferramentas gratuitas que fazem o mesmo caminho."], ["Prompts prontos", "Você cola na sua IA e ela já entende o estilo."], ["Conectores", "Quais usar e como ligar."], ["Transformar em trabalho", "Como vender vídeos e apps."]],
+      itens: ["Passo a passo pra criar vídeos, apps e jogos", "Funciona com IA grátis", "Comandos prontos: é só copiar e colar", "Quais programas usar e como ligar", "Como transformar isso em trabalho"],
+      modulos: [["Nossos métodos", "O passo a passo pra criar vídeos, apps e jogos."], ["IA paga e IA grátis", "Claude Code e as ferramentas gratuitas que fazem o mesmo caminho."], ["Comandos prontos (prompts)", "Você cola na sua IA e ela já entende o estilo."], ["Conectores", "Quais usar e como ligar."], ["Transformar em trabalho", "Como vender vídeos e apps."]],
       ficha: [["Acesso", "Pelo WhatsApp, depois do Pix"], ["Nível", "Iniciante"], ["Precisa pagar IA?", "Não"]] },
     { id: "curso_pro", mini: "img/deserto.jpg", nome: "Curso Pro", tipo: "Cursos", preco: 20.99, capa: { tipo: "tres", imgs: ["img/chip.jpg", "img/deserto.jpg", "img/pj2.jpg"] }, tag: "13 módulos",
-      resumo: "O método completo: vídeos virais, apps e jogos.",
+      resumo: "Pra quem quer trabalhar com isso. Tem tudo do Simples e muito mais.",
       desc: "Tudo do Curso Simples e mais o método completo da JC Labs, do primeiro prompt até conseguir clientes. Cada módulo tem a versão com ferramentas pagas e a versão grátis.",
       pra: "Pra quem quer criar de verdade e transformar em renda.",
-      itens: ["A base da IA e prompts que funcionam", "Claude Code do zero", "GitHub: projetos, site grátis e hospedagem", "Vídeo completo: roteiro, voz, animação 2D/3D e legenda", "Apps Android do zero até o link de download", "Jogos 3D e mobile com atualização automática", "Automação, páginas de venda e postagem automática", "Negócio: portfólio, preço e clientes"],
+      itens: ["Tudo do Curso Simples", "Vídeo completo: história, voz, animação e legenda", "App de celular, do zero até o link pra baixar", "Como conseguir clientes e cobrar", "Claude Code e GitHub do zero", "Jogos 3D e mobile com atualização automática", "Automação, páginas de venda e postagem automática", "Site grátis pra mostrar o seu trabalho"],
       modulos: [["A base da IA", "Como a IA pensa e como escrever prompts que funcionam."], ["Claude Code do zero", "Instalação, comandos e permissões."], ["Conectores", "GitHub, Canva, Figma, Instagram, YouTube, voz e pesquisa de virais."], ["Skills próprias", "Sua IA passa a lembrar do seu estilo."], ["GitHub", "Projetos, site grátis e hospedagem de vídeos e apps."], ["Vídeo completo", "Roteiro, voz, animação 2D e 3D, motion e legenda."], ["Mercado e anúncios", "O que viraliza no seu nicho e como fazer anúncio que vende."], ["Apps Android", "Do zero até o link de download."], ["Jogos 3D e mobile", "Com atualização automática."], ["Automação", "Sites, páginas de venda e postagem automática."], ["Duas versões de cada método", "Uma com ferramentas pagas e outra com grátis."], ["Material", "Biblioteca de prompts, videoaulas e comandos pra copiar e colar."], ["Negócio", "Portfólio, preço, clientes e WhatsApp."]],
       ficha: [["Acesso", "Pelo WhatsApp, depois do Pix"], ["Módulos", "13"], ["Precisa pagar IA?", "Não"]] },
     { id: "app_encomenda", mini: "img/raiz.jpg", nome: "App sob encomenda", tipo: "Serviços", faixa: "R$ 15 a 50", pedir: "app", capa: { tipo: "fones", imgs: ["img/pj3.jpg", "img/rz1.jpg"] },
