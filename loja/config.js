@@ -5,8 +5,7 @@ window.LOJA = {
   WHATSAPP: "5592993659288",
   PIX: "a537e696-387e-4eab-8c96-ab3bb4c73885",
   // PIX_AUTO: true = confirma o Pix e entrega o curso sozinho (precisa do Console 1.8 ligado). false = tudo pelo WhatsApp.
-  // Pra testar com ele desligado, abre a loja com ?teste=1 no fim do link.
-  PIX_AUTO: false,
+  PIX_AUTO: true,
   INSTAGRAM: "tropajcff",
   // Vitrine de vídeos feitos pela JC Labs: NOME.mp4 (curto e mudo), NOMEf.mp4 (inteiro, com som) e NOME.jpg.
   VIDEOS: [{ src: "img/v1", nome: "Gibi" }, { src: "img/v4", nome: "Mascote 3D" }, { src: "img/v2", nome: "Celular 3D" }, { src: "img/v3", nome: "Curiosidade no espaço" }, { src: "img/v5", nome: "Claro e limpo" }],
@@ -40,14 +39,14 @@ window.LOJA = {
       itens: ["Modo Batata (deixa o jogo mais leve)", "Modo Foco automático", "Contador de FPS no topo da tela", "Mira fixa e sensibilidade sugerida"],
       como: { src: "img/como_raiz.mp4", poster: "img/como_raiz.jpg", tempo: "1 minuto" }, nota: "No Android 8, 9 ou 10, a ativação é pelo app Shizuku, ligado uma vez por um PC.",
       ficha: [["Preço", "Grátis"], ["Sistema", "Android 8 ou mais novo"], ["Precisa de root?", "Não"]] },
-    { id: "curso_simples", mini: "img/mascote.jpg", nome: "Curso Simples", tipo: "Cursos", preco: 7.99, capa: { tipo: "chat", src: "img/mascote.jpg", texto: "Cria um vídeo de 20 segundos com 3 dicas pra bateria durar mais." }, tag: "Pré-venda",
+    { id: "curso_simples", mini: "img/mascote.jpg", nome: "Curso Simples", tipo: "Cursos", preco: 7.99, capa: { tipo: "chat", src: "img/mascote.jpg", texto: "Cria um vídeo de 20 segundos com 3 dicas pra bateria durar mais." }, tag: "5 videoaulas",
       resumo: "Pra quem nunca criou nada. Ensina o básico pra fazer vídeo e app com IA.",
       desc: "Os métodos que a JC Labs usa no dia a dia, explicados do zero, com comandos prontos pra copiar e colar. Cada método tem uma versão com ferramentas grátis.",
       pra: "Pra quem nunca criou nada e quer começar do jeito certo.",
       itens: ["Passo a passo pra criar vídeos, apps e jogos", "Funciona com IA grátis", "Comandos prontos: é só copiar e colar", "Quais programas usar e como ligar", "Como transformar isso em trabalho"],
       modulos: [["Nossos métodos", "O passo a passo pra criar vídeos, apps e jogos."], ["IA paga e IA grátis", "Claude Code e as ferramentas gratuitas que fazem o mesmo caminho."], ["Comandos prontos (prompts)", "Você cola na sua IA e ela já entende o estilo."], ["Conectores", "Quais usar e como ligar."], ["Transformar em trabalho", "Como vender vídeos e apps."]],
       ficha: [["Acesso", "Pelo WhatsApp, depois do Pix"], ["Nível", "Iniciante"], ["Precisa pagar IA?", "Não"]] },
-    { id: "curso_pro", mini: "img/deserto.jpg", nome: "Curso Pro", tipo: "Cursos", preco: 20.99, capa: { tipo: "tres", imgs: ["img/chip.jpg", "img/deserto.jpg", "img/pj2.jpg"] }, tag: "13 módulos",
+    { id: "curso_pro", mini: "img/deserto.jpg", nome: "Curso Pro", tipo: "Cursos", preco: 20.99, capa: { tipo: "tres", imgs: ["img/chip.jpg", "img/deserto.jpg", "img/pj2.jpg"] }, tag: "16 videoaulas",
       resumo: "Pra quem quer trabalhar com isso. Tem tudo do Simples e muito mais.",
       desc: "Tudo do Curso Simples e mais o método completo da JC Labs, do primeiro prompt até conseguir clientes. Cada módulo tem a versão com ferramentas pagas e a versão grátis.",
       pra: "Pra quem quer criar de verdade e transformar em renda.",

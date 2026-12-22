@@ -359,11 +359,11 @@ body:not(.home) .quem{display:none}body:not(.home) .fim{padding-top:34px}body:no
 <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Ver em tela cheia"><div class="vtopo"><b id="vNome"></b><button id="vSom" aria-label="Ligar ou desligar o som"></button><button id="vX" aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div><button class="vlado a" aria-label="Anterior"><svg class="i"><use href="#i-volta"/></svg></button><button class="vlado d" aria-label="Próximo"><svg class="i"><use href="#i-volta"/></svg></button><div class="trilho" id="trilho"></div><div class="vpe"><div class="vbar" id="vBar"><i></i></div><div id="vCta"></div></div></div>
 <div class="fundo" id="fundo" role="dialog" aria-modal="true"><div class="folha cor-cursos" id="folha"></div></div>
 
-<script src="config.js?v=9"></script><script src="../config.js"></script><script src="qrcode.js"></script><script src="pix.js?v=2"></script>
+<script src="config.js?v=12222005"></script><script src="../config.js"></script><script src="qrcode.js"></script><script src="pix.js?v=2"></script>
 <script>
 const L = window.LOJA, $ = (s) => document.querySelector(s);
 // Com o Pix automático ligado, os textos explicam o jeito automático.
-const AUTO = L.PIX_AUTO || new URLSearchParams(location.search).has("teste");
+const AUTO = L.PIX_AUTO;
 if (AUTO) {
   const t = [
     [
@@ -380,8 +380,6 @@ if (AUTO) {
 const R = (v) => "R$ " + v.toFixed(2).replace(".", ",");
 const ic = (n, c = "") => `<svg class="i" ${c}><use href="#i-${n}"/></svg>`;
 const zap = (t) => "https://wa.me/" + L.WHATSAPP + "?text=" + encodeURIComponent(t);
-// TESTE DO PIX (tirar antes de lançar): com ?teste=1 o Curso Simples custa 50 centavos.
-if (new URLSearchParams(location.search).has("teste")) { L.PRODUTOS = L.PRODUTOS.filter((p) => p.id === "curso_simples"); L.PRODUTOS.forEach((p) => { p.preco = 0.5; p.nome = "TESTE do Pix"; }); }
 const car = {}; let busca = "";
 try { Object.assign(car, JSON.parse(localStorage.getItem("car3") || "{}")); } catch (e) {}
 const salvar = () => { try { localStorage.setItem("car3", JSON.stringify(car)); } catch (e) {} };
@@ -685,8 +683,8 @@ function finalizar() {
 }
 // ---------- Pix automático ----------
 // Só entra quando está ligado. No carrinho só tem curso (preço fixo): vídeo e app sob encomenda têm a página de pedido.
-const TESTE = new URLSearchParams(location.search).has("teste"), HORA = 3600000, DIA = 24 * HORA;
-const podeAuto = () => (L.PIX_AUTO || TESTE) && !!L.PIX && !!window.PixAuto && Object.keys(car).length > 0;
+const HORA = 3600000, DIA = 24 * HORA;
+const podeAuto = () => L.PIX_AUTO && !!L.PIX && !!window.PixAuto && Object.keys(car).length > 0;
 
 // Pedidos deste aparelho (vários: a pessoa pode gerar dois e pagar o primeiro). Se o navegador bloquear o armazenamento, ficam na memória.
 let peds = [];
@@ -697,7 +695,7 @@ const guardaPeds = () => {
   peds = [...peds.filter((p) => p.pago), ...peds.filter((p) => !p.pago).slice(0, 8)]; try { localStorage.setItem("pedidos", JSON.stringify(peds)); } catch (e) {} barraPed(); };
 const pendentes = () => peds.filter((p) => !p.pago && p.status !== "recusado");
 const aberto = () => $("#fundo").classList.contains("on") && $("#telaPix") ? $("#telaPix").dataset.id : null;
-const linkPed = (p) => location.origin + location.pathname + "?" + (TESTE ? "teste=1&" : "") + "pedido=" + p.id;
+const linkPed = (p) => location.origin + location.pathname + "?pedido=" + p.id;
 const zapPed = (p, txt) => zap(`${txt}\n\nNome: ${p.nome}\nValor: ${R(p.valor / 100)}\nCódigo do pedido: ${p.id.slice(0, 8)}`);
 const copiar = async (t, b, ok) => { try { await navigator.clipboard.writeText(t); const a = b.textContent; b.textContent = ok; setTimeout(() => { b.textContent = a; }, 4000); } catch (e) { prompt("Copie:", t); } };
 
@@ -825,7 +823,7 @@ $("#minhas").onclick = compras;
   barraPed();
   const id = new URLSearchParams(location.search).get("pedido");
   if (id && /^[A-Za-z0-9]{24}$/.test(id)) {
-    history.replaceState(null, "", location.pathname + (TESTE ? "?teste=1" : ""));
+    history.replaceState(null, "", location.pathname);
     let p = peds.find((x) => x.id === id);
     try {
       const r = await PixAuto.consultar(id);
