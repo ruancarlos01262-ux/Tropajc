@@ -252,6 +252,9 @@ body:not(.home) .quem{display:none}body:not(.home) .fim{padding-top:34px}body:no
 .barra button{animation:brota .3s cubic-bezier(.2,1.3,.4,1)}.bcar.pulou{animation:pulo .4s}@keyframes pulo{40%{transform:scale(1.18) rotate(-7deg)}}
 .atalhos{justify-content:center;margin-top:18px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* outras ferramentas grátis e grupo */
+.linha .bol{width:64px;height:64px;border-radius:16px;background:var(--pl);color:var(--pb);display:grid;place-items:center;flex:none}.linha .bol svg{width:30px;height:30px}
+.grupo{background:var(--pl);border:3px solid var(--p);border-radius:28px;padding:24px 20px;margin-top:34px;display:grid;gap:16px}.grupo h2{font-size:clamp(24px,6.4vw,32px)}.grupo p{color:var(--t2);margin-top:8px}@media(min-width:860px){.grupo{grid-template-columns:1fr auto;align-items:center;padding:34px 40px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
@@ -274,6 +277,8 @@ body:not(.home) .quem{display:none}body:not(.home) .fim{padding-top:34px}body:no
 <symbol id="i-mudo" viewBox="0 0 24 24"><path d="M4 9.500v5h4l5 4v-13l-5 4zM17 9.500l5 5M22 9.500l-5 5"/></symbol>
 <symbol id="i-zoom" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
 <symbol id="i-mao" viewBox="0 0 24 24"><path d="m4 20 1-4L16 5l3 3L8 19zM14 7l3 3"/></symbol>
+<symbol id="i-pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="i-mira" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></symbol>
 <symbol id="i-volta" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
 </defs></svg>
 
@@ -306,7 +311,9 @@ body:not(.home) .quem{display:none}body:not(.home) .fim{padding-top:34px}body:no
   </div>
 
   <div class="pg" data-pg="apps"><div class="topo"><h1>Apps grátis</h1><p>Pode baixar, você não paga nada. Eles deixam o Free Fire mais leve no Android e não mexem no jogo.</p><button class="ouvir" data-ouvir="apps"></button></div><div style="display:grid;gap:22px" id="lApps"></div>
-    <div class="acha" id="acha"></div><section class="sim" data-efeito></section></div>
+    <section class="bloco" id="outros"><div class="tlin"><h2>Tem iPhone ou PC?</h2></div><p class="sub">Essas abrem direto no navegador. Não precisa instalar.</p><div><div class="linha"><a href="../iphone/"><span class="bol"><svg class="i"><use href="#i-app"/></svg></span><span><b>PRO JC iPhone</b><small>Sensibilidade, treino e testes pra quem joga no iPhone.</small><em class="gr">Grátis</em></span></a><a class="btn peq" href="../iphone/">Abrir</a></div><div class="linha"><a href="../pc/"><span class="bol"><svg class="i"><use href="#i-pc"/></svg></span><span><b>PRO JC PC</b><small>Ativa o PRO JC no Android pelo computador, com cabo USB.</small><em class="gr">Grátis</em></span></a><a class="btn peq" href="../pc/">Abrir</a></div><div class="linha"><a href="../sensi/"><span class="bol"><svg class="i"><use href="#i-mira"/></svg></span><span><b>Gerador de Sensi</b><small>Sugere a sensibilidade pro seu celular, iPhone ou Android.</small><em class="gr">Grátis</em></span></a><a class="btn peq" href="../sensi/">Abrir</a></div></div></section>
+    <div class="acha" id="acha"></div><section class="sim" data-efeito></section>
+    <section class="grupo cor-zap"><div><h2>Entre no Grupo da Tropa</h2><p>No WhatsApp, você fica sabendo das atualizações e testa antes de todo mundo.</p></div><a class="btn" href="https://chat.whatsapp.com/DnLo1bsFLmRAzwjHVGXYdK" target="_blank" rel="noopener">Entrar no grupo<span class="bi"><svg class="i"><use href="#i-zap"/></svg></span></a></section></div>
 
   <div class="pg" data-pg="cursos"><div class="topo"><h1>Cursos</h1><p>Aprenda a criar com inteligência artificial (IA): você escreve o que quer e ela ajuda a fazer o vídeo ou o app.</p><button class="ouvir" data-ouvir="cursos"></button></div><div class="par" id="lCursos"></div>
     <section class="bloco" id="compara"><div class="tlin"><h2>Qual a diferença?</h2></div><table class="tab"></table></section><section class="sim" data-compra></section></div>
@@ -350,7 +357,7 @@ body:not(.home) .quem{display:none}body:not(.home) .fim{padding-top:34px}body:no
   <div class="cols">
     <div><b>Pagamento</b>Pix, com confirmação pelo WhatsApp.</div>
     <div><b>Aviso</b>Não somos afiliados à Garena nem ao Free Fire.</div>
-    <div><a href="../">Voltar pra página inicial da Tropa JC</a></div>
+    <div><a href="https://chat.whatsapp.com/DnLo1bsFLmRAzwjHVGXYdK" target="_blank" rel="noopener">Entrar no Grupo da Tropa no WhatsApp</a></div>
   </div>
 </div></footer>
 
