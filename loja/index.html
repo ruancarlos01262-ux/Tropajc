@@ -1,172 +1,157 @@
-<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JC Labs Store: apps grátis, cursos e serviços</title>
-<meta name="description" content="Loja oficial da JC Labs: apps grátis PRO JC e PRO JC RAIZ, cursos de criação com IA e serviços sob encomenda. Pagamento via Pix e atendimento pelo WhatsApp.">
-<meta property="og:title" content="JC Labs Store"><meta property="og:description" content="Apps grátis, cursos e serviços da JC Labs."><meta property="og:image" content="../logo.png"><link rel="icon" href="../logo.png">
-<meta name="theme-color" content="#ffffff">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..900&display=swap" rel="stylesheet">
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>JC Labs: apps grátis, cursos e serviços</title>
+<meta name="description" content="Loja oficial da JC Labs: apps grátis PRO JC e PRO JC RAIZ, cursos de criação com IA e vídeos e apps sob encomenda. Pagamento no Pix.">
+<meta property="og:title" content="JC Labs"><meta property="og:description" content="Apps grátis, cursos e serviços da JC Labs."><meta property="og:image" content="../logo.png"><link rel="icon" href="../logo.png">
+<meta name="theme-color" content="#bfe3ff"><link rel="preload" href="img/rubik.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="img/oi0.webp" as="image">
 <style>
-/* Cada parte da loja tem a sua cor: apps laranja, cursos azul, serviços rosa, ajuda roxo, WhatsApp verde. O corpo da página troca as variáveis (data-cor) e qualquer peça pode usar outra com a classe cor-*.
-   --p cor, --p2 mais clara (toque), --pb mais escura (borda, ícones e preço no branco), --pt texto em cima da cor, --pl fundo clarinho */
-:root{--ink:#000;--t:#16181b;--t2:#454b52;--t3:#626970;--aco:#edeff1;--line:#d5d9dd;--bg:#edeff1;--ok:#0f7a3d;--okl:#e9f7ee}
+/* LOJA JC LABS. Cada parte tem a sua cor, e a cor toma o topo inteiro da página: apps laranja, cursos azul, serviços rosa, ajuda roxo, pagamento verde, início azul-céu.
+   --p cor, --p2 mais clara, --pb mais escura (borda do botão), --pt texto em cima da cor, --pl fundo clarinho. A página troca pelo body[data-cor]; qualquer peça pode usar outra com cor-*. */
+@font-face{font-family:Rubik;src:url(img/rubik.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--ink:#000;--t:#16181b;--t2:#454b52;--t3:#5d646b;--aco:#edeff1;--line:#d5d9dd;--ok:#0f7a3d;--okl:#e4f6ea;--ceu:#bfe3ff}
 body,.cor-apps{--p:#ff6a1f;--p2:#ff803f;--pb:#c94a08;--pt:#000;--pl:#fff0e6}
 body[data-cor=cursos],.cor-cursos{--p:#2f4bff;--p2:#4a63ff;--pb:#1a2fc2;--pt:#fff;--pl:#e8ecff}
 body[data-cor=servicos],.cor-servicos{--p:#e0256b;--p2:#ea3d7f;--pb:#a81249;--pt:#fff;--pl:#ffe8f0}
 body[data-cor=ajuda],.cor-ajuda{--p:#7430e8;--p2:#8547f0;--pb:#521bb0;--pt:#fff;--pl:#f0e8ff}
+body[data-cor=pagar],.cor-pagar{--p:#0f7a3d;--p2:#12894a;--pb:#0a5a2c;--pt:#fff;--pl:#e4f6ea}
 .cor-zap{--p:#25d366;--p2:#3fe07c;--pb:#0f8f43;--pt:#000;--pl:#e5faed}
-*{box-sizing:border-box;margin:0}html{overflow-x:clip}
-body{background:#fff;color:var(--t);font-family:Rubik,system-ui,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
-h1,h2,h3,.larga{;font-weight:800;line-height:1.08;letter-spacing:-.02em;color:var(--ink)}
-a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;color:inherit}img,video{display:block;max-width:100%}
-:focus-visible{outline:3px solid var(--p);outline-offset:3px}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}html{overflow-x:clip;-webkit-text-size-adjust:100%}
+body{background:#fff;color:var(--t);font-family:Rubik,system-ui,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.06;letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;color:inherit}img,video{display:block;max-width:100%}p{text-wrap:pretty}
+:focus-visible{outline:3px solid #000;outline-offset:3px;border-radius:8px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
 svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-/* botões: redondos, na cor da parte da loja, com o ícone numa bolinha branca que mexe no toque */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:0 26px 4px;border-radius:30px;border:0;font-weight:700;font-size:18px;line-height:1.15;background:var(--p);color:var(--pt);box-shadow:inset 0 -4px 0 var(--pb);transition:background .15s,transform .1s,box-shadow .1s;text-align:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.btn .bi{display:grid;place-items:center;width:43px;height:43px;border-radius:50%;background:#fff;color:var(--pb);flex:none;margin-left:auto;overflow:hidden;transition:background .15s,color .15s}.btn .bi svg{transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
-.btn:has(.bi){padding:5px 7px 9px 24px;justify-content:space-between;text-align:left}
-@media(hover:hover){.btn:hover{background:var(--p2)}.btn:hover .bi svg{transform:scale(1.18)}.btn:hover .bi.baixa svg{transform:translateY(4px)}}
-.btn:active{transform:translateY(2px) scale(.985);box-shadow:inset 0 -1px 0 var(--pb)}.btn:active .bi svg{transform:scale(1.25)}.btn:active .bi.baixa svg{transform:translateY(6px)}.btn:disabled{opacity:.6}
-.btn.sec{background:var(--aco);box-shadow:inset 0 -3px 0 #cfd4d9;color:#000}.btn.sec .bi{background:#fff;color:#000}
-.btn.ok{background:var(--ok);color:#fff;box-shadow:inset 0 -3px 0 #0a5a2c}.btn.ok .bi{background:#fff;color:var(--ok)}
-.btn.no{background:#000;color:#fff;box-shadow:inset 0 -3px 0 #33383d}.btn.no .bi{background:var(--p);color:var(--pt)}
-@media(hover:hover){.btn.sec:hover{background:#e0e4e8}.btn.ok:hover{background:#12894a}.btn.no:hover{background:#1c1f22}}
-.btn.espera{pointer-events:none}.btn.espera::before{content:"";width:18px;height:18px;border:3px solid;border-right-color:transparent;border-radius:50%;animation:gira .7s linear infinite}@keyframes gira{to{transform:rotate(1turn)}}
-.btn.cheio{width:100%}
-/* topo */
-header{background:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}
-.lin1{display:flex;align-items:center;gap:12px;height:66px}
-.marca{display:flex;align-items:center;gap:11px}.marca img{width:42px;height:42px;border-radius:11px}
-.marca b{font-size:18px;color:#000}
-.menu{margin-left:auto;display:flex;align-items:center;gap:6px}
-.menu a{padding:10px 12px;border-radius:10px;font-weight:600;font-size:16px}.menu a:hover{background:var(--aco)}
-.bcar{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;border:0;background:var(--aco)}.bcar svg.i{width:23px;height:23px}
-.bcar i{font-style:normal;position:absolute;top:-5px;right:-5px;min-width:22px;height:22px;border-radius:11px;background:#e0256b;color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center;padding:0 6px}.bcar i:empty{display:none}
-.busca{padding:0 0 12px}.campo{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border-radius:12px;background:var(--aco);color:var(--t3)}
-.campo:focus-within{box-shadow:0 0 0 2px #000}
-.campo input{flex:1;min-width:0;border:0;background:none;padding:0;font-size:17px;font-weight:500;color:var(--t);outline:none;box-shadow:none!important}
-@media(min-width:860px){header .wrap{display:flex;align-items:center;gap:22px;height:76px}.lin1{display:contents}.marca{order:1}.busca{order:2;flex:1;max-width:380px;margin:0 auto;padding:0}.menu{order:3;margin:0}}
-@media(max-width:859px){.menu a{display:none}}
-/* páginas: uma por vez, com endereço próprio (#/apps, #/p/projc...) */
-.pg{display:none}.pg.on{display:block;animation:entra .22s ease-out}@keyframes entra{from{opacity:0}}
 .sangra{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:calc(50vw - 50%);padding-right:calc(50vw - 50%)}
-.topo{background:var(--p);color:var(--pt);margin:0 calc(50% - 50vw) 28px;padding:34px calc(50vw - 50%) 34px}.topo h1{font-size:clamp(40px,11.4vw,64px);text-wrap:balance;color:inherit}.topo p{color:inherit;margin-top:12px;max-width:58ch;font-size:18px;text-wrap:pretty}
-.tlin{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:20px}.tlin h2{font-size:clamp(26px,7vw,38px)}.ver{font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:10px 0;white-space:nowrap}
-.bloco{padding-top:52px}
-/* abertura: três telas de verdade (app, vídeo rodando, app) */
-.abre{background:#000;color:#fff;overflow:hidden;display:grid}
-.abre h1{color:#fff;font-size:clamp(43px,12.8vw,62px);text-wrap:balance}.abre .tx{padding:38px 0 30px}.abre p{color:#b4bac0;font-size:18px;margin-top:16px;max-width:40ch;text-wrap:pretty}
-.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}@media(max-width:560px){.acoes .btn{flex:1 1 100%}.links .btn{flex:1;padding-left:10px;padding-right:10px}}.abre .btn.sec{background:#24282c;color:#fff;box-shadow:inset 0 -3px 0 #15181a}.abre .btn.sec .bi{background:#3a4046;color:#fff}.abre .btn.sec:hover{background:#30353a}
-.leque{position:relative;height:330px;max-width:460px;width:100%;margin:0 auto}
-.leque>*{position:absolute;border-radius:26px;background:#000;box-shadow:0 0 0 5px #000,0 0 0 7px #4a5057;object-fit:cover;object-position:top}
-.leque .cen{width:186px;height:400px;left:calc(50% - 93px);top:8px;z-index:2;object-position:50% 0}
-.leque .esq,.leque .dir{width:158px;height:340px;top:62px}.leque .esq{left:calc(50% - 182px);transform:rotate(-7deg)}.leque .dir{left:calc(50% + 24px);transform:rotate(7deg)}
-@media(min-width:860px){.abre{grid-template-columns:1.1fr 1fr;align-items:center}.abre .tx{padding:70px 0}.leque{height:470px;align-self:end}.leque .cen{width:232px;height:500px;left:calc(50% - 116px);top:36px}.leque .esq,.leque .dir{width:200px;height:430px;top:104px}.leque .esq{left:calc(50% - 246px)}.leque .dir{left:calc(50% + 46px)}}
-/* linha de app, igual lista de loja de aplicativo */
+/* botões: redondos, com a borda de baixo mais escura e o ícone numa bolinha branca que mexe no toque */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:0 28px 5px;border-radius:32px;border:0;font-weight:700;font-size:18.5px;line-height:1.15;background:var(--p);color:var(--pt);box-shadow:inset 0 -5px 0 var(--pb);transition:background .15s,transform .1s,box-shadow .1s;text-align:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn .bi{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--pb);flex:none;margin-left:auto;overflow:hidden}.btn .bi svg{transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.btn:has(.bi){padding:5px 7px 11px 26px;justify-content:space-between;text-align:left}
+@media(hover:hover){.btn:hover{background:var(--p2)}.btn:hover .bi svg{transform:scale(1.18)}.btn:hover .bi.baixa svg{transform:translateY(4px)}}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 -2px 0 var(--pb)}.btn:active .bi svg{transform:scale(1.25)}.btn:disabled{opacity:.6}
+.btn.sec{background:var(--aco);box-shadow:inset 0 -4px 0 #cfd4d9;color:#000}.btn.sec .bi{color:#000}
+.btn.branco{background:#fff;color:#000;box-shadow:inset 0 -5px 0 #cdd3da}.btn.branco .bi{background:var(--p);color:var(--pt)}
+.btn.preto{background:#000;color:#fff;box-shadow:inset 0 -5px 0 #3b4046}.btn.preto .bi{color:#000}
+.btn.ok{background:var(--ok);color:#fff;box-shadow:inset 0 -5px 0 #0a5a2c}.btn.ok .bi{color:var(--ok)}
+@media(hover:hover){.btn.sec:hover{background:#e0e4e8}.btn.branco:hover{background:#f3f5f7}.btn.preto:hover{background:#1c1f22}.btn.ok:hover{background:#12894a}}
+.btn.espera{pointer-events:none}.btn.espera::before{content:"";width:18px;height:18px;border:3px solid;border-right-color:transparent;border-radius:50%;animation:gira .7s linear infinite}@keyframes gira{to{transform:rotate(1turn)}}
+.btn.cheio{width:100%}.btn.peq{min-height:48px;padding:0 20px 4px;font-size:16.5px;box-shadow:inset 0 -4px 0 var(--pb)}
+.lk{border:0;background:none;color:var(--t2);text-decoration:underline;text-underline-offset:4px;font-size:16px;font-weight:600;padding:12px 0;min-height:48px}
+.mais{display:inline-block;padding:14px 0 6px;font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.gr{display:inline-block;background:var(--ok);color:#fff;font-weight:700;font-size:15px;border-radius:12px;padding:3px 11px;font-style:normal}
+/* topo: tem a mesma cor da capa da página */
+.cima{position:sticky;top:0;z-index:20;background:var(--p);color:var(--pt)}.cima .wrap{display:flex;align-items:center;gap:12px;height:62px}
+body[data-cor=""] .cima{background:var(--ceu);color:#000}body[data-cor=pagar] .cima{background:#fff;color:#000;border-bottom:1px solid var(--line)}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em}.marca img{width:40px;height:40px;border-radius:12px}
+.menu{margin-left:auto;display:flex;align-items:center;gap:4px}.menu>a:not(.sacola){padding:10px 14px;border-radius:22px;font-weight:600;font-size:16.5px}.menu>a:not(.sacola):hover{background:rgba(0,0,0,.12)}.menu a[aria-current]{background:#000!important;color:#fff}
+.sacola{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 15px;border-radius:22px;background:#fff;color:#000;font-weight:700;font-size:15.5px;position:relative}.sacola.tem::after{content:"";position:absolute;right:1px;top:0;width:13px;height:13px;border-radius:50%;background:#e0256b;border:2.5px solid #fff}
+body[data-cor=pagar] .sacola{background:var(--aco)}@media(max-width:859px){.menu>a:not(.sacola){display:none}}
+/* páginas: uma por vez, com endereço próprio (#/apps, #/p/projc...) */
+.pg{display:none}.pg.on{display:block;animation:entra .2s ease-out}@keyframes entra{from{opacity:0}}
+/* início: o mascote pergunta e as três portas respondem */
+.oi{background:var(--ceu);padding-top:6px;padding-bottom:34px}
+.oi .fala{display:grid;grid-template-columns:1fr auto;align-items:end;position:relative}
+.oi h1{font-size:clamp(35px,10.6vw,58px);font-weight:900;letter-spacing:-.035em;line-height:.98;padding-top:16px;text-wrap:initial}.oi h1 span{display:block;white-space:nowrap}
+.oi .txt{align-self:center;padding-bottom:22px}.boneco{width:clamp(166px,47vw,212px);aspect-ratio:440/560;height:auto;margin:0 -50px -15px -34px;position:relative;z-index:2;pointer-events:none}
+.ouvir{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:5px 18px 5px 6px;border-radius:26px;border:0;background:#fff;color:#000;font-weight:700;font-size:16px;margin-top:18px}.ouvir i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#000;color:#fff}.ouvir i svg{fill:currentColor}.ouvir.on i{animation:bate 1s infinite}@keyframes bate{50%{transform:scale(1.14)}}
+.portas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.porta{position:relative;border-radius:28px;background:var(--p);color:var(--pt);box-shadow:inset 0 -6px 0 var(--pb);padding:18px 16px 22px;display:flex;flex-direction:column;transition:transform .1s,box-shadow .1s;-webkit-tap-highlight-color:transparent;min-width:0}
+.porta:active{transform:translateY(4px);box-shadow:inset 0 -2px 0 var(--pb)}.porta b{font-size:20.5px;font-weight:800;line-height:1.12;letter-spacing:-.015em;text-wrap:balance}
+.porta em{align-self:flex-start;font-style:normal;font-weight:700;font-size:15.5px;background:#fff;color:#000;border-radius:14px;padding:4px 12px;margin-top:11px;white-space:nowrap}
+.porta img{transition:transform .35s cubic-bezier(.3,1.4,.5,1)}@media(hover:hover){.porta:hover img{transform:scale(1.05) rotate(-2deg)}}.porta:active img{transform:scale(1.04)}
+.porta.g{grid-column:1/-1;min-height:166px;padding:22px 166px 26px 20px;justify-content:center}.porta.g b{font-size:25px}.porta.g img{position:absolute;right:2px;bottom:8px;width:158px;height:auto}
+.porta:not(.g){padding:12px 14px 20px}.porta:not(.g) img{width:118px;height:auto;margin:0 auto 6px}
+@media(prefers-reduced-motion:no-preference){.home .porta{animation:chega .5s cubic-bezier(.2,1.2,.4,1) both}.home .porta:nth-child(2){animation-delay:.08s}.home .porta:nth-child(3){animation-delay:.16s}}@keyframes chega{from{transform:translateY(46px) scale(.96);opacity:0}}
+@media(max-width:369px){.porta b{font-size:18.5px}.porta.g{padding-right:128px}.porta.g img{width:138px}.porta.g b{font-size:22px}}
+@media(min-width:860px){.oi{padding-top:20px;padding-bottom:60px}.oi .fala{grid-template-columns:auto auto;justify-content:start;gap:20px}.oi h1{font-size:76px}.boneco{width:290px;margin:0 0 -22px 0}.portas{grid-template-columns:1.25fr 1fr 1fr;gap:18px}.porta.g{grid-column:auto;min-height:0;padding:26px 24px 30px;justify-content:flex-start}.porta.g img{position:static;width:100%;max-width:230px;margin:0 auto 14px;order:-1}.porta b,.porta.g b{font-size:27px}.porta:not(.g){padding:26px 24px 30px}.porta:not(.g) img{width:230px;margin-bottom:14px}.porta{padding:26px 24px 30px;justify-content:flex-end}}
+/* quem já comprou acha o curso logo de cara */
+.meu{display:flex;align-items:center;gap:14px;background:#000;color:#fff;border-radius:24px;padding:12px 14px;margin-bottom:12px}.meu img{width:62px;height:52px;object-fit:contain}.meu b{display:block;font-size:18px;line-height:1.2}.meu small{font-size:15px;color:#c9ced3}.meu .bi{margin-left:auto;width:42px;height:42px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;flex:none}
+/* capa das páginas de dentro */
+.topo{background:var(--p);color:var(--pt);padding-top:14px;padding-bottom:34px;margin-bottom:34px;position:relative;overflow:hidden}.topo .dentro{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px}.topo h1{color:inherit;font-size:clamp(40px,11.6vw,72px);font-weight:900;letter-spacing:-.035em}.topo p{margin-top:12px;font-size:18px;max-width:46ch}.topo .dentro>img{width:min(37vw,300px);height:auto;margin-right:-10px}
+.topo h1 span{display:block;white-space:nowrap}.topo.uma .dentro{grid-template-columns:1fr}@media(min-width:860px){.topo{padding-top:34px;padding-bottom:50px}}
+section.sec{padding-top:52px}.sec>h2,.bloco>h2,.sim h2,.demo h2,.fim h2{font-size:clamp(29px,8vw,44px)}.sub{color:var(--t2);margin:10px 0 22px;max-width:62ch;font-size:18px}.bloco{padding-top:50px}
+/* app: ícone grande e baixar na hora */
 .linha{display:flex;align-items:center;gap:12px;padding:16px 0;border-top:1px solid var(--line)}.linha:last-child{border-bottom:1px solid var(--line)}
-.linha>a:first-child{flex:1;min-width:0;display:flex;align-items:center;gap:14px}.linha img{width:64px;height:64px;border-radius:16px;object-fit:cover;flex:none}.linha b{display:block;font-size:19px;font-weight:700;color:#000;line-height:1.2}.linha .gr{margin-top:8px;font-style:normal}.linha small{display:block;font-size:16px;line-height:1.35;color:var(--t2);margin-top:3px}
-.btn.peq{min-height:48px;padding:0 20px 4px;font-size:16.5px}
+.linha>a:first-child{flex:1;min-width:0;display:flex;align-items:center;gap:14px}.linha img{width:68px;height:68px;border-radius:18px;object-fit:cover;flex:none}.linha b{display:block;font-size:20px;font-weight:700;color:#000;line-height:1.2}.linha small{display:block;font-size:16px;line-height:1.35;color:var(--t2);margin-top:3px}.linha .gr{margin-top:8px}
+.linha .bol{width:64px;height:64px;border-radius:18px;background:var(--pl);color:var(--pb);display:grid;place-items:center;flex:none}.linha .bol svg{width:30px;height:30px}
 @media(min-width:860px){.duascol{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}.duascol .linha{border-bottom:1px solid var(--line)}}
-/* fileiras que passam pro lado */
-.fila{display:flex;gap:14px;overflow-x:auto;margin:0 -18px;padding:0 18px 4px;scroll-snap-type:x proximity;scroll-padding:18px;scrollbar-width:none}.fila::-webkit-scrollbar{display:none}
-.fila>*{scroll-snap-align:start;flex:none}.cc{width:min(82vw,330px);display:block}.cc h3{font-size:22px;margin-top:15px}.cc p{color:var(--t2);margin-top:5px}.cc .pr{font-size:22px;margin-top:10px}.cc .capa{height:220px}
-.fila figure{width:178px}.fila figure video{width:178px;height:316px;border-radius:18px;object-fit:cover;background:#16181b}.fila figcaption{font-size:16px;line-height:1.35;margin-top:10px;color:inherit}
-@media(min-width:860px){.cc{width:calc(50% - 7px)}.cc .capa{height:290px}.fila{margin:0;padding:0}.fila figure,.fila figure video{width:200px}.fila figure video{height:356px}}
-.preta{background:#000;color:#c9ced3;margin-top:56px;padding-top:50px;padding-bottom:54px}.preta h2{color:#fff}.preta .sub{color:#b4bac0!important}.preta .btn{margin-top:28px}
-.fatos{display:grid;gap:22px}.fatos div{display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:center}.fatos svg.i{width:54px;height:54px;padding:13px;border-radius:50%;background:var(--p);color:var(--pt)}.fatos b{display:block;font-size:18px;color:#000}.fatos p{color:var(--t2)}
-@media(min-width:860px){.fatos{grid-template-columns:repeat(3,1fr);gap:34px}}
-/* comparar os cursos */
-.tab{width:100%;border-collapse:collapse;font-size:16px}.tab th,.tab td{padding:13px 6px;border-top:1px solid var(--line);text-align:center;vertical-align:middle}.tab th:first-child,.tab td:first-child{text-align:left;padding-left:0;color:var(--t)}.tab thead th{border:0;font-size:17px;font-weight:700;color:#000}.tab svg.i{color:var(--pb);margin:auto;display:block}.tab .nao{color:var(--t3)}.tab b{white-space:nowrap}
-.aviso{background:var(--aco);border-radius:16px;padding:18px 20px;margin-top:34px;color:var(--t2)}.aviso b{color:#000}
+.prova{display:flex;align-items:center;gap:10px;font-weight:600;color:#000;margin-top:16px}.prova svg{color:var(--ok)}
+/* vitrine dos cursos: aula de verdade rodando */
+.aulao{background:var(--p);color:var(--pt);margin-top:52px;padding-top:46px;padding-bottom:50px}.aulao h2{color:inherit;font-size:clamp(33px,9.4vw,56px);font-weight:900;letter-spacing:-.035em}.aulao>p,.aulao .txt>p{margin:12px 0 22px;font-size:18px;max-width:44ch}
+.tv{position:relative;border:0;padding:0;background:#000;border-radius:30px;overflow:hidden;width:100%;max-width:420px;aspect-ratio:4/5;display:block;margin:0 auto;box-shadow:0 0 0 7px rgba(255,255,255,.22)}.tv video,.tv img{width:100%;height:100%;object-fit:cover}
+.tv .som{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:12px;background:#fff;color:#000;border-radius:28px;padding:6px 18px 6px 6px;font-weight:700;font-size:16.5px;text-align:left}.tv .som i{width:44px;height:44px;border-radius:50%;background:var(--p);color:var(--pt);display:grid;place-items:center;flex:none}.tv .som i svg{fill:currentColor}
+.bilhetes{display:grid;gap:12px;margin-top:20px}
+.bilhete{display:grid;grid-template-columns:96px 1fr;gap:4px 14px;align-items:center;background:#fff;color:#000;border-radius:26px;padding:12px 16px 16px 12px;box-shadow:inset 0 -5px 0 #cfd6ff;transition:transform .1s}.bilhete:active{transform:translateY(3px)}.bilhete img{width:96px;height:92px;border-radius:18px;background:#dfe5ff;object-fit:contain;object-position:bottom}.bilhete b{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:19px;line-height:1.15;white-space:nowrap;letter-spacing:-.02em}.bilhete small{display:block;font-size:15.5px;line-height:1.35;color:var(--t2);margin-top:3px}.bilhete .pr{font-size:19px}
+@media(min-width:860px){.aulao{padding-top:70px;padding-bottom:74px}.aulao .duplo{display:grid;grid-template-columns:1fr 400px;gap:60px;align-items:center}#tvHome{grid-column:2;grid-row:1/3}.aulao .txt{align-self:end}.aulao .duplo{row-gap:10px!important}.bilhetes{margin-top:0;align-self:start}}
+.pr{white-space:nowrap;font-size:28px;font-weight:800;color:var(--pb);line-height:1.1;letter-spacing:-.02em}.pr small{display:block;font-size:15px;color:var(--t2);font-weight:500;letter-spacing:0;margin-top:3px}
+/* comprar é uma sequência, por isso vai numerada */
+.tres{display:grid;gap:14px;list-style:none;padding:0;counter-reset:n}.tres li{display:grid;grid-template-columns:104px 1fr;align-items:center;gap:14px;background:var(--okl);border-radius:26px;padding:10px 18px 0 10px;min-height:128px;counter-increment:n}.tres img{width:104px;height:auto;align-self:end}.tres div{padding-bottom:12px}.tres b{display:block;font-size:21px;line-height:1.15;color:#000;letter-spacing:-.015em}.tres b::before{content:counter(n) ". "}.tres p{color:var(--t2);margin-top:4px;line-height:1.4}
+@media(min-width:860px){.tres{grid-template-columns:repeat(3,1fr);gap:18px}.tres li{grid-template-columns:1fr;align-content:end;padding:22px 24px 22px}.tres img{width:170px;order:-1;margin:0 auto;align-self:auto}.tres div{padding:0}}
+.garante{display:flex;gap:14px;align-items:flex-start;margin-top:20px;color:var(--t2)}.garante svg{width:30px;height:30px;color:var(--ok);margin-top:2px}.garante b{color:#000}
+/* quem usa (só avaliação de verdade) */
+.falas{display:grid;gap:12px}.fala1{background:var(--aco);border-radius:24px;padding:18px 20px}.fala1 p{color:#000;font-size:18px;line-height:1.4;overflow-wrap:anywhere}.fala1 small{display:block;margin-top:10px;font-size:15.5px;color:var(--t2)}.estr{display:flex;gap:2px;margin-bottom:9px;color:#c94a08}.estr svg{width:19px;height:19px;fill:currentColor}.estr svg.v{fill:none;color:#9aa1a8}@media(max-width:859px){.falas{display:flex;overflow-x:auto;margin:0 -18px;padding:0 18px 4px;scroll-snap-type:x proximity;scroll-padding:18px;scrollbar-width:none}.falas::-webkit-scrollbar{display:none}.fala1{flex:none;width:min(76vw,310px);scroll-snap-align:start}}@media(min-width:860px){.falas{grid-template-columns:repeat(3,1fr)}}
+/* cartões de curso e serviço */
+.par{display:grid;gap:34px}@media(min-width:860px){.par{grid-template-columns:1fr 1fr;gap:30px}}
+.prod{display:flex;flex-direction:column}.capa{position:relative;border-radius:30px;background:var(--pl);display:grid;place-items:end center;overflow:hidden;aspect-ratio:900/700}.capa img{width:94%;height:auto}.capa.forte{background:var(--p)}.capa .sel{position:absolute;left:14px;top:14px;background:#fff;color:#000;font-weight:700;font-size:16px;padding:5px 14px;border-radius:14px}
+.prod h2{font-size:32px;margin-top:18px}.prod>p{color:var(--t2);margin-top:8px;font-size:18px}.pe{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:auto;padding-top:18px}.pe .btn{flex:0 1 210px}
+.tab{width:100%;border-collapse:collapse;font-size:16.5px;margin-top:20px}.tab th,.tab td{padding:14px 6px;border-top:1px solid var(--line);text-align:center;vertical-align:middle}.tab th:first-child,.tab td:first-child{text-align:left;padding-left:0}.tab thead th{border:0;font-size:18px;font-weight:700;color:#000}.tab svg.i{color:#fff;background:var(--p);border-radius:50%;width:30px;height:30px;padding:6px;margin:auto;display:block;stroke-width:3}.tab .nao{color:var(--t3);font-size:15.5px}.tab b{white-space:nowrap}
+.lista{display:grid;gap:12px;margin:16px 0 0;padding:0;list-style:none}.lista li{display:flex;gap:12px;color:var(--t)}.lista li svg{color:#fff;background:var(--p);border-radius:50%;width:26px;height:26px;padding:5px;stroke-width:3;margin-top:0}.cor-apps .lista li svg,body[data-cor=apps] .lista li svg{color:#000}
 /* página do produto */
-.volta{display:inline-flex;align-items:center;gap:8px;font-weight:700;padding:18px 12px 14px 0;min-height:48px}
-.pag h1{font-size:clamp(32px,9vw,48px)}.pag .res{font-size:19px;color:var(--t2);margin-top:8px}.pag .cabp{display:flex;gap:16px;align-items:center}.pag .cabp img{width:88px;height:88px;border-radius:22px}.pag .capa{margin-bottom:22px}.pag h2{font-size:24px;margin-top:34px}.pag .txt{margin-top:18px;max-width:65ch}
-.pag .lado .pr{font-size:34px;margin-bottom:16px}
-@media(min-width:860px){.pag{display:grid;grid-template-columns:1.5fr 1fr;gap:56px;align-items:start}.pag .capa{height:420px}.lado{position:sticky;top:104px;border:1.5px solid var(--line);border-radius:22px;padding:26px}.lado .btn{width:100%}}
-@media(max-width:859px){.lado{position:fixed;left:0;right:0;bottom:0;z-index:28;background:#fff;border-top:1px solid var(--line);padding:12px 18px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:14px}.pag .lado .pr{font-size:26px;margin:0}.lado .ficha,.lado .gratis{display:none}.lado .btn.cheio{flex:1}}
-@media(min-width:860px){.cel{display:none!important}}
+.volta{display:inline-flex;align-items:center;gap:8px;font-weight:700;padding:12px 14px 12px 0;min-height:48px}
+.pag h1{font-size:clamp(34px,9.6vw,52px)}.pag h2{font-size:27px;margin-top:40px}.pag .res{font-size:19px;color:var(--t2);margin-top:10px;line-height:1.45}.pag .cabp{display:flex;gap:16px;align-items:center}.pag .cabp img{width:88px;height:88px;border-radius:22px}.pag .txt{margin-top:16px;max-width:65ch}
+.lado .pr{font-size:36px;margin-bottom:16px}
+@media(min-width:860px){.pag{display:grid;grid-template-columns:1.5fr 1fr;gap:56px;align-items:start;padding-top:20px}.lado{position:sticky;top:88px;border:2px solid var(--line);border-radius:28px;padding:26px}.lado .btn{width:100%}.cel{display:none!important}}
+@media(max-width:859px){.lado{position:fixed;left:0;right:0;bottom:0;z-index:28;background:#fff;border-top:1px solid var(--line);padding:11px 18px calc(11px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:14px}.lado .pr{font-size:27px;margin:0}.lado .ficha,.lado .gratis,.lado .garante{display:none}.lado .btn.cheio{flex:1}}
+/* curso: capa azul com a aula rodando */
+.cur{background:var(--p);color:var(--pt);padding-top:2px;padding-bottom:36px}.cur h1{color:inherit;font-size:clamp(42px,12.4vw,72px);font-weight:900;letter-spacing:-.035em;margin-top:22px}.cur .res{font-size:19px;margin-top:10px;max-width:44ch;line-height:1.45}.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin-top:18px}.chips li{background:#fff;color:#000;font-weight:600;font-size:16px;border-radius:14px;padding:6px 13px}
+@media(min-width:860px){.cur{padding-bottom:60px}.cur .duplo{display:grid;grid-template-columns:1fr 380px;gap:60px;align-items:center}.cur .tv{grid-column:2;grid-row:1}.cur .btn{margin-top:26px}}@media(max-width:859px){.cur .btn.pc{display:none}}
+.aulas{list-style:none;padding:0;margin-top:18px;counter-reset:a;display:grid;gap:14px}.aulas li{counter-increment:a;display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:center}.aulas .f{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:var(--pl)}.aulas .f img{width:100%;height:100%;object-fit:cover}.aulas .f span{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.82);color:#fff;font-size:13.5px;font-weight:700;border-radius:8px;padding:1px 7px}.aulas b{display:block;font-size:19.5px;line-height:1.2;color:#000}.aulas b::before{content:counter(a) ". "}.aulas p{color:var(--t2);margin-top:4px;line-height:1.4}@media(min-width:860px){.aulas{grid-template-columns:1fr 1fr;gap:20px 28px}}
+.junto{background:var(--pl);border-radius:26px;padding:20px;margin-top:22px;display:flex;gap:16px;align-items:center}.junto img{width:96px;height:auto;flex:none}.junto b{display:block;font-size:19px;color:#000;line-height:1.2}.junto p{color:var(--t2);margin-top:4px;line-height:1.4}
+.saiba{display:grid;gap:14px;list-style:none;padding:0;margin-top:16px}.saiba li{padding-left:16px;border-left:5px solid var(--p);color:var(--t2)}
+/* comprar e pagar */
+.cx1{max-width:620px;margin:0 auto;padding:22px 0 40px}.cx1 h1{font-size:clamp(32px,9vw,44px)}
+.quad{border:2px solid var(--line);border-radius:28px;padding:20px 14px;margin-top:16px}.quad h2{font-size:22px;margin-bottom:14px}
+.opc{display:grid;grid-template-columns:78px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;border:2.5px solid var(--line);background:#fff;border-radius:22px;padding:9px 14px 9px 9px}.opc+.opc{margin-top:10px}.opc img{width:78px;height:68px;border-radius:15px;background:#dfe5ff;object-fit:contain;object-position:bottom}.opc b{display:block;font-size:17.5px;line-height:1.15;color:#000}.opc small{display:block;font-size:15px;color:var(--t2);line-height:1.3;margin-top:3px}.opc strong{font-size:17.5px;color:#000;white-space:nowrap}.opc[aria-checked=true]{border-color:var(--p);background:var(--pl)}
+label{display:grid;gap:8px;font-size:17px;font-weight:600;color:#000}.aj{font-size:16px;color:var(--t2);margin-top:10px;line-height:1.42}
+input,select,textarea{width:100%;font:inherit;font-weight:500;font-size:18px;color:var(--t);background:#fff;border:2px solid #aab1b8;border-radius:16px;padding:14px 15px;min-height:58px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#000;box-shadow:0 0 0 1px #000}
+.nota{background:var(--okl);color:#0b4f28;border-radius:18px;padding:14px 16px;font-size:16.5px;line-height:1.42;margin-top:14px;display:flex;gap:11px;align-items:flex-start}.nota svg{margin-top:2px;width:22px;height:22px}.nota.erro{background:#fff1e2;color:#7a2d05}.nota.neutra{background:var(--aco);color:var(--t2)}
+.guia{display:flex;align-items:flex-end;gap:14px;background:var(--okl);border-radius:28px;padding:14px 20px 0 8px;margin-top:4px}.guia img{width:122px;height:auto;flex:none}.guia div{padding-bottom:18px}.guia h1{font-size:clamp(27px,7.6vw,38px)}.guia.n{background:var(--aco)}.guia.n p{color:var(--t2)!important}.guia p{margin-top:6px;color:#0b4f28;font-weight:500;line-height:1.35}
+.valor{text-align:center;padding:24px 0 4px}.valor span{font-weight:600;color:var(--t2)}.valor strong{display:block;font-size:clamp(58px,17.5vw,84px);font-weight:900;letter-spacing:-.045em;line-height:1.02;color:#000}.valor p{color:var(--t2);max-width:34ch;margin:8px auto 0;line-height:1.4}
+.faz{list-style:none;padding:0;counter-reset:f;margin-top:20px}.faz li{counter-increment:f;position:relative;padding:0 0 24px 58px}.faz li::before{content:counter(f);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;background:#000;color:#fff;font-weight:800;font-size:19px;display:grid;place-items:center;z-index:1}.faz li:not(:last-child)::after{content:"";position:absolute;left:19px;top:42px;bottom:0;width:4px;background:var(--line)}.faz li.foi::before{content:"\2713";background:var(--ok)}.faz li.foi:not(:last-child)::after{background:var(--ok)}.faz h2{font-size:21px;padding-top:9px;line-height:1.15}.faz p{color:var(--t2);margin-top:6px;line-height:1.42}.faz .btn{margin-top:14px}
+.codigo{display:block;width:100%;min-height:0;height:74px;resize:none;font-size:14px;line-height:1.35;font-weight:400;padding:10px 12px;margin-top:10px;word-break:break-all;color:var(--t2);border-width:1.5px;-webkit-user-select:all;user-select:all}
+.qr{display:grid;justify-items:center;gap:10px;text-align:center;color:var(--t2)}.qr img{width:230px;height:230px;border:2px solid var(--line);border-radius:22px;image-rendering:pixelated}
+.fimped{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 18px;border-top:1px solid var(--line);margin-top:26px;padding-top:8px;color:var(--t2);font-size:16px;align-items:center}
+.festa{text-align:center}.festa>img{width:270px;height:270px;margin:-6px auto -8px;-webkit-mask-image:radial-gradient(closest-side,#000 80%,transparent);mask-image:radial-gradient(closest-side,#000 80%,transparent)}.festa h1{font-size:clamp(36px,10.4vw,52px)}.festa>p{color:var(--t2);margin-top:8px;font-size:18px}.festa .ent{display:grid;gap:12px;margin-top:20px}.festa .ent .btn{min-height:70px;font-size:20px}
+.guardar{background:var(--aco);border-radius:26px;padding:20px 18px;margin-top:26px;text-align:left}.guardar h2{font-size:21px}.guardar p{color:var(--t2);margin:6px 0 14px;line-height:1.42}.guardar .btn+.btn{margin-top:10px}
+/* faixa de Pix em aberto */
+.barra{position:fixed;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:26;max-width:560px;margin:0 auto}.barra button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;border-radius:30px;min-height:58px;padding:0 22px 4px;background:#000;color:#fff;font-weight:700;font-size:17px;box-shadow:inset 0 -4px 0 #3b4046,0 8px 24px rgba(0,0,0,.28);text-align:left;animation:brota .3s cubic-bezier(.2,1.3,.4,1)}.barra button.ver{background:var(--ok);box-shadow:inset 0 -4px 0 #0a5a2c,0 8px 24px rgba(0,0,0,.28)}
+body.noprod .barra{display:none}@media(min-width:860px){.barra{bottom:18px}}
 /* menu de baixo, no celular */
 .pe-nav{position:fixed;left:0;right:0;bottom:0;z-index:27;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
-.pe-nav a{display:grid;justify-items:center;gap:3px;padding:5px 0 4px;font-size:14px;font-weight:600;color:var(--t3);border-radius:12px}.pe-nav span{display:grid;place-items:center;width:54px;height:30px;border-radius:15px}.pe-nav svg.i{width:23px;height:23px}
-.pe-nav a[aria-current]{color:#000;font-weight:700}.pe-nav span{color:var(--pb)}.pe-nav a[aria-current] span{background:var(--p);color:var(--pt)}.pe-nav a:first-child{--p:#000;--pb:#000;--pt:#fff}
-.menu a[aria-current]{background:var(--p);color:var(--pt)}
-body.noprod .pe-nav,body.noprod #barraBtn{display:none!important}
-@media(min-width:860px){.pe-nav{display:none}}@media(max-width:859px){body.noprod .busca{display:none}}
-/* seções */
-section.sec{padding:52px 0 0}section>h2,.fim h2{font-size:clamp(28px,7.4vw,42px);text-wrap:balance}section>.sub{color:var(--t2);margin:10px 0 24px;max-width:75ch;text-wrap:pretty}
-.banda{background:var(--aco);margin:52px calc(50% - 50vw) 0;padding:48px calc(50vw - 50%) 52px}
-.vazio{display:none;text-align:center;color:var(--t2);padding:50px 0}
-/* apps: página de app, com as telas de verdade */
-.apps{display:grid;gap:48px}.apps>*,.par>*{min-width:0}
-.apl .tit{display:flex;gap:16px;align-items:center}.apl .tit img{width:76px;height:76px;border-radius:19px}.apl h3{font-size:25px}.apl .tit p{color:var(--t2);line-height:1.35;margin-top:5px}
-.telas{display:flex;gap:10px;overflow-x:auto;margin:18px -18px;padding:0 18px;scroll-snap-type:x proximity;scroll-padding:18px;scrollbar-width:none}.telas::-webkit-scrollbar{display:none}
-.telas img{width:46vw;max-width:210px;height:auto;aspect-ratio:540/1161;object-fit:cover;object-position:top;border-radius:22px;border:5px solid #000;scroll-snap-align:start;flex:none;background:#000}
-.apl .req{color:var(--t2);font-size:16px;margin-top:12px;text-align:center}
-@media(min-width:860px){.apps{grid-template-columns:1fr 1fr;gap:36px}.telas{margin:20px 0;padding:0}.telas img{width:31.5%;max-width:none}.apl .req{text-align:left}}
-/* capas feitas com o que a JC Labs já criou */
-.capa{position:relative;height:250px;overflow:hidden;border-radius:22px;background:#000;isolation:isolate}
-.capa>img,.capa>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.capa .sel{position:absolute;left:14px;top:14px;background:#fff;color:#000;font-weight:700;font-size:15px;padding:5px 12px;border-radius:9px;z-index:3}
-.c-tres{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:4px}.c-tres>img{position:static;min-height:0}.c-tres>img:nth-child(3){grid-column:2;grid-row:1/3;object-position:50% 9%}
-.c-tres .sel{left:auto;top:auto;right:14px;bottom:14px}.c-chat{background:#1f1d4d}.c-chat>img{left:auto;right:-9%;width:82%;object-position:50% 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%)}
-.c-chat .bal{position:absolute;left:14px;bottom:18px;width:52%;background:#fff;color:#000;border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:16px;line-height:1.35;font-weight:500;z-index:2}
-.c-fones{background:var(--p)}.c-fones>img{inset:auto;width:150px;height:auto;border:5px solid #000;border-radius:24px;top:38px;left:calc(50% - 158px);transform:rotate(-5deg)}.c-fones>img+img{left:calc(50% + 8px);top:62px;transform:rotate(5deg)}
-.c-video{height:400px;background:#b9c0c7}.c-video>video{inset:auto;left:calc(50% - 115px);top:30px;width:230px;height:409px;border:5px solid #000;border-radius:26px}
-/* cursos e serviços */
-.par{display:grid;gap:40px}@media(min-width:860px){.par{grid-template-columns:1fr 1fr;gap:30px}.capa{height:300px}.c-video,.c-fones{height:400px}.c-fones>img{width:190px;left:calc(50% - 204px)}.c-fones>img+img{left:calc(50% + 14px)}}
-.prod{display:flex;flex-direction:column}.prod h3{font-size:27px;margin-top:18px}.prod>p{color:var(--t2);margin-top:7px}
-.pe{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px}
-.prod .lista{margin:14px 0 0}.prod .pe{margin-top:auto;padding-top:20px}
-.pr{white-space:nowrap;font-size:28px;font-weight:800;color:var(--pb);line-height:1.1;letter-spacing:-.01em}.pr small{display:block;font-size:15px;color:var(--t3);font-weight:500;letter-spacing:0;margin-top:3px}
-.mais{display:block;padding:14px 0 4px;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-align:left}
-/* como comprar: é uma sequência, então vai numerada numa linha só */
-.passos{display:grid;gap:0}.passo{position:relative;padding:0 0 26px 58px}.passo::before{content:"";position:absolute;left:19px;top:40px;bottom:0;width:2px;background:var(--line)}.passo:last-child::before{display:none}
-.passo .n{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--p);color:var(--pt);font-weight:800;display:grid;place-items:center}
-.passo b{display:block;font-size:19px;color:#000;padding-top:6px}.passo p{color:var(--t2);max-width:52ch}
-@media(min-width:860px){.passos{grid-template-columns:repeat(4,1fr);gap:24px}.passo{padding:54px 0 0}.passo::before{left:52px;right:-14px;top:19px;bottom:auto;width:auto;height:2px}}
+.pe-nav a{display:grid;justify-items:center;gap:3px;padding:5px 0 4px;font-size:14px;font-weight:600;color:var(--t2)}.pe-nav span{display:grid;place-items:center;width:56px;height:32px;border-radius:16px;color:var(--pb);transition:transform .1s}.pe-nav a:active span{transform:scale(.9)}.pe-nav svg.i{width:24px;height:24px}
+.pe-nav a[aria-current]{color:#000;font-weight:700}.pe-nav a[aria-current] span{background:var(--p);color:var(--pt)}.pe-nav a:first-child{--p:#000;--pb:#000;--pt:#fff}
+body.noprod .pe-nav{display:none!important}@media(min-width:860px){.pe-nav{display:none}}
 /* perguntas */
 details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
-summary{font-weight:700;font-size:18px;color:#000;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0}summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:28px;font-weight:500;line-height:1;color:var(--pb)}details[open] summary::after{content:"\2013"}details p{color:var(--t2);padding:0 40px 20px 0;max-width:70ch}
-/* formulário */
+summary{font-weight:700;font-size:18px;line-height:1.3;color:#000;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:28px;font-weight:500;line-height:1;color:var(--pb)}details[open] summary::after{content:"\2013"}details p{color:var(--t2);padding:0 30px 20px 0;max-width:70ch}
 .form{display:grid;gap:16px;max-width:760px}.duas{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:560px){.duas{grid-template-columns:1fr}}
-label{display:grid;gap:7px;font-size:16px;font-weight:600;color:#000}
-input,select,textarea{width:100%;font:inherit;font-weight:450;font-size:17px;color:var(--t);background:#fff;border:1.5px solid #aab1b8;border-radius:12px;padding:13px 14px;min-height:52px}
-input:focus,select:focus,textarea:focus{outline:none;border-color:#000;box-shadow:0 0 0 1px #000}
+.ficha{display:grid;margin:18px 0 4px}.ficha div{display:flex;justify-content:space-between;gap:10px;padding:12px 0;font-size:16.5px;border-top:1px solid var(--line)}.ficha b{text-align:right;color:#000}.ficha span{color:var(--t2)}
 /* fim da página: quem faz */
-.fim{background:#000;color:#b4bac0;margin-top:60px;padding:52px 0 60px}@media(max-width:859px){.fim{padding-bottom:130px}}.fim h2{color:#fff}.fim p{margin-top:14px;max-width:62ch}
-body:not(.home) .quem{display:none}body:not(.home) .fim{padding-top:34px}body:not(.home) .cols{border:0;margin:0;padding:0}body[data-pg=servicos] .fim{margin-top:0;border-top:1px solid #2b2f33}
-.fim .selo{width:84px;height:84px;border-radius:21px;margin-bottom:22px;box-shadow:0 0 0 1px #2b2f33}
-.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:26px;border-top:1px solid #2b2f33;margin-top:40px;padding-top:30px;font-size:16px}.cols b{color:#fff;display:block;margin-bottom:6px}.cols a{display:block;padding:7px 0;color:#e4e7ea}
-/* modal */
-.fundo{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.62);display:none;align-items:flex-end;justify-content:center}
-.fundo.on{display:flex}@media(min-width:760px){.fundo{align-items:center;padding:20px}}
-.folha{background:#fff;width:min(100%,640px);max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;animation:sobe .2s ease}
-@media(min-width:760px){.folha{border-radius:20px}}@keyframes sobe{from{transform:translateY(24px);opacity:0}}
-.cab{position:sticky;top:0;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);z-index:2}
-.cab b{font-size:19px;color:#000}.x{width:46px;height:46px;border-radius:13px;border:0;background:var(--aco);display:grid;place-items:center}
-.miolo{padding:18px}.miolo h3{font-size:clamp(20px,6.2vw,26px)}
-.lista{display:grid;gap:8px;margin:12px 0;padding:0;list-style:none}.lista li{display:flex;gap:10px;color:var(--t2)}.lista li svg{color:var(--pb);margin-top:3px}
-.ficha{display:grid;margin:18px 0 4px}
-.ficha div{display:flex;justify-content:space-between;gap:10px;padding:12px 0;font-size:16px;border-top:1px solid var(--line)}.ficha b{text-align:right}.ficha span{color:var(--t3)}
-.compra{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
-.item .pr{font-size:19px}.tira{border:0;background:none;text-decoration:underline;text-underline-offset:3px;color:var(--t2);padding:10px 0;font-size:16px}
-.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin:16px 0}
-.nota{background:var(--okl);border:1px solid #bbf7d0;color:#166534;border-radius:12px;padding:12px 14px;font-size:15px;margin-top:12px}
-.barra{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none}@media(max-width:859px){.barra{bottom:calc(84px + env(safe-area-inset-bottom))}}
-.barra button{width:100%;max-width:560px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;border:0;border-radius:30px;min-height:58px;padding:0 24px 4px;background:var(--p);color:var(--pt);font-weight:700;font-size:18px;box-shadow:inset 0 -4px 0 var(--pb),0 8px 24px rgba(0,0,0,.28)}
-.nota.erro{background:#fff7ed;border-color:#fed7aa;color:#9a3412}
-.barra #barraPed{background:#000;color:#fff;box-shadow:inset 0 -4px 0 #33383d,0 8px 24px rgba(0,0,0,.28)}.barra #barraPed.ver{background:var(--ok);box-shadow:inset 0 -4px 0 #0a5a2c}#barraPed+button{margin-top:8px}
-.lk{border:0;background:none;color:var(--t3);text-decoration:underline;font-size:14px;padding:12px;margin-top:4px}
-.certo{width:72px;height:72px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;margin:6px auto 14px;animation:pula .45s ease}.certo svg{width:38px;height:38px}
-@keyframes pula{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}/* escolhas da página inicial, botão de ouvir e demonstrações */
-.abre .btn.ouvir,.ouvir{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:6px 18px 6px 7px;border-radius:24px;border:0;background:#fff;color:#000;font-weight:700;font-size:16px;margin-top:18px}.ouvir i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--p);color:var(--pt)}.ouvir.on i{animation:bate 1s infinite}@keyframes bate{50%{transform:scale(1.14)}}
-.escs{display:grid;gap:12px;margin-top:24px}
-.esc{display:grid;grid-template-columns:56px 1fr;gap:4px 15px;align-items:center;padding:17px 16px;border-radius:24px;background:var(--p);color:var(--pt);box-shadow:inset 0 -5px 0 var(--pb);transition:transform .1s;-webkit-tap-highlight-color:transparent}.esc:active{transform:translateY(2px) scale(.985)}
-.esc .bola{width:56px;height:56px;border-radius:50%;background:#fff;color:var(--pb);display:grid;place-items:center}.esc .bola svg{width:27px;height:27px}
-.esc b{display:block;font-size:20px;line-height:1.18;text-wrap:balance}.esc small{display:block;font-size:16px;line-height:1.35;margin-top:4px}.esc em{display:inline-block;font-style:normal;font-weight:700;font-size:15.5px;background:#fff;color:var(--pb);border-radius:12px;padding:3px 11px;margin-top:9px}
-.gr{display:inline-block;background:#0f7a3d;color:#fff;font-weight:700;font-size:15px;border-radius:12px;padding:3px 11px}
+.fim{background:#000;color:#c0c6cc;margin-top:60px;padding:50px 0 60px}@media(max-width:859px){.fim{padding-bottom:calc(130px + env(safe-area-inset-bottom))}}.fim h2{color:#fff}.fim p{margin-top:14px;max-width:60ch}
+.fim .selo{width:84px;height:84px;border-radius:21px;margin-bottom:22px;box-shadow:0 0 0 1px #2b2f33}.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}@media(max-width:560px){.links .btn{flex:1;padding-left:10px;padding-right:10px}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px;border-top:1px solid #2b2f33;margin-top:36px;padding-top:26px;font-size:16px}.cols b{color:#fff;display:block;margin-bottom:4px}.cols a{display:block;padding:7px 0;color:#fff;text-decoration:underline;text-underline-offset:4px}
+body:not(.home) .quem{display:none}body:not(.home) .cols{border:0;margin:0;padding:0}body:not(.home) .fim{padding-top:34px}.preta{padding-bottom:20px!important}body[data-pg=servicos] .fim{margin-top:0}body[data-pg=comprar] .fim,body[data-pg=pedido] .fim{display:none}
+/* fileiras que passam pro lado */
+.fila{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;margin:0 -18px;padding:0 18px 4px;scroll-snap-type:x proximity;scroll-padding:18px;scrollbar-width:none}.fila::-webkit-scrollbar{display:none}.fila>*{scroll-snap-align:start;flex:none}
+.fila figure{width:178px}.fila figure video{width:178px;height:316px;border-radius:22px;object-fit:cover;background:#16181b}.fila figcaption{font-size:16px;font-weight:600;line-height:1.35;margin-top:10px;color:inherit}
+@media(min-width:860px){.fila{margin:0;padding:0}.fila figure,.fila figure video{width:200px}.fila figure video{height:356px}}
+.preta{background:#000;color:#c9ced3;margin-top:56px;padding-top:50px;padding-bottom:54px}.preta h2{color:#fff;font-size:clamp(29px,8vw,44px)}.preta .sub{color:#c0c6cc}
+.telas{display:flex;gap:10px;overflow-x:auto;margin:20px -18px;padding:0 18px;scroll-snap-type:x proximity;scroll-padding:18px;scrollbar-width:none}.telas::-webkit-scrollbar{display:none}.telas img{width:46vw;max-width:210px;height:auto;aspect-ratio:540/1161;object-fit:cover;object-position:top;border-radius:24px;border:5px solid #000;scroll-snap-align:start;flex:none;background:#000}
+@media(min-width:860px){.telas{margin:20px 0;padding:0}.telas img{width:31.5%;max-width:none}}
+
+@media(max-width:859px){.demo .aparelho.falta:not(.ja),.sim .tel.nada{display:none}}
+.grupo{background:var(--pl);border:3px solid var(--p);border-radius:28px;padding:24px 20px;margin-top:44px;display:grid;gap:16px}.grupo h2{font-size:clamp(24px,6.4vw,32px)}.grupo p{color:var(--t2);margin-top:8px}@media(min-width:860px){.grupo{grid-template-columns:1fr auto;align-items:center;padding:34px 40px}}
 .sim{background:var(--pl);border-radius:28px;padding:26px 18px;display:grid;gap:20px;margin-top:44px;color:var(--t)}.sim h2{font-size:clamp(27px,7.4vw,40px);text-wrap:balance}.sim .sub{margin:8px 0 0}.sim .obs{color:var(--t2);font-size:15px}
 .deitado{border:8px solid #000;border-radius:26px;overflow:hidden;background:#000;position:relative;width:100%;max-width:560px;margin:0 auto}.deitado svg{display:block;width:100%;height:auto}.deitado .det{transition:opacity .5s}.deitado.leve .det{opacity:0}
 .deitado .fpsn{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.78);color:#fff;font-weight:700;font-size:14px;border-radius:10px;padding:5px 11px;opacity:0;transform:translateY(-8px);transition:.3s}.deitado.fps .fpsn{opacity:1;transform:none}
@@ -181,15 +166,7 @@ body:not(.home) .quem{display:none}body:not(.home) .fim{padding-top:34px}body:no
 .treino{display:grid;gap:22px}.treino .conta{font-weight:700;color:var(--pb);font-size:17px}.treino h3{font-size:27px;margin:4px 0 8px}.treino .exp p{font-size:18px;max-width:38ch}.treino .btns{display:flex;gap:10px;margin-top:18px}.treino .btns .btn{flex:1}.treino .btns .sec{flex:0 1 118px;padding:0 14px 4px}
 .pts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.pts i{height:7px;border-radius:4px;background:#fff;transition:background .2s}.pts i.foi{background:var(--p)}
 .bl{display:grid;gap:3px;border-radius:13px;background:#eceff2;padding:10px 12px;transition:background .5s;border:0;text-align:left;color:#000;font-size:15px}.bl b{font-size:15.5px}.tel.risco .bl b,.tel.risco .bl span,.tel.risco .tb span{visibility:hidden}.tel.risco .tcab,.tel.risco .tb{background:#c9cfd5!important;color:#c9cfd5!important}.tel.nada>*{opacity:0}.tel>*{transition:opacity .4s}.tel .esp{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:26px;font-weight:600;color:var(--t2);opacity:0;pointer-events:none}.tel.nada .esp{opacity:1}
-.zapa{display:grid;gap:14px;justify-items:start;margin-top:26px}
-@media(max-width:859px){.treino{scroll-margin-top:136px;gap:14px}.treino .tel{height:352px}.treino .tel .tcab{padding:14px 16px 10px}.treino .tel img{height:88px}.treino .tel .ok{width:60px;height:60px;margin:4px auto 0;flex:none}.treino .tel.zp .tm{gap:8px}.abre h1{font-size:clamp(34px,10.4vw,46px);white-space:nowrap}.abre .tx{padding:24px 0 26px}.abre .tx>p{margin-top:8px}.abre .ouvir{margin-top:13px}.escs{margin-top:16px;gap:10px}.esc{padding:14px 14px 17px}.esc small{display:none}.esc em{margin-top:7px}}
-@media(min-width:860px){.sim{padding:44px}.sim .meio{grid-template-columns:1.1fr 1fr;align-items:center;gap:44px!important}.treino{grid-template-columns:1fr 300px;align-items:center}.treino .tel{grid-column:2;grid-row:1}.treino .btns{max-width:420px}.escs{max-width:520px}.treino .exp h3{font-size:36px}}
 .sim .meio{display:grid;gap:20px}.sim .meio>*{min-width:0}
-@media(prefers-reduced-motion:reduce){.certo,.folha,.pg.on{animation:none}}
-
-/* entrada da abertura: os três aparelhos abrem como cartas, uma vez só */
-@media(prefers-reduced-motion:no-preference){.home .leque .cen{animation:sobeC .7s cubic-bezier(.2,.9,.3,1) both}.home .leque .esq{animation:abreE .8s .18s cubic-bezier(.2,1.1,.3,1) both}.home .leque .dir{animation:abreD .8s .18s cubic-bezier(.2,1.1,.3,1) both}}
-@keyframes sobeC{from{transform:translateY(120px);opacity:0}}@keyframes abreE{from{transform:translateX(90px);opacity:0}}@keyframes abreD{from{transform:translateX(-90px);opacity:0}}
 /* palco: cada app tem o seu, com a cor dele */
 .palco{border-radius:28px;overflow:hidden;display:grid;background:#ffc81f;color:#000}.palco.lar{background:#000;color:#fff}.palco.lar h2,.palco.lar .mais{color:#fff}
 .palco .info{padding:26px 22px 24px;display:grid;align-content:center;gap:16px;justify-items:start}.palco .tit{display:flex;gap:14px;align-items:center}.palco .tit img{width:68px;height:68px;border-radius:17px}.palco h2{font-size:clamp(27px,7.6vw,38px)}
@@ -231,8 +208,6 @@ body:not(.home) .quem{display:none}body:not(.home) .fim{padding-top:34px}body:no
 /* vídeo de como instalar */
 .como{position:relative;display:flex;align-items:center;gap:16px;width:100%;border:0;background:#000;color:#fff;border-radius:22px;padding:14px;text-align:left;margin-top:16px}.como img{width:84px;height:112px;object-fit:cover;object-position:50% 40%;border-radius:13px}.como b{display:block;font-size:19px;line-height:1.2}.como small{font-size:16px;color:#b4bac0}.como .toca{position:static;margin-left:auto;flex:none}.como:active{transform:scale(.985)}
 .ol{counter-reset:n;list-style:none;padding:0;display:grid;gap:14px;margin-top:16px}.ol li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;gap:12px;color:var(--t2)}.ol li::before{content:counter(n);width:34px;height:34px;border-radius:50%;background:var(--p);color:var(--pt);font-weight:800;display:grid;place-items:center}.ol b{color:#000}
-/* módulos do curso */
-.mods{margin-top:16px}.mods summary{justify-content:flex-start;padding:15px 0}.mods summary i{font-style:normal;font-weight:800;color:var(--pb);width:32px;flex:none}.mods summary::after{margin-left:auto}.mods details p{padding:0 40px 18px 48px}
 /* pedido guiado */
 .monta{display:grid;gap:34px;padding-bottom:30px}.monta fieldset{border:0;padding:0;min-width:0}.monta legend{padding:0;font-size:22px;font-weight:800;color:#000;letter-spacing:-.01em;margin-bottom:14px}
 .est{width:118px;border:0;background:none;padding:0;text-align:left;font-weight:600;font-size:16px;line-height:1.25}.est span{display:block;position:relative;height:190px;border-radius:18px;overflow:hidden;margin-bottom:9px;background:var(--aco)}.est img{width:100%;height:100%;object-fit:cover}.est .outro{display:grid;place-items:center}.est .outro svg{width:34px;height:34px}
@@ -243,19 +218,12 @@ body:not(.home) .quem{display:none}body:not(.home) .fim{padding-top:34px}body:no
 .previa .itens{flex:1;padding:14px;display:grid;gap:9px;align-content:start;overflow:hidden}.previa .itens div{display:flex;align-items:center;gap:10px;background:var(--aco);border-radius:12px;padding:12px;font-size:15px;font-weight:600;animation:brota .3s}.previa .itens div::before{content:"";width:22px;height:22px;border-radius:7px;background:var(--c);flex:none}
 .previa .vz{color:var(--t3);font-size:15px}.previa footer{background:var(--c);color:var(--ct);margin:12px;border-radius:12px;padding:12px;text-align:center;font-weight:700;font-size:15px}
 .err{color:#a3260b;font-weight:600;font-size:15.5px}input.ruim,textarea.ruim{border-color:#a3260b;box-shadow:0 0 0 1px #a3260b}
-.lado .pr small{white-space:nowrap}
 @media(min-width:860px){.monta{gap:40px}.est{width:150px}.est span{height:240px}.pag.mon .lado{display:grid;gap:18px}}
-/* carrinho e pagamento */
-.item img{width:58px;height:58px;border-radius:14px;object-fit:cover}.item>div:nth-child(2){flex:1;min-width:0}.item b{font-size:18px;color:#000}
-.dica{background:#fff1e8;border-radius:14px;padding:14px 16px;margin-top:14px;color:#451c06}.dica button{border:0;background:none;padding:10px 0 2px;font-weight:700;text-decoration:underline;text-underline-offset:4px;color:#000}
-.trilha{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;list-style:none;padding:0;margin-bottom:18px;text-align:left}.trilha li{border-top:5px solid #d5d9dd;padding-top:7px;font-size:15px;font-weight:600;color:var(--t3)}.trilha .foi{border-color:var(--p);color:#000}.trilha.pago .foi{border-color:var(--ok)}
-.barra button{animation:brota .3s cubic-bezier(.2,1.3,.4,1)}.bcar.pulou{animation:pulo .4s}@keyframes pulo{40%{transform:scale(1.18) rotate(-7deg)}}
-.atalhos{justify-content:center;margin-top:18px}
+@media(max-width:859px){.treino{scroll-margin-top:80px;gap:14px}.treino .tel{height:352px}.treino .tel .tcab{padding:14px 16px 10px}.treino .tel img{height:88px}.treino .tel .ok{width:60px;height:60px;margin:4px auto 0;flex:none}}
+@media(min-width:860px){.sim{padding:44px}.sim .meio{grid-template-columns:1.1fr 1fr;align-items:center;gap:44px!important}.treino{grid-template-columns:1fr 300px;align-items:center}.treino .tel{grid-column:2;grid-row:1}.treino .btns{max-width:420px}.treino .exp h3{font-size:36px}}
+.zapa{display:grid;gap:14px;justify-items:start;margin-top:26px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-/* outras ferramentas grátis e grupo */
-.linha .bol{width:64px;height:64px;border-radius:16px;background:var(--pl);color:var(--pb);display:grid;place-items:center;flex:none}.linha .bol svg{width:30px;height:30px}
-.grupo{background:var(--pl);border:3px solid var(--p);border-radius:28px;padding:24px 20px;margin-top:34px;display:grid;gap:16px}.grupo h2{font-size:clamp(24px,6.4vw,32px)}.grupo p{color:var(--t2);margin-top:8px}@media(min-width:860px){.grupo{grid-template-columns:1fr auto;align-items:center;padding:34px 40px}}
-</style></head><body>
+</style></head><body data-cor="" class="home">
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
 <symbol id="i-car" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></symbol>
@@ -280,64 +248,66 @@ body:not(.home) .quem{display:none}body:not(.home) .fim{padding-top:34px}body:no
 <symbol id="i-pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
 <symbol id="i-mira" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></symbol>
 <symbol id="i-volta" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+<symbol id="i-sacola" viewBox="0 0 24 24"><path d="M5 8h14l1 12H4zM9 11V7a3 3 0 0 1 6 0v4"/></symbol>
+<symbol id="i-copiar" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M15 5.500V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h.5"/></symbol>
+<symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></symbol>
+<symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3.500 22 20H2zM12 10v4M12 17h.01"/></symbol>
+<symbol id="i-estrela" viewBox="0 0 24 24"><path d="m12 3 2.800 5.800 6.200.9-4.500 4.400 1.100 6.300L12 17.400l-5.600 3 1.100-6.300L3 9.700l6.200-.9z"/></symbol>
 </defs></svg>
 
-<header><div class="wrap" style="position:relative">
-  <div class="lin1">
-    <a class="marca" href="#/"><img src="img/logo.jpg" alt=""><b class="larga">JC Labs Store</b></a>
-    <nav class="menu"><a href="#/apps">Apps grátis</a><a href="#/cursos">Cursos</a><a href="#/servicos">Pedir pronto</a><a href="#/ajuda">Ajuda</a>
-      <button class="bcar" id="abrirCar" aria-label="Abrir carrinho"><svg class="i"><use href="#i-car"/></svg><i id="nCar"></i></button></nav>
-  </div>
-  <div class="busca"><label class="campo" aria-label="Pesquisar"><svg class="i"><use href="#i-busca"/></svg><input id="q" type="search" placeholder="Pesquisar na loja" autocomplete="off"></label></div>
+<header class="cima"><div class="wrap">
+  <a class="marca" href="#/" aria-label="JC Labs, início"><img src="../loja/img/logo.jpg" alt="" width="40" height="40">JC Labs</a>
+  <nav class="menu" aria-label="Partes da loja"><a href="#/apps">Apps grátis</a><a href="#/cursos">Cursos</a><a href="#/servicos">Pedir pronto</a><a href="#/ajuda">Ajuda</a><a class="sacola" id="minhas" href="#/compras"><svg class="i"><use href="#i-sacola"/></svg>Compras</a></nav>
 </div></header>
 
-<main class="wrap" id="produtos">
-  <button class="btn sec cheio" id="minhas" style="display:none;margin:14px 0"><svg class="i"><use href="#i-ok"/></svg>Minhas compras</button>
-
-  <div class="pg" data-pg="busca"><div class="topo"><h1>Resultado</h1></div><div id="achados"></div><p class="vazio" id="vazio">Não achamos nada com esse nome. Tente um destes:</p><div class="ops atalhos" id="atalhos" style="display:none"><a class="op" href="#/apps">Apps grátis</a><a class="op" href="#/cursos">Cursos</a><a class="op" href="#/servicos">Vídeos e apps sob encomenda</a></div></div>
-
+<main class="wrap">
   <div class="pg" data-pg="inicio">
-    <div class="abre sangra"><div class="tx"><h1>O que você quer?</h1><p>Toque em uma das três opções.</p><button class="ouvir cor-apps" data-ouvir="inicio"></button>
-      <div class="escs">
-        <a class="esc cor-apps" href="#/apps"><span class="bola"><svg class="i"><use href="#i-down"/></svg></span><span><b>Deixar meu Free Fire mais leve</b><small>Baixe o app e instale no celular.</small><em>Grátis, não paga nada</em></span></a>
-        <a class="esc cor-cursos" href="#/cursos"><span class="bola"><svg class="i"><use href="#i-livro"/></svg></span><span><b>Aprender a criar vídeo e app</b><small>Curso pra quem nunca criou nada.</small><em id="eCurso"></em></span></a>
-        <a class="esc cor-servicos" href="#/servicos"><span class="bola"><svg class="i"><use href="#i-video"/></svg></span><span><b>Pedir um vídeo ou app pronto</b><small>Você conta a ideia e a gente faz.</small><em>A partir de R$ 3,00</em></span></a>
-      </div></div>
-      <div class="leque" aria-hidden="true"><img class="esq" src="img/pj2.jpg" alt=""><video class="cen" src="img/video.mp4" poster="img/video.jpg" muted loop playsinline preload="none"></video><img class="dir" src="img/rz1.jpg" alt=""></div></div>
-    <section class="bloco cor-apps" data-se="Apps grátis"><div class="tlin"><h2>Comece pelo grátis</h2></div><p class="sub">Esses dois apps são de graça. Não precisa de cadastro nem de cartão.</p><div class="duascol" id="hApps"></div><a class="mais" href="#/apps">Não sabe qual baixar? A gente te ajuda</a></section>
-    <section class="demo sangra cor-cursos" data-demo></section>
-    <section class="bloco cor-cursos"><div class="tlin"><h2>Quer aprender?</h2><a class="ver" href="#/cursos">Ver a diferença</a></div><div class="fila" id="hCursos"></div></section>
-    <section class="sim cor-cursos" data-compra></section>
+    <section class="oi sangra"><div id="meus"></div>
+      <div class="fala"><div class="txt"><h1><span>Oi! O que</span><span>você quer?</span></h1><button class="ouvir" data-ouvir="inicio"></button></div><img class="boneco" src="img/oi0.webp" data-anima="img/oi.webp" width="440" height="560" alt="Mascote da JC Labs acenando"></div>
+      <div class="portas">
+        <a class="porta g cor-apps" href="#/apps"><b>Deixar meu Free Fire mais leve</b><em>Grátis</em><img src="img/app.webp" width="560" height="542" alt=""></a>
+        <a class="porta cor-cursos" href="#/cursos"><img src="img/curso.webp" width="560" height="506" alt=""><b>Aprender a criar vídeo e app</b><em id="eCurso"></em></a>
+        <a class="porta cor-servicos" href="#/servicos"><img src="img/pedir.webp" width="560" height="506" alt=""><b>Pedir um vídeo ou app pronto</b><em>Desde R$&nbsp;3</em></a>
+      </div></section>
+    <section class="bloco cor-apps"><h2>Comece pelo grátis</h2><p class="sub">Baixe, instale e jogue. Sem cadastro e sem cartão.</p><div class="duascol" id="hApps"></div><p class="prova" id="prova" hidden></p><a class="mais" href="#/apps">Não sabe qual baixar? Veja aqui</a></section>
+    <section class="aulao sangra cor-cursos"><div class="duplo"><div class="txt"><h2>Crie com o celular que você já tem</h2><p>São aulas curtas, de 2 a 3 minutos. Você vê, copia o comando e faz junto.</p></div><div id="tvHome"></div><div class="bilhetes" id="hCursos"></div></div></section>
+    <section class="demo sangra cor-servicos" data-demo style="margin-top:0"></section>
+    <section class="bloco cor-pagar"><h2>Comprar é assim</h2><p class="sub">Os cursos você paga no Pix, em três passos.</p><ol class="tres">
+      <li><img src="img/pensa.webp" width="440" height="500" alt="" loading="lazy"><div><b>Escolha o curso</b><p>O preço aparece antes de tudo.</p></div></li>
+      <li><img src="img/espera0.webp" width="352" height="400" alt="" loading="lazy"><div><b>Pague no Pix</b><p>Copie o código e cole no app do banco.</p></div></li>
+      <li><img src="img/festa0.webp" width="460" height="460" alt="" loading="lazy"><div><b>Comece a assistir</b><p>O curso abre aqui mesmo quando o Pix é confirmado.</p></div></li></ol>
+      <p class="garante"><svg class="i"><use href="#i-escudo"/></svg><span><b>Deu algum problema?</b> Quem responde no WhatsApp é uma pessoa, e o seu pedido fica guardado.</span></p></section>
+    <section class="bloco" id="falas" hidden><h2>Quem usa, fala</h2><p class="sub">Mensagens que chegaram de dentro dos apps.</p><div class="falas"></div></section>
   </div>
 
-  <div class="pg" data-pg="apps"><div class="topo"><h1>Apps grátis</h1><p>Pode baixar, você não paga nada. Eles deixam o Free Fire mais leve no Android e não mexem no jogo.</p><button class="ouvir" data-ouvir="apps"></button></div><div style="display:grid;gap:22px" id="lApps"></div>
-    <section class="bloco" id="outros"><div class="tlin"><h2>Tem iPhone ou PC?</h2></div><p class="sub">Essas abrem direto no navegador. Não precisa instalar.</p><div><div class="linha"><a href="../iphone/"><span class="bol"><svg class="i"><use href="#i-app"/></svg></span><span><b>PRO JC iPhone</b><small>Sensibilidade, treino e testes pra quem joga no iPhone.</small><em class="gr">Grátis</em></span></a><a class="btn peq" href="../iphone/">Abrir</a></div><div class="linha"><a href="../pc/"><span class="bol"><svg class="i"><use href="#i-pc"/></svg></span><span><b>PRO JC PC</b><small>Ativa o PRO JC no Android pelo computador, com cabo USB.</small><em class="gr">Grátis</em></span></a><a class="btn peq" href="../pc/">Abrir</a></div><div class="linha"><a href="../sensi/"><span class="bol"><svg class="i"><use href="#i-mira"/></svg></span><span><b>Gerador de Sensi</b><small>Sugere a sensibilidade pro seu celular, iPhone ou Android.</small><em class="gr">Grátis</em></span></a><a class="btn peq" href="../sensi/">Abrir</a></div></div></section>
-    <div class="acha" id="acha"></div><section class="sim" data-efeito></section>
+  <div class="pg" data-pg="apps"><div class="topo sangra"><div class="dentro"><div><h1>Apps grátis</h1><p>Deixam o Free Fire mais leve no Android. Você não paga nada e eles não mexem no jogo.</p></div><img src="img/app.webp" width="560" height="542" alt=""></div><button class="ouvir" data-ouvir="apps"></button></div>
+    <div style="display:grid;gap:22px" id="lApps"></div><div class="acha" id="acha"></div><section class="sim" data-efeito></section>
+    <section class="bloco"><h2>Tem iPhone ou PC?</h2><p class="sub">Essas abrem direto no navegador. Não precisa instalar.</p><div><div class="linha"><a href="../iphone/"><span class="bol"><svg class="i"><use href="#i-app"/></svg></span><span><b>PRO JC iPhone</b><small>Sensibilidade, treino e testes pra quem joga no iPhone.</small></span></a><a class="btn peq" href="../iphone/">Abrir</a></div><div class="linha"><a href="../pc/"><span class="bol"><svg class="i"><use href="#i-pc"/></svg></span><span><b>PRO JC PC</b><small>Ativa o PRO JC no Android pelo computador, com cabo USB.</small></span></a><a class="btn peq" href="../pc/">Abrir</a></div><div class="linha"><a href="../sensi/"><span class="bol"><svg class="i"><use href="#i-mira"/></svg></span><span><b>Gerador de Sensi</b><small>Sugere a sensibilidade pro seu celular.</small></span></a><a class="btn peq" href="../sensi/">Abrir</a></div></div></section>
     <section class="grupo cor-zap"><div><h2>Entre no Grupo da Tropa</h2><p>No WhatsApp, você fica sabendo das atualizações e testa antes de todo mundo.</p></div><a class="btn" href="https://chat.whatsapp.com/DnLo1bsFLmRAzwjHVGXYdK" target="_blank" rel="noopener">Entrar no grupo<span class="bi"><svg class="i"><use href="#i-zap"/></svg></span></a></section></div>
 
-  <div class="pg" data-pg="cursos"><div class="topo"><h1>Cursos</h1><p>Aprenda a criar com inteligência artificial (IA): você escreve o que quer e ela ajuda a fazer o vídeo ou o app.</p><button class="ouvir" data-ouvir="cursos"></button></div><div class="par" id="lCursos"></div>
-    <section class="bloco" id="compara"><div class="tlin"><h2>Qual a diferença?</h2></div><table class="tab"></table></section><section class="sim" data-compra></section></div>
+  <div class="pg" data-pg="cursos"><div class="topo sangra"><div class="dentro"><div><h1>Cursos</h1><p>Aprenda a criar com inteligência artificial: você escreve o que quer e ela ajuda a fazer.</p></div><img src="img/curso.webp" width="560" height="506" alt=""></div><button class="ouvir" data-ouvir="cursos"></button></div><div class="par" id="lCursos"></div>
+    <section class="bloco" id="compara"><h2>Qual a diferença?</h2><table class="tab"></table></section><section class="sim" data-compra></section></div>
 
-  <div class="pg" data-pg="servicos"><div class="topo"><h1>A gente faz pra você</h1><p>Você conta a ideia, a gente combina o preço e só começa depois do seu ok.</p><button class="ouvir" data-ouvir="servicos"></button></div><div class="par" id="lServicos"></div><section class="sim" data-criaapp></section>
+  <div class="pg" data-pg="servicos"><div class="topo sangra"><div class="dentro"><div><h1><span>A gente</span><span>faz pra</span><span>você</span></h1><p>Você conta a ideia, a gente combina o preço e só começa depois do seu ok.</p></div><img src="img/pedir.webp" width="560" height="506" alt=""></div><button class="ouvir" data-ouvir="servicos"></button></div><div class="par" id="lServicos"></div><section class="sim" data-criaapp></section>
     <section class="preta sangra"><h2>Escolha um estilo de vídeo</h2><p class="sub">Toque pra assistir com som. Gostou? Dá pra pedir um igual ali mesmo.</p><div class="fila" data-galeria></div></section></div>
 
-  <div class="pg" data-pg="ajuda"><div class="topo"><h1>Ajuda</h1><p>Veja como comprar, passo a passo. Se travar, chame no WhatsApp.</p><button class="ouvir" data-ouvir="ajuda"></button></div>
+  <div class="pg" data-pg="ajuda"><div class="topo sangra"><div class="dentro"><div><h1>Ajuda</h1><p>Veja como comprar, passo a passo. Se travar, chame no WhatsApp.</p></div><img src="img/pensa.webp" width="440" height="500" alt="" style="margin-bottom:-34px;margin-top:-6px"></div><button class="ouvir" data-ouvir="ajuda"></button></div>
     <section class="sim" data-compra style="margin-top:0"></section>
     <div class="zapa"><p><b>Não entendeu alguma coisa?</b> Quem responde é uma pessoa.</p><a class="btn cor-zap" id="aZap" href="#">Pedir ajuda no WhatsApp<span class="bi"><svg class="i"><use href="#i-zap"/></svg></span></a></div>
     <section class="sec"><h2 style="margin-bottom:22px">Dúvidas</h2>
     <details><summary>O que é de graça e o que é pago?</summary><p>De graça: os apps PRO JC e PRO JC RAIZ. Pago: os cursos, os vídeos e os apps feitos pra você. O preço sempre aparece antes de você pagar.</p></details>
     <details><summary>O que é IA?</summary><p>É a inteligência artificial: um programa que cria texto, voz, imagem, vídeo e até app a partir do que você escreve.</p></details>
-    <details><summary>Nunca paguei com Pix. Como faz?</summary><p>Abra o app do seu banco, procure a palavra Pix e escolha pagar. Se não tiver conta em banco, peça ajuda pra alguém da sua família. Se você é menor de idade, compre junto com um adulto.</p></details>
+    <details><summary>Nunca paguei com Pix. Como faz?</summary><p>Abra o app do seu banco, procure a palavra Pix e escolha pagar com Pix copia e cola. Se não tiver conta em banco, peça ajuda pra alguém da sua família. Se você é menor de idade, compre junto com um adulto.</p></details>
+    <details><summary>Paguei e o curso não abriu. E agora?</summary><p>Volte pra loja e toque em Compras, no alto da tela. O seu pedido fica guardado ali. Se já passou de uns minutos, toque em Já paguei e mande o comprovante no WhatsApp.</p></details>
+    <details><summary>Troquei de celular. Perdi o meu curso?</summary><p>Não. Abra o link da compra que você guardou. Se não guardou, chame no WhatsApp com o comprovante do Pix que a gente te passa de novo.</p></details>
+    <details><summary>Preciso pagar alguma inteligência artificial pra fazer o curso?</summary><p>Não. Toda aula tem um caminho com ferramentas grátis.</p></details>
     <details><summary>Os apps podem dar banimento no jogo?</summary><p>Eles não mexem em nenhum arquivo do Free Fire. Só usam opções do próprio Android, como gráfico, taxa da tela e memória.</p></details>
     <details><summary>Qual app eu baixo?</summary><p>Comece pelo PRO JC. Se o gráfico de massinha não funcionar no seu celular, baixe o PRO JC RAIZ, feito pra celular mais simples.</p></details>
-    <details><summary>Como recebo o curso depois de pagar?</summary><p>Assim que o Pix for confirmado, você recebe o acesso pelo WhatsApp.</p></details>
-    <details><summary>Preciso pagar alguma inteligência artificial pra fazer o curso?</summary><p>Não. Todo método tem uma versão com ferramentas gratuitas.</p></details>
     <details><summary>Como funciona o app ou vídeo sob encomenda?</summary><p>Você conta a ideia, a gente combina preço e prazo antes de começar, mostra uma prévia e você pode pedir ajustes antes da entrega.</p></details>
-    <details><summary>Tive um problema, o que faço?</summary><p>Chame no WhatsApp. Todo atendimento é feito por uma pessoa da equipe.</p></details>
   </section>
-    <section class="sec"><h2>Fale com a gente</h2><p class="sub">Parceria, divulgação ou agendar um serviço. A resposta chega no seu WhatsApp.</p>
+    <section class="sec"><h2>Fale com a gente</h2><p class="sub">Parceria, divulgação ou agendar um serviço. A mensagem já vai pronta pro WhatsApp.</p>
     <form class="form" id="formP">
-      <div class="duas"><label>Seu nome<input id="pNome" required></label>
+      <div class="duas"><label>Seu nome<input id="pNome" autocomplete="name" required></label>
       <label>Assunto<select id="pTipo"><option>Parceria ou divulgação</option><option>Agendar um serviço (app ou vídeo)</option><option>Dúvida sobre um curso</option><option>Outro assunto</option></select></label></div>
       <div class="duas"><label>Instagram ou canal (opcional)<input id="pRede" placeholder="@seuperfil"></label>
       <label>Data que prefere (opcional)<input id="pData" type="date"></label></div>
@@ -347,129 +317,110 @@ body:not(.home) .quem{display:none}body:not(.home) .fim{padding-top:34px}body:no
 
   <div class="pg" data-pg="pedir" id="pgPedir"></div>
   <div class="pg" data-pg="produto" id="pgProduto"></div>
+  <div class="pg" data-pg="comprar" id="pgComprar"></div>
+  <div class="pg" data-pg="pedido" id="pgPedido"></div>
+  <div class="pg" data-pg="compras" id="pgCompras"></div>
 </main>
 
 <footer class="fim"><div class="wrap">
-  <div class="quem"><img class="selo" src="img/logo.jpg" alt="">
+  <div class="quem"><img class="selo" src="../loja/img/logo.jpg" alt="" width="84" height="84" loading="lazy">
   <h2>Quem faz é a JC Labs</h2>
-  <p>A gente cria apps pra quem joga no celular e ensina a criar vídeos, apps e jogos com inteligência artificial. Os apps são grátis e não mexem em nenhum arquivo do jogo. No WhatsApp, quem responde é uma pessoa.</p>
+  <p>A gente cria apps pra quem joga no celular e ensina a criar vídeos, apps e jogos com inteligência artificial. No WhatsApp, quem responde é uma pessoa.</p>
   <div class="links"><a class="btn cor-zap" id="lZap" href="#"><svg class="i"><use href="#i-zap"/></svg>WhatsApp</a><a class="btn sec" id="lIg" href="#"><svg class="i"><use href="#i-insta"/></svg>@tropajcff</a></div></div>
   <div class="cols">
-    <div><b>Pagamento</b>Pix, com confirmação pelo WhatsApp.</div>
+    <div><b>Pagamento</b>Pix, com o curso aberto aqui na loja.</div>
     <div><b>Aviso</b>Não somos afiliados à Garena nem ao Free Fire.</div>
     <div><a href="https://chat.whatsapp.com/DnLo1bsFLmRAzwjHVGXYdK" target="_blank" rel="noopener">Entrar no Grupo da Tropa no WhatsApp</a></div>
   </div>
 </div></footer>
 
-<nav class="pe-nav" aria-label="Páginas da loja"><a href="#/"><span><svg class="i"><use href="#i-casa"/></svg></span>Início</a><a class="cor-apps" href="#/apps"><span><svg class="i"><use href="#i-app"/></svg></span>Grátis</a><a class="cor-cursos" href="#/cursos"><span><svg class="i"><use href="#i-livro"/></svg></span>Cursos</a><a class="cor-servicos" href="#/servicos"><span><svg class="i"><use href="#i-video"/></svg></span>Pedir</a><a class="cor-ajuda" href="#/ajuda"><span><svg class="i"><use href="#i-ajuda"/></svg></span>Ajuda</a></nav>
-<div class="barra cor-cursos" id="barra"><button id="barraPed" style="display:none"></button><button id="barraBtn"><span id="barraN">Ver carrinho</span><span id="barraT">R$ 0,00</span></button></div>
+<nav class="pe-nav" aria-label="Partes da loja"><a href="#/"><span><svg class="i"><use href="#i-casa"/></svg></span>Início</a><a class="cor-apps" href="#/apps"><span><svg class="i"><use href="#i-app"/></svg></span>Grátis</a><a class="cor-cursos" href="#/cursos"><span><svg class="i"><use href="#i-livro"/></svg></span>Cursos</a><a class="cor-servicos" href="#/servicos"><span><svg class="i"><use href="#i-video"/></svg></span>Pedir</a><a class="cor-ajuda" href="#/ajuda"><span><svg class="i"><use href="#i-ajuda"/></svg></span>Ajuda</a></nav>
+<div class="barra" id="barra" hidden><button id="barraPed"></button></div>
 <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Ver em tela cheia"><div class="vtopo"><b id="vNome"></b><button id="vSom" aria-label="Ligar ou desligar o som"></button><button id="vX" aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div><button class="vlado a" aria-label="Anterior"><svg class="i"><use href="#i-volta"/></svg></button><button class="vlado d" aria-label="Próximo"><svg class="i"><use href="#i-volta"/></svg></button><div class="trilho" id="trilho"></div><div class="vpe"><div class="vbar" id="vBar"><i></i></div><div id="vCta"></div></div></div>
-<div class="fundo" id="fundo" role="dialog" aria-modal="true"><div class="folha cor-cursos" id="folha"></div></div>
 
-<script src="config.js?v=12222005"></script><script src="../config.js"></script><script src="qrcode.js"></script><script src="pix.js?v=2"></script>
+<script src="config.js?v=30"></script><script src="../config.js"></script><script src="qrcode.js"></script><script src="pix.js?v=30"></script>
 <script>
-const L = window.LOJA, $ = (s) => document.querySelector(s);
-// Com o Pix automático ligado, os textos explicam o jeito automático.
-const AUTO = L.PIX_AUTO;
-if (AUTO) {
-  const t = [
-    [
-        "Assim que o Pix for confirmado, você recebe o acesso pelo WhatsApp.",
-        "O acesso abre aqui na loja assim que o Pix for confirmado, normalmente em menos de 1 minuto. Se você fechou a página, é só voltar. Se algo der errado, mande o comprovante no WhatsApp."
-    ],
-    [
-        "Pix, com confirmação pelo WhatsApp.",
-        "Pix, com confirmação automática."
-    ]
-];
-  document.querySelectorAll("details p, footer div").forEach((e) => t.forEach(([a, b]) => { if (e.innerHTML.includes(a)) e.innerHTML = e.innerHTML.replace(a, b); }));
-}
-const R = (v) => "R$ " + v.toFixed(2).replace(".", ",");
+const L = window.LOJA, $ = (s) => document.querySelector(s), $$ = (s) => document.querySelectorAll(s);
+const R = (v) => "R$\u00a0" + v.toFixed(2).replace(".", ","), RC = (c) => R(c / 100);
 const ic = (n, c = "") => `<svg class="i" ${c}><use href="#i-${n}"/></svg>`;
 const zap = (t) => "https://wa.me/" + L.WHATSAPP + "?text=" + encodeURIComponent(t);
-const car = {}; let busca = "";
-try { Object.assign(car, JSON.parse(localStorage.getItem("car3") || "{}")); } catch (e) {}
-const salvar = () => { try { localStorage.setItem("car3", JSON.stringify(car)); } catch (e) {} };
-const prod = (id) => L.PRODUTOS.find((p) => p.id === id);
-Object.keys(car).forEach((id) => { const p = prod(id); if (!p || p.gratis || p.faixa) delete car[id]; else car[id] = 1; });
-const total = () => Object.entries(car).reduce((s, [id, q]) => s + ((prod(id) || {}).preco || 0) * q, 0);
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const guardado = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ""; localStorage.setItem(k, v); } catch (e) {} return ""; };   // tem navegador que bloqueia o armazenamento
+const prod = (id) => L.PRODUTOS.find((p) => p.id === id), doTipo = (t) => L.PRODUTOS.filter((p) => p.tipo === t);
 const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-$("#lZap").href = zap("Olá! Vim pela JC Labs Store.");
-$("#aZap").href = zap("Olá! Estou na loja e preciso de ajuda."); $("#lIg").href = "https://instagram.com/" + L.INSTAGRAM;
+$("#lZap").href = zap("Olá! Vim pela loja da JC Labs."); $("#aZap").href = zap("Olá! Estou na loja e preciso de ajuda."); $("#lIg").href = "https://instagram.com/" + L.INSTAGRAM;
 
-const precoHtml = (p) => p.gratis ? '<div class="pr">Grátis</div>' : `<div class="pr">${p.faixa || R(p.preco)}<small>${p.faixa ? "Combinado antes" : "No Pix"}</small></div>`;
 const bi = (t, n) => `<span>${t}</span><span class="bi${n === "down" ? " baixa" : ""}">${ic(n)}</span>`;
-const rotulo = (p) => car[p.id] ? bi("No carrinho", "ok") : bi("Comprar", "car");
-const botao = (p) => p.gratis ? `<a class="btn cheio" href="${p.link}">${bi("Baixar grátis", "down")}</a>` : p.pedir ? `<a class="btn" href="#/pedir/${p.pedir}">${bi("Pedir", "mao")}</a>` : `<button class="btn ${car[p.id] ? "no" : ""}" data-bt="${p.id}" onclick="add('${p.id}')">${rotulo(p)}</button>`;
-/** Capa de cada produto, sempre com material de verdade da JC Labs. */
-function capa(p) {
-  const sel = p.tag ? `<span class="sel">${p.tag}</span>` : "", c = p.capa || {};
-  if (c.tipo === "video") return `<div class="capa c-video">${sel}<video src="${c.src}" poster="${c.poster}" muted loop playsinline preload="none" aria-label="Exemplo de vídeo feito pela JC Labs"></video></div>`;
-  if (c.tipo === "chat") return `<div class="capa c-chat">${sel}<img src="${c.src}" alt="" loading="lazy"><div class="bal">${c.texto}</div></div>`;
-  return `<div class="capa c-${c.tipo}">${(c.imgs || []).map((i) => `<img src="${i}" alt="" loading="lazy">`).join("")}${sel}</div>`;
-}
+const precoHtml = (p) => `<div class="pr">${p.faixa || R(p.preco)}<small>${p.faixa ? "Combinado antes" : "No Pix, uma vez só"}</small></div>`;
+const botao = (p) => p.gratis ? `<a class="btn cheio" href="${p.link}">${bi("Baixar grátis", "down")}</a>` : p.pedir ? `<a class="btn" href="#/pedir/${p.pedir}">${bi("Pedir", "mao")}</a>` : `<a class="btn" data-comprar="${p.id}" href="#/comprar/${p.id}">${bi("Comprar", "sacola")}</a>`;
 const lista = (l) => `<ul class="lista">${l.map((i) => `<li>${ic("ok")}<span>${i}</span></li>`).join("")}</ul>`;
 const telas = (p) => p.prints ? `<div class="telas" tabindex="0" aria-label="Telas do ${p.nome}">${p.prints.map((s, i) => `<img src="${s}" onclick="verTelas('${p.id}',${i})" alt="Tela do ${p.nome}" loading="lazy" width="540" height="1161">`).join("")}</div>` : "";
 const versao = (p) => { const v = ((window.JC || {}).ATUALIZADO || {})[p.id]; return v ? { v: v.v, dia: new Date(v.em).toLocaleDateString("pt-BR") } : null; };
+/** Aula de verdade rodando sem som. Tocou, abre o trecho com som. */
+const tv = (p) => `<button class="tv" onclick="verAmostra('${p.id}')" aria-label="Assistir ${p.amostra.nome}, com som"><video src="${p.colagem}.mp4" poster="${p.colagem}.webp" muted loop playsinline preload="none"></video><span class="som"><i>${ic("play")}</i>${p.amostra.nome}</span></button>`;
 function cartaoApp(p, i) {
   const v = versao(p);
   return `<article class="palco ${i ? "" : "lar"}"><div class="info"><div class="tit"><img src="${p.icone}" alt=""><h2>${p.nome}</h2></div><p>${p.resumo}</p><ul class="selos"><li>${p.ficha.find((f) => f[0] === "Sistema")[1]}</li>${v ? `<li>Versão ${v.v}</li>` : ""}<li>Não mexe no jogo</li></ul>${botao(p)}<a class="mais" href="#/p/${p.id}">Ver o que ele faz</a></div>
     <button class="duo" onclick="verTelas('${p.id}',0)" aria-label="Ver as telas do ${p.nome}">${p.prints.slice(0, 2).map((s) => `<img src="${s}" alt="" loading="lazy" width="540" height="1161">`).join("")}<span class="lupa">${ic("zoom")}Ver telas</span></button></article>`;
 }
-function cartao(p) {
-  return `<article class="prod">${capa(p)}<h3>${p.nome}</h3><p>${p.resumo}</p>${p.tipo === "Cursos" ? lista(p.itens.slice(0, 4)) : ""}<a class="mais" href="#/p/${p.id}">${p.tipo === "Cursos" ? `Ver tudo que tem no ${p.nome}` : "Ver como funciona"}</a><div class="pe">${precoHtml(p)}${botao(p)}</div></article>`;
-}
-const linha = (p) => `<div class="linha cor-${VOLTA[p.tipo][0]}"><a href="#/p/${p.id}"><img src="${p.icone || p.mini}" alt=""><span><b>${p.nome}</b><small>${p.resumo}</small>${p.gratis ? '<em class="gr">Grátis</em>' : ""}</span></a>${p.gratis ? `<a class="btn peq" href="${p.link}" aria-label="Baixar ${p.nome}">Baixar</a>` : `<a class="btn peq" href="#/p/${p.id}" aria-label="Ver ${p.nome}">Ver</a>`}</div>`;
-const doTipo = (t) => L.PRODUTOS.filter((p) => p.tipo === t);
-/** Monta as páginas uma vez só. Mexer no carrinho não remonta nada, então os vídeos não reiniciam. */
+const capa = (p) => `<a class="capa${p.id === "curso_pro" ? " forte" : ""}" href="#/p/${p.id}" tabindex="-1" aria-hidden="true">${p.tag ? `<span class="sel">${p.tag}</span>` : ""}<img src="${p.mini}" alt="" width="900" height="720"${p.pedir ? ' style="width:74%"' : ""} loading="lazy"></a>`;
+const cartao = (p) => `<article class="prod">${capa(p)}<h2>${p.nome}</h2><p>${p.curto || p.resumo}</p><a class="mais" href="#/p/${p.id}">${p.tipo === "Cursos" ? "Ver as aulas" : "Ver como funciona"}</a><div class="pe">${precoHtml(p)}${botao(p)}</div></article>`;
+const linha = (p) => `<div class="linha cor-apps"><a href="#/p/${p.id}"><img src="${p.icone}" alt=""><span><b>${p.nome}</b><small>${p.resumo}</small></span></a><a class="btn peq" href="${p.link}" aria-label="Baixar ${p.nome} grátis">Baixar</a></div>`;
+/** Monta as páginas uma vez só, então os vídeos não reiniciam. */
 function montar() {
+  const cs = doTipo("Cursos"), a = prod("curso_simples"), b = prod("curso_pro");
   $("#hApps").innerHTML = doTipo("Apps grátis").map(linha).join("");
-  $("#hCursos").innerHTML = doTipo("Cursos").map((p) => `<a class="cc" href="#/p/${p.id}">${capa(p)}<h3>${p.nome}</h3><p>${p.resumo}</p><div class="pr">${R(p.preco)}</div></a>`).join("");
-  $("#lApps").innerHTML = doTipo("Apps grátis").map(cartaoApp).join("");
-  $("#lCursos").innerHTML = doTipo("Cursos").map(cartao).join("");
-  $("#lServicos").innerHTML = doTipo("Serviços").map(cartao).join("");
-  document.querySelectorAll("[data-galeria]").forEach((g) => g.innerHTML = L.VIDEOS.map((v, i) => `<figure><button onclick="verVideos(${i})" aria-label="Assistir com som: ${v.nome}"><video src="${v.src}.mp4" poster="${v.src}.jpg" muted loop playsinline preload="none"></video><span class="toca">${ic("play")}</span></button><figcaption>${v.nome}</figcaption></figure>`).join(""));
-  document.querySelectorAll("[data-demo]").forEach(demo); document.querySelectorAll("[data-compra]").forEach(demoCompra); document.querySelectorAll("[data-criaapp]").forEach(demoApp); document.querySelectorAll("[data-efeito]").forEach(demoEfeito); achar();
-  const mn = Math.min(...doTipo("Cursos").map((p) => p.preco)); $("#eCurso").textContent = "A partir de " + R(mn);
-  const a = prod("curso_simples"), b = prod("curso_pro"), sim = ic("ok") + '<span style="position:absolute;clip-path:inset(50%)">Sim</span>';
-  if (a && b) $("#compara table").innerHTML = `<thead><tr><th></th><th>Simples</th><th>Pro</th></tr></thead><tbody>${L.COMPARA.map(([t, x, y]) => `<tr><td>${t}</td>${[x, y].map((v) => `<td>${v ? sim : '<span class="nao">Não</span>'}</td>`).join("")}</tr>`).join("")}<tr><td><b>Preço no Pix</b></td><td><b>${R(a.preco)}</b></td><td><b>${R(b.preco)}</b></td></tr></tbody>`;
+  $("#hCursos").innerHTML = cs.map((p) => `<a class="bilhete" href="#/p/${p.id}"><img src="${p.mini}" alt="" width="900" height="720" loading="lazy"><span><b>${p.nome}<span class="pr">${R(p.preco)}</span></b><small>${p.tag}. ${p.curto}</small></span></a>`).join("");
+  $("#tvHome").innerHTML = b ? tv(b) : "";
+  $("#lApps").innerHTML = doTipo("Apps grátis").map(cartaoApp).join(""); $("#lCursos").innerHTML = cs.map(cartao).join(""); $("#lServicos").innerHTML = doTipo("Serviços").map(cartao).join("");
+  $$("[data-galeria]").forEach((g) => g.innerHTML = L.VIDEOS.map((v, i) => `<figure><button onclick="verVideos(${i})" aria-label="Assistir com som: ${v.nome}"><video src="${v.src}.mp4" poster="${v.src}.jpg" muted loop playsinline preload="none"></video><span class="toca">${ic("play")}</span></button><figcaption>${v.nome}</figcaption></figure>`).join(""));
+  $$("[data-demo]").forEach(demo); $$("[data-compra]").forEach(demoCompra); $$("[data-criaapp]").forEach(demoApp); $$("[data-efeito]").forEach(demoEfeito); achar();
+  $("#eCurso").innerHTML = "Desde " + R(Math.min(...cs.map((p) => p.preco)));
+  const sim = ic("ok") + '<span style="position:absolute;clip-path:inset(50%)">Sim</span>';
+  if (a && b) $("#compara table").innerHTML = `<thead><tr><th></th><th>Simples</th><th>Pro</th></tr></thead><tbody><tr><td>Quantidade de aulas</td><td><b>${L.AULAS.curso_simples.length}</b></td><td><b>${L.AULAS.curso_simples.length + L.AULAS.curso_pro.length}</b></td></tr>${L.COMPARA.map(([t, x, y]) => `<tr><td>${t}</td>${[x, y].map((v) => `<td>${v ? sim : '<span class="nao">Não</span>'}</td>`).join("")}</tr>`).join("")}<tr><td><b>Preço no Pix</b></td><td><b>${R(a.preco)}</b></td><td><b>${R(b.preco)}</b></td></tr></tbody>`;
   else $("#compara").style.display = "none";
 }
-const PAGS = { "": ["inicio", "JC Labs Store: apps grátis, cursos e serviços"], apps: ["apps", "Apps grátis"], cursos: ["cursos", "Cursos"], servicos: ["servicos", "Serviços"], ajuda: ["ajuda", "Ajuda"], "pedir/video": ["pedir", "Montar o seu vídeo"], "pedir/app": ["pedir", "Montar o seu app"] };
-const VOLTA = { "Apps grátis": ["apps", "Apps"], Cursos: ["cursos", "Cursos"], "Serviços": ["servicos", "Serviços"] };
-const rota = () => location.hash.replace(/^#\/?/, "");
+const PAGS = { "": ["inicio", "JC Labs: apps grátis, cursos e serviços"], apps: ["apps", "Apps grátis"], cursos: ["cursos", "Cursos"], servicos: ["servicos", "Pedir pronto"], ajuda: ["ajuda", "Ajuda"], compras: ["compras", "Suas compras"], "pedir/video": ["pedir", "Montar o seu vídeo"], "pedir/app": ["pedir", "Montar o seu app"] };
+const VOLTA = { "Apps grátis": ["apps", "Apps"], Cursos: ["cursos", "Cursos"], "Serviços": ["servicos", "Pedir pronto"] };
+const CORTOPO = { "": "#bfe3ff", apps: "#ff6a1f", cursos: "#2f4bff", servicos: "#e0256b", ajuda: "#7430e8", pagar: "#ffffff" };
+const rota = () => location.hash.replace(/^#\/?/, "").replace(/\/$/, "");
 let atual = null, clicou = false; const altura = {};
 history.scrollRestoration = "manual";
 /** Mostra a página do endereço. Link novo começa do topo; botão voltar do celular devolve pra onde a pessoa estava. */
 function ir() {
-  const h = rota(), novo = h !== atual, q = norm(busca.trim()), p = h.startsWith("p/") && prod(h.slice(2));
-  if (p && novo) paginaProduto(p);
-  if (novo && h.startsWith("pedir/") && PAGS[h]) paginaPedir(h.slice(6));
-  if (p && novo) document.querySelectorAll("#pgProduto [data-efeito]").forEach(demoEfeito);
+  const h = rota(), novo = h !== atual; let pg, tit, aba = h, p = null;
+  if (h.startsWith("p/") && (p = prod(h.slice(2)))) { pg = "produto"; tit = p.nome; aba = VOLTA[p.tipo][0]; if (novo) paginaProduto(p); }
+  else if (h.startsWith("comprar/") && (p = prod(h.slice(8))) && p.preco) { pg = "comprar"; tit = "Comprar o " + p.nome; aba = "pagar"; if (novo) paginaComprar(p.id); }
+  else if (/^pedido\/[A-Za-z0-9]{24}$/.test(h)) { pg = "pedido"; tit = "Pagamento"; aba = "pagar"; if (novo) abrirPedido(h.slice(7)); }
+  else { [pg, tit] = PAGS[h] || PAGS[""]; if (!PAGS[h]) aba = ""; if (pg === "pedir") { aba = "servicos"; if (novo) paginaPedir(h.slice(6)); } if (pg === "compras") { aba = "pagar"; paginaCompras(); } }
   if (novo) calar();
-  const [pg, tit] = p ? ["produto", p.nome] : PAGS[h] || PAGS[""];
-  if (q) {
-    const l = L.PRODUTOS.filter((x) => norm([x.nome, x.resumo, x.desc, x.tipo, ...(x.itens || [])].join(" ")).includes(q));
-    $("#achados").innerHTML = l.map(linha).join(""); $("#vazio").style.display = l.length ? "none" : "block"; $("#atalhos").style.display = l.length ? "none" : "";
-  }
-  document.querySelectorAll(".pg").forEach((e) => e.classList.toggle("on", e.dataset.pg === (q ? "busca" : pg)));
-  document.body.classList.toggle("noprod", !q && (pg === "produto" || pg === "pedir")); document.body.classList.toggle("home", !q && pg === "inicio"); document.body.dataset.pg = q ? "busca" : pg;
-  const aba = p ? VOLTA[p.tipo][0] : pg === "pedir" ? "servicos" : pg === "inicio" ? "" : h;
-  document.querySelectorAll(".pe-nav a, .menu a").forEach((a) => a.getAttribute("href") === "#/" + aba && !q ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  document.body.dataset.cor = aba;
-  document.title = pg === "inicio" ? tit : tit + " | JC Labs Store";
+  $$(".pg").forEach((e) => e.classList.toggle("on", e.dataset.pg === pg));
+  const c = document.body; c.dataset.cor = aba; c.dataset.pg = pg; c.classList.toggle("noprod", ["produto", "pedir", "comprar", "pedido"].includes(pg)); c.classList.toggle("home", pg === "inicio");
+  $('meta[name="theme-color"]').content = CORTOPO[aba] || "#ffffff";
+  $$(".pe-nav a, .menu a").forEach((a) => a.getAttribute("href") === "#/" + (pg === "compras" ? "compras" : aba) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  TITULO = pg === "inicio" ? tit : tit + " | JC Labs"; document.title = TITULO;
   if (novo) { atual = h; scrollTo(0, clicou ? 0 : altura[h] || 0); }
-  clicou = false; ligarVideos(); desenhar();
+  clicou = false; ligarVideos(); barraPed();
 }
+let TITULO = "";
 function paginaProduto(p) {
-  const [v, nome] = VOLTA[p.tipo], vs = p.gratis && versao(p), ficha = p.ficha ? `<div class="ficha">${[...p.ficha, ...(vs ? [["Versão", vs.v], ["Atualizado em", vs.dia]] : [])].map(([a, b]) => `<div><span>${a}</span><b>${a === "Acesso" && AUTO ? "Abre na loja depois do Pix" : b}</b></div>`).join("")}</div>` : "";
-  $("#pgProduto").innerHTML = `<a class="volta" href="#/${v}">${ic("volta")}${nome}</a><article class="pag"><div>
-    ${p.icone ? `<div class="cabp"><img src="${p.icone}" alt=""><div><h1>${p.nome}</h1></div></div><p class="res">${p.resumo}</p>${telas(p)}` : `${capa(p)}<h1>${p.nome}</h1><p class="res">${p.resumo}</p>`}
-    <p class="txt">${p.desc}${p.pra ? " " + p.pra : ""}</p>
-    ${p.modulos ? `<h2>O que tem dentro</h2><div class="mods">${p.modulos.map(([a, b], i) => `<details${i ? "" : " open"}><summary><i>${i + 1}</i>${a}</summary><p>${b}</p></details>`).join("")}</div>` : `<h2>${p.gratis ? "O que o app faz" : "Como funciona"}</h2>${lista(p.itens || [])}`}
-    ${p.como ? instalar(p) : ""}${p.id === "projc" ? '<section class="sim" data-efeito></section>' : ""}
-    <div class="cel"><h2>Detalhes</h2>${ficha}</div></div>
-    <aside class="lado">${p.gratis ? `<div class="pr gratis">Grátis</div><a class="btn cheio" href="${p.link}">${bi("Baixar grátis", "down")}</a>` : p.pedir ? precoHtml(p) + botao(p) : `${precoHtml(p)}<button class="btn" data-bt="${p.id}" onclick="add('${p.id}');verCar()"></button>`}${ficha}</aside></article>`;
+  const [v, nome] = VOLTA[p.tipo], vs = p.gratis && versao(p), ficha = `<div class="ficha">${[...p.ficha, ...(vs ? [["Versão", vs.v], ["Atualizado em", vs.dia]] : [])].map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join("")}</div>`;
+  const volta = `<a class="volta" href="#/${v}">${ic("volta")}${nome}</a>`, lado = `<aside class="lado">${p.gratis ? `<div class="pr gratis">Grátis</div>${botao(p)}` : precoHtml(p) + botao(p)}${ficha}${p.preco ? `<p class="garante">${ic("escudo")}<span>O curso abre aqui na loja quando o Pix é confirmado.</span></p>` : ""}</aside>`;
+  $("#pgProduto").innerHTML = p.tipo === "Cursos" ? paginaCurso(p, volta, lado) : `${p.pedir ? "" : volta}${p.pedir ? `<div class="topo sangra" style="padding-bottom:0;margin-bottom:26px">${volta}<img src="${p.mini}" alt="" width="560" height="542" style="width:min(70vw,340px);height:auto;margin:0 auto 18px"></div>` : ""}<article class="pag"><div>
+    ${p.icone ? `<div class="cabp"><img src="${p.icone}" alt=""><h1>${p.nome}</h1></div><p class="res">${p.resumo}</p>${telas(p)}` : `<h1>${p.nome}</h1><p class="res">${p.resumo}</p>`}
+    <p class="txt">${p.desc}</p><h2>${p.gratis ? "O que o app faz" : "Como funciona"}</h2>${lista(p.itens || [])}
+    ${p.como ? instalar(p) : ""}${p.id === "projc" ? '<section class="sim" data-efeito></section>' : ""}<div class="cel"><h2>Detalhes</h2>${ficha}</div></div>${lado}</article>`;
+  $$("#pgProduto [data-efeito]").forEach(demoEfeito);
+}
+function paginaCurso(p, volta, lado) {
+  const pro = p.id === "curso_pro", aulas = (l) => `<ol class="aulas">${l.map(([n, t, d, f]) => `<li><span class="f"><img src="${f}" alt="" width="360" height="450" loading="lazy"><span>${t}</span></span><span><b>${n}</b><p>${d}</p></span></li>`).join("")}</ol>`, outro = prod(pro ? "curso_simples" : "curso_pro");
+  return `<section class="cur sangra">${volta}<div class="duplo">${tv(p)}<div><h1>${p.nome}</h1><p class="res">${p.resumo}</p><ul class="chips"><li>${p.tag}</li><li>Assiste no celular</li><li>Comandos prontos</li></ul><a class="btn branco pc" href="#/comprar/${p.id}">${bi("Comprar por " + R(p.preco), "sacola")}</a></div></div></section>
+  <article class="pag"><div><h2 style="margin-top:34px">${pro ? "As 11 aulas do Pro" : "As 5 aulas"}</h2>${aulas(L.AULAS[p.id])}
+    ${pro ? `<div class="junto"><img src="${outro.mini}" alt="" width="900" height="720" loading="lazy"><div><b>E mais as 5 aulas do Simples</b><p>Do primeiro pedido até entregar pra um cliente. Já estão incluídas no preço.</p></div></div>` : ""}
+    <h2>O que você recebe</h2>${lista(p.itens)}
+    <h2>Saiba antes de comprar</h2><ul class="saiba">${p.avisos.map((x) => `<li>${x}</li>`).join("")}</ul>
+    ${pro ? "" : `<a class="junto cor-cursos" href="#/p/curso_pro"><img src="${outro.mini}" alt="" width="900" height="720" loading="lazy" style="background:var(--p);border-radius:18px"><div><b>Quer ir mais longe?</b><p>O Pro tem 16 aulas e já vem com o Simples, por ${R(outro.preco)}. <u>Ver o Pro</u></p></div></a>`}
+    <h2>Dúvidas</h2><div style="margin-top:14px"><details><summary>Como eu recebo o curso?</summary><p>Você paga no Pix e as aulas abrem aqui mesmo na loja. Depois, é só tocar em Compras pra assistir de novo.</p></details><details><summary>Nunca mexi com isso. Vou conseguir?</summary><p>${pro ? "Comece pelas 5 aulas do Simples, que já vêm junto. Elas explicam tudo do zero." : "Foi feito pra quem está começando. As aulas mostram onde tocar e o que copiar."} Se travar, chame no WhatsApp.</p></details><details><summary>Preciso de computador?</summary><p>${pro ? "Dá pra ver e fazer quase tudo no celular. As partes que ficam mais fáceis no computador são avisadas na aula." : "Não. Todas as aulas são feitas no celular."}</p></details></div></div>${lado}</article>`;
 }
 /** Passo a passo de instalação, com o vídeo que ensina a conectar. */
 function instalar(p) {
@@ -491,7 +442,7 @@ function achar() {
 // ---------- do pedido ao vídeo ----------
 function demo(el) {
   el.innerHTML = `<h2>É assim que se cria um vídeo com IA</h2><p class="sub">Escolha um pedido, toque em criar e veja o que saiu.</p><div class="dgrade"><div class="papel"><div class="ops">${L.DEMO.map((d, i) => `<button class="op" data-d="${i}">${d.nome}</button>`).join("")}</div><p class="pedido"></p><ol class="etapas"><li>Roteiro</li><li>Voz</li><li>Animação</li><li>Legenda</li></ol><button class="btn cheio" data-criar>${bi("Criar o vídeo", "play")}</button></div>
-    <div class="aparelho falta"><video playsinline preload="none" loop></video><button class="ctl">O vídeo aparece aqui</button></div></div><p class="obs" style="margin-top:18px">Demonstração: esses vídeos já estão prontos. Fazer um de verdade leva mais tempo, e o curso mostra cada etapa.</p><a class="mais" href="#/p/curso_simples">Conhecer o Curso Simples</a>`;
+    <div class="aparelho falta"><video playsinline preload="none" loop></video><button class="ctl">O vídeo aparece aqui</button></div></div><p class="obs" style="margin-top:18px">Demonstração: esses vídeos já estão prontos. Fazer um de verdade leva mais tempo, e o curso mostra cada etapa.</p><div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;align-items:center"><a class="btn branco" href="#/pedir/video">${bi("Quero um vídeo assim", "mao")}</a><a class="mais" href="#/cursos">Quero aprender a fazer</a></div>`;
   const q = (s) => el.querySelector(s), li = [...el.querySelectorAll(".etapas li")], v = q("video"), ap = q(".aparelho"), bt = q("[data-criar]"); let vez = 0, sel = 0;
   const pausa = (ms) => new Promise((f) => setTimeout(f, ms));
   const escolhe = async (i, digita) => {
@@ -505,7 +456,7 @@ function demo(el) {
     const eu = ++vez; q(".pedido").textContent = L.DEMO[sel].texto; q(".pedido").classList.remove("cur"); bt.disabled = true; bt.classList.add("espera"); bt.textContent = "Criando"; ap.classList.add("falta"); li.forEach((x) => x.className = "");
     v.muted = false; v.load();
     for (const x of li) { x.className = "vai"; await pausa(650); if (eu !== vez) return; x.className = "foi"; }
-    bt.disabled = false; bt.classList.remove("espera"); bt.innerHTML = bi("Ver de novo", "play"); ap.classList.remove("falta"); v.currentTime = 0;
+    bt.disabled = false; bt.classList.remove("espera"); bt.innerHTML = bi("Ver de novo", "play"); ap.classList.remove("falta"); ap.classList.add("ja"); v.currentTime = 0;
     v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); if (innerWidth < 860) ap.scrollIntoView({ behavior: "smooth", block: "center" });
   };
   q(".ctl").onclick = () => ap.classList.contains("falta") ? bt.click() : v.paused ? v.play() : v.pause();
@@ -517,7 +468,7 @@ const fala = new Audio(); fala.preload = "none"; let falando = "";
 const pintaOuvir = () => document.querySelectorAll("[data-ouvir]").forEach((b) => { const on = b.dataset.ouvir === falando; b.classList.toggle("on", on); b.innerHTML = `<i>${ic(on ? "som" : "play")}</i>${on ? "Parar" : "Ouvir a explicação"}`; });
 function calar() { fala.pause(); falando = ""; pintaOuvir(); }
 fala.onended = calar;
-document.addEventListener("click", (e) => { const b = e.target.closest("[data-ouvir]"); if (!b) return; const k = b.dataset.ouvir; if (falando === k) return calar(); falando = k; fala.src = `audio/${k}.mp3`; fala.play().catch(() => { if (falando === k) calar(); }); pintaOuvir(); });
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-ouvir]"); if (!b) return; const k = b.dataset.ouvir; if (falando === k) return calar(); falando = k; fala.src = `${k === "pagar" ? "" : "../loja/"}audio/${k}.mp3`; fala.play().catch(() => { if (falando === k) calar(); }); pintaOuvir(); });
 // ---------- o que o PRO JC muda ----------
 const CENA = `<svg viewBox="0 0 480 240" aria-hidden="true"><defs><pattern id="tij" width="22" height="14" patternUnits="userSpaceOnUse"><path d="M0 0h22M0 7h22M5 0v7M16 7v7" stroke="#7d3524" stroke-width="1.600"/></pattern><pattern id="gra" width="13" height="11" patternUnits="userSpaceOnUse"><path d="m2 9 2-6 2 6m3 1 1.500-5 1.500 5" stroke="#2f7a35" stroke-width="1.400" fill="none"/></pattern><pattern id="tab" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 6h12M4 0v6M9 6v6" stroke="#8a5a22" stroke-width="1.300"/></pattern></defs>
 <path fill="#8fd0f5" d="M0 0h480v240H0z"/><g class="det" fill="#fff"><ellipse cx="92" cy="74" rx="36" ry="11"/><ellipse cx="116" cy="66" rx="24" ry="12"/><ellipse cx="300" cy="82" rx="30" ry="9"/><ellipse cx="320" cy="76" rx="20" ry="10"/></g><path fill="#7fb7a0" d="m0 150 80-46 70 34 90-52 100 58 60-30 80 40v90H0z"/><path class="det" d="m80 104 22 22-18 20m156-60 30 30-22 24" stroke="#5e9480" stroke-width="3" fill="none"/>
@@ -548,33 +499,12 @@ function demoApp(el) {
   };
   el.querySelectorAll("[data-a]").forEach((b) => b.onclick = () => poe(+b.dataset.a));
   bt.onclick = async () => {
-    poe(sel); const eu = vez; bt.disabled = true; bt.classList.add("espera"); bt.textContent = "Criando"; if (innerWidth < 860) t.scrollIntoView({ behavior: "smooth", block: "center" });
-    for (let i = 0; i < 4; i++) { li[i].className = "vai"; if (i === 1) t.className = "tel risco"; if (i === 2) t.className = "tel"; await pausa(1000); if (eu !== vez) return; li[i].className = "foi"; }
+    poe(sel); const eu = vez; bt.disabled = true; bt.classList.add("espera"); bt.textContent = "Criando";
+    for (let i = 0; i < 4; i++) { li[i].className = "vai"; if (i === 1) { t.className = "tel risco"; if (innerWidth < 860) t.scrollIntoView({ behavior: "smooth", block: "center" }); } if (i === 2) t.className = "tel"; await pausa(1000); if (eu !== vez) return; li[i].className = "foi"; }
     bt.disabled = false; bt.classList.remove("espera"); bt.innerHTML = bi("Criar de novo", "play"); qr.style.display = "";
   };
   qr.onclick = () => { const d = L.DEMO_APP[sel]; Object.assign(ped, { cor: d.cor, partes: d.partes, ideia: ped.ideia || d.texto }); };
   poe(0);
-}
-// ---------- treino da compra ----------
-function demoCompra(el) {
-  const c = doTipo("Cursos")[0]; if (!c) return el.remove();
-  const P = [
-    ["Escolha e toque em comprar", "Leia o que o curso ensina e veja o preço. Gostou? Toque no botão Comprar.", `<div class="tcab">${c.nome}</div><div class="tm"><img src="${c.mini}" alt=""><b style="font-size:20px">${R(c.preco)}</b><span>${c.resumo}</span><button class="tb pulsa">Comprar</button></div>`],
-    AUTO ? ["Coloque o seu nome", "Escreva nome e sobrenome de quem vai pagar, igual ao que está no banco.", `<div class="tcab">Seu carrinho</div><div class="tm"><div style="display:flex;justify-content:space-between"><b>${c.nome}</b><b>${R(c.preco)}</b></div><span>Nome de quem vai pagar</span><div class="cx">Maria Silva</div><button class="tb pulsa">Pagar com Pix</button></div>`]
-      : ["Coloque o seu nome", "Escreva o seu nome e toque em enviar. O WhatsApp abre com o pedido já escrito.", `<div class="tcab">Seu carrinho</div><div class="tm"><div style="display:flex;justify-content:space-between"><b>${c.nome}</b><b>${R(c.preco)}</b></div><span>Seu nome</span><div class="cx">Maria</div><button class="tb pulsa" style="--b:#25d366;--bt:#000">Enviar pelo WhatsApp</button></div>`],
-    AUTO ? ["Pague no Pix", "Copie o código, abra o app do seu banco, entre em Pix e cole. Pague o valor exato que aparecer.", `<div class="tcab">Pagamento</div><div class="tm" style="text-align:center"><span>Pague exatamente</span><b style="font-size:27px">${R(c.preco - .12)}</b><div class="cx" style="word-break:break-all;font-size:14px">Aqui fica o código do Pix</div><button class="tb pulsa">Copiar código Pix</button></div>`]
-      : ["Pague no Pix", "A loja mostra a chave Pix. Copie, abra o app do seu banco, entre em Pix e pague. Depois mande o comprovante na conversa.", `<div class="tcab" style="background:#0b6b57">JC Labs</div><div class="tm"><div class="fal eu">Olá! Quero o ${c.nome}. Meu nome é Maria.</div><div class="fal">Oi, Maria! Pode pagar no Pix e mandar o comprovante aqui.</div><button class="tb pulsa" style="--b:#25d366;--bt:#000">Mandar o comprovante</button></div>`],
-    AUTO ? ["Pronto, é seu", "O pagamento cai e o botão do curso aparece na loja. É só tocar e começar.", `<div class="tcab">Pagamento confirmado</div><div class="tm" style="text-align:center"><div class="ok">${ic("ok")}</div><b style="font-size:19px">Deu certo!</b><span>O curso já é seu.</span><button class="tb" style="--b:#0f7a3d">Acessar ${c.nome}</button></div>`]
-      : ["Pronto, é seu", "A gente confere o pagamento e manda o acesso do curso na mesma conversa.", `<div class="tcab" style="background:#0b6b57">JC Labs</div><div class="tm"><div class="fal eu">Já paguei! Aqui está o comprovante.</div><div class="fal"><b>Pagamento confirmado.</b><br>Este é o seu acesso ao ${c.nome}. Bom curso!</div><div class="ok">${ic("ok")}</div></div>`]];
-  el.innerHTML = `<div><h2>Aprenda a comprar</h2><p class="sub">Isto é só um treino. Aqui você não paga nada.</p></div><div class="pts">${P.map(() => "<i></i>").join("")}</div><div class="treino"><div class="tel"></div><div class="exp" aria-live="polite"></div></div>`;
-  const t = el.querySelector(".tel"), x = el.querySelector(".exp"), pt = el.querySelectorAll(".pts i");
-  const vai = (i, tocou) => {
-    const [a, b, h] = P[i]; pt.forEach((e, k) => e.classList.toggle("foi", k <= i)); t.className = "tel" + (/#0b6b57/.test(h) ? " zp" : ""); t.innerHTML = h;
-    x.innerHTML = `<span class="conta">Passo ${i + 1} de 4</span><h3>${a}</h3><p>${b}</p><div class="btns">${i ? `<button class="btn sec" data-v>Voltar</button>` : ""}${i < 3 ? `<button class="btn" data-p>Próximo</button>` : rota() === "cursos" ? `<button class="btn" data-r>Treinar de novo</button>` : `<a class="btn" href="#/cursos">Ver os cursos</a>`}</div>`;
-    const lig = (s, k) => { const e = el.querySelector(s); if (e) e.onclick = () => vai(k, true); }; lig("[data-v]", i - 1); lig("[data-p]", i + 1); lig("[data-r]", 0); if (i < 3) lig(".tb", i + 1);
-    if (tocou && innerWidth < 860) el.querySelector(".treino").scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-  vai(0);
 }
 // ---------- tela cheia: vídeos com som e telas dos apps ----------
 let slides = [], ativo = -1, comSom = true;
@@ -594,7 +524,7 @@ function mostra(i) {
   v.onclick = () => v.paused ? v.play() : v.pause(); v.play().catch(() => { if (ativo !== i || !visorAberto()) return; v.muted = true; pintaSom(true); v.play().catch(() => {}); }); pintaSom(v.muted);
 }
 const pintaSom = (m) => { $("#vSom").innerHTML = ic(m ? "mudo" : "som"); };
-function fecharVisor(ficou) { $("#visor").classList.remove("on"); solta(ficou === true); $("#trilho").innerHTML = ""; document.body.style.overflow = $("#fundo").classList.contains("on") ? "hidden" : ""; document.querySelectorAll("main video[muted]").forEach((v) => { if (olho) { olho.unobserve(v); olho.observe(v); } }); }
+function fecharVisor(ficou) { $("#visor").classList.remove("on"); solta(ficou === true); $("#trilho").innerHTML = ""; document.body.style.overflow = ""; document.querySelectorAll("main video[muted]").forEach((v) => { if (olho) { olho.unobserve(v); olho.observe(v); } }); }
 const passa = (d) => $("#trilho").scrollTo({ left: (ativo + d + slides.length) % slides.length * $("#trilho").clientWidth, behavior: "smooth" });
 $("#trilho").onscroll = () => { const t = $("#trilho"), x = t.scrollLeft / t.clientWidth; if (Math.abs(x - Math.round(x)) < .12) mostra(Math.round(x)); };
 $("#vX").onclick = () => fecharVisor(); document.querySelector(".vlado.a").onclick = () => passa(-1); document.querySelector(".vlado.d").onclick = () => passa(1);
@@ -607,11 +537,10 @@ const ped = { estilo: null, tam: 0, ideia: "", nome: "", app: "", cor: 0, partes
 const TAM = [["Até 30 segundos", "Um estilo, voz e texto", 3], ["Até 1 minuto", "Várias cenas ou anúncio", 5]], PORTE = [["App simples", "Poucas telas, uma função", "R$ 15"], ["App completo", "Várias telas e visual caprichado", "Até R$ 50"]];
 const CORES = [["Laranja", "#ff6a1f", "#000"], ["Vermelho", "#d3202f", "#fff"], ["Azul", "#1457d9", "#fff"], ["Verde", "#0f7a3d", "#fff"], ["Roxo", "#6a2bc9", "#fff"], ["Rosa", "#d92b7f", "#fff"], ["Preto", "#000", "#fff"]];
 const PARTES = ["Lista de produtos", "Agenda", "Fotos", "Cadastro", "Botão do WhatsApp", "Avisos", "Vídeos"];
-const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 let tipoPed = "";
 function paginaPedir(t) {
   tipoPed = t; const vid = t === "video", op = (k, i, x) => `<button type="button" class="op" data-k="${k}" data-v="${i}">${x[0]}<small>${x[1]}</small></button>`;
-  $("#pgPedir").innerHTML = `<a class="volta" href="#/servicos">${ic("volta")}Serviços</a><article class="pag mon"><form class="monta" id="fPed" novalidate><div><h1>${vid ? "Monte o seu vídeo" : "Monte o seu app"}</h1><p class="res">Você marca o que quer e o pedido vai pronto pro WhatsApp. Só paga depois de combinar.</p></div>
+  $("#pgPedir").innerHTML = `<a class="volta" href="#/servicos">${ic("volta")}Pedir pronto</a><article class="pag mon"><form class="monta" id="fPed" novalidate><div><h1>${vid ? "Monte o seu vídeo" : "Monte o seu app"}</h1><p class="res">Você marca o que quer e o pedido vai pronto pro WhatsApp. Só paga depois de combinar.</p></div>
     ${vid ? `<fieldset><legend>Escolha um estilo</legend><div class="fila">${L.VIDEOS.map((v, i) => `<button type="button" class="est" data-k="estilo" data-v="${i}"><span><img src="${v.src}.jpg" alt=""></span>${v.nome}</button>`).join("")}<button type="button" class="est" data-k="estilo" data-v="99"><span class="outro">${ic("mao")}</span>Outro, vou mandar um exemplo</button></div></fieldset>
     <fieldset><legend>Qual o tamanho?</legend><div class="ops">${TAM.map((x, i) => op("tam", i, x)).join("")}</div></fieldset>`
     : `<fieldset><legend>Qual o tamanho?</legend><div class="ops">${PORTE.map((x, i) => op("porte", i, x)).join("")}</div></fieldset>
@@ -649,210 +578,214 @@ function mandaPed() {
     : [`Tamanho: ${PORTE[ped.porte][0]} (${PORTE[ped.porte][2]})`, `Nome do app: ${ped.app.trim() || "ainda não tenho"}`, `Cor: ${CORES[ped.cor][0]}`, `Precisa ter: ${ped.partes.map((i) => PARTES[i]).join(", ") || "a combinar"}`];
   window.open(zap(`Olá! Quero pedir um ${vid ? "vídeo" : "app"} na ${L.NOME}.\n\nNome: ${ped.nome.trim()}\n${l.join("\n")}\n\nMinha ideia: ${ped.ideia.trim()}`), "_blank");
 }
-function desenhar() {
-  document.querySelectorAll("[data-bt]").forEach((b) => { const p = prod(b.dataset.bt); b.innerHTML = rotulo(p); b.classList.toggle("no", !!car[p.id]); });
-  const n = Object.keys(car).length;
-  $("#nCar").textContent = n || ""; $("#barraBtn").style.display = n ? "" : "none"; $("#barra").style.display = n || $("#barraPed").style.display !== "none" ? "block" : "none";
-  $("#barraN").textContent = n > 1 ? `Ver carrinho (${n})` : "Ver carrinho"; $("#barraT").textContent = total() ? R(total()) : "";
+// ---------- treino da compra ----------
+function demoCompra(el) {
+  const c = doTipo("Cursos")[0]; if (!c) return el.remove();
+  const P = [
+    ["Escolha e toque em comprar", "Leia o que o curso ensina e veja o preço. Gostou? Toque no botão Comprar.", `<div class="tcab">${c.nome}</div><div class="tm"><img src="${c.mini}" alt="" style="background:#dfe5ff;object-fit:contain"><b style="font-size:20px">${R(c.preco)}</b><span>${c.curto}</span><button class="tb pulsa">Comprar</button></div>`],
+    ["Coloque o nome", "Escreva o nome e o sobrenome de quem vai pagar, igual ao que está no banco.", `<div class="tcab">Comprar</div><div class="tm"><div style="display:flex;justify-content:space-between"><b>${c.nome}</b><b>${R(c.preco)}</b></div><span>Nome de quem vai pagar</span><div class="cx">Maria Silva</div><button class="tb pulsa" style="--b:#0f7a3d">Gerar Pix</button></div>`],
+    ["Pague no Pix", "Copie o código, abra o app do seu banco, entre em Pix e cole. Pague o valor certinho que aparecer.", `<div class="tcab">Pagamento</div><div class="tm" style="text-align:center"><span>Valor do Pix</span><b style="font-size:34px;font-weight:900">${R(c.preco - .12)}</b><div class="cx" style="word-break:break-all;font-size:14px">Aqui fica o código do Pix</div><button class="tb pulsa" style="--b:#0f7a3d">Copiar o código</button></div>`],
+    ["Pronto, é seu", "O pagamento é confirmado e o botão de abrir o curso aparece na loja.", `<div class="tcab" style="background:#0f7a3d">Pagamento confirmado</div><div class="tm" style="text-align:center"><img src="img/festa0.webp" alt="" style="height:150px;object-fit:contain"><b style="font-size:19px">O seu curso já abriu</b><button class="tb">Abrir o curso</button></div>`]];
+  el.innerHTML = `<div><h2>Aprenda a comprar</h2><p class="sub" style="margin-bottom:0">Isto é só um treino. Aqui você não paga nada.</p></div><div class="pts">${P.map(() => "<i></i>").join("")}</div><div class="treino"><div class="tel"></div><div class="exp" aria-live="polite"></div></div>`;
+  const t = el.querySelector(".tel"), x = el.querySelector(".exp"), pt = el.querySelectorAll(".pts i");
+  const vai = (i, tocou) => {
+    const [a, b, h] = P[i]; pt.forEach((e, k) => e.classList.toggle("foi", k <= i)); t.innerHTML = h;
+    x.innerHTML = `<span class="conta">Passo ${i + 1} de 4</span><h3>${a}</h3><p>${b}</p><div class="btns">${i ? `<button class="btn sec" data-v>Voltar</button>` : ""}${i < 3 ? `<button class="btn" data-p>Próximo</button>` : rota() === "cursos" ? `<button class="btn" data-r>Treinar de novo</button>` : `<a class="btn" href="#/cursos">Ver os cursos</a>`}</div>`;
+    const lig = (s, k) => { const e = el.querySelector(s); if (e) e.onclick = () => vai(k, true); }; lig("[data-v]", i - 1); lig("[data-p]", i + 1); lig("[data-r]", 0); if (i < 3) lig(".tb", i + 1);
+    if (tocou && innerWidth < 860) el.querySelector(".treino").scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  vai(0);
 }
-/** Vídeo só toca quando está na tela (economiza internet e bateria). Quem pediu menos animação vê a imagem parada. */
-const olho = "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches ? new IntersectionObserver((l) => l.forEach((e) => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .25 }) : null;
-function ligarVideos() { if (olho) document.querySelectorAll("main video[muted]").forEach((v) => olho.observe(v)); }
-function modal(titulo, html) { $("#folha").innerHTML = `<div class="cab"><b>${titulo}</b><button class="x" onclick="fechar()" aria-label="Fechar">${ic("x")}</button></div>` + html; $("#fundo").classList.add("on"); document.body.style.overflow = "hidden"; guarda(); }
-// Carrinho e tela cheia ganham um passo no histórico: o voltar do celular fecha a janela e nunca tira a pessoa da loja.
+const verAmostra = (id) => { const p = prod(id), nesta = rota() === "p/" + id; ver([{ nome: p.amostra.nome, video: p.amostra.src + ".mp4", poster: p.amostra.src + ".webp", cta: `<a class="btn cor-cursos" href="#/${nesta ? "comprar" : "p"}/${id}">${nesta ? bi("Comprar por " + R(p.preco), "sacola") : bi("Conhecer o " + p.nome, "livro")}</a>` }], 0); };
+/** Vídeo e mascote só mexem quando estão na tela (economiza internet e bateria). Quem pediu menos animação vê a imagem parada. */
+const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection || {}).saveData;
+const olho = "IntersectionObserver" in window && !calmo ? new IntersectionObserver((l) => l.forEach((e) => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .25 }) : null;
+function ligarVideos() { if (olho) $$("main video[muted]").forEach((v) => olho.observe(v)); }
+/** O mascote aparece parado na hora e começa a mexer quando a animação termina de baixar. */
+function animar(raiz) { if (!calmo) raiz.querySelectorAll("[data-anima]").forEach((e) => { const u = e.dataset.anima, i = new Image(); delete e.dataset.anima; i.onload = () => { e.src = u; }; i.src = u; }); }
+// A tela cheia ganha um passo no histórico: o voltar do celular fecha o vídeo e não tira a pessoa da loja.
 const guarda = () => { if (!(history.state && history.state.janela)) history.pushState({ janela: 1 }, ""); };
 const solta = (ficou) => { if (!ficou && history.state && history.state.janela) history.back(); };
-/** ficou = true quando a pessoa está indo pra outra página (aí o histórico segue sozinho). */
-function fechar(ficou) { const on = $("#fundo").classList.contains("on"); $("#fundo").classList.remove("on"); document.body.style.overflow = ""; if (on) solta(ficou === true); }
-addEventListener("popstate", () => { if (visorAberto()) fecharVisor(true); else if ($("#fundo").classList.contains("on")) fechar(true); });
-$("#fundo").onclick = (e) => { if (e.target.id === "fundo") fechar(); };
-document.addEventListener("keydown", (e) => { if (visorAberto()) { if (e.key === "Escape") fecharVisor(); if (e.key === "ArrowRight") passa(1); if (e.key === "ArrowLeft") passa(-1); } else if (e.key === "Escape") fechar(); });
-// Um de cada: tocar de novo abre o carrinho em vez de cobrar 2 vezes.
-function add(id) { if (car[id]) return verCar(); car[id] = 1; salvar(); desenhar(); const c = $("#abrirCar"); c.classList.remove("pulou"); void c.offsetWidth; c.classList.add("pulou"); }
-function tirar(id) { delete car[id]; salvar(); desenhar(); verCar(); }
-function verCar() {
-  const ids = Object.keys(car), doPro = car.curso_simples && car.curso_pro;
-  if (!ids.length) return modal("Seu carrinho", `<div class="miolo"><p style="margin-bottom:18px">Seu carrinho está vazio.</p><a class="btn sec cheio" href="#/cursos">Ver os cursos</a></div>`);
-  modal("Seu carrinho", `<div class="miolo">${ids.map((id) => { const p = prod(id); return `<div class="item"><img src="${p.mini}" alt=""><div><b>${p.nome}</b><br><button class="tira" onclick="tirar('${id}')">Tirar</button></div><div class="pr">${R(p.preco)}</div></div>`; }).join("")}${doPro ? `<div class="dica">O Curso Pro já tem tudo do Simples. Você pode levar só o Pro e economizar ${R(prod("curso_simples").preco)}.<br><button onclick="tirar('curso_simples')">Levar só o Pro</button></div>` : ""}
-    <div class="tot"><span>Total no Pix</span><span>${R(total())}</span></div>
-    <label>${podeAuto() ? "Nome completo de quem vai pagar (igual ao do banco)" : "Seu nome"}<input id="cNome" placeholder="${podeAuto() ? "Nome e sobrenome" : "Pra gente saber quem é"}" autocomplete="name" maxlength="80"></label>
-    <button class="btn cheio${podeAuto() ? "" : " cor-zap"}" style="margin-top:14px" id="cFim" onclick="${podeAuto() ? "pagarPix()" : "finalizar()"}">${podeAuto() ? bi("Pagar com Pix", "pix") : bi("Enviar pelo WhatsApp", "zap")}</button>
-    <p style="color:var(--t3);font-size:15.5px;margin-top:12px;text-align:center">${podeAuto() ? "Pagou, o acesso aparece aqui na loja sozinho." : "Você só paga depois de falar com a gente no WhatsApp."}</p><div id="cPix"></div></div>`);
-  try { $("#cNome").value = localStorage.getItem("nome") || ""; } catch (e) {}
-}
-function finalizar() {
-  const ids = Object.keys(car), nome = ($("#cNome").value || "").trim();
-  if (!ids.length) return verCar();
-  if (!nome) return erro($("#cNome"), "Coloque o seu nome.");
-  const linhas = ids.map((id) => { const p = prod(id); return `• ${car[id]}x ${p.nome} — ${R(p.preco * car[id])}`; }).join("\n");
-  window.open(zap(`Olá! Quero fazer um pedido na ${L.NOME}:\n\nNome: ${nome}\n${linhas}\n\nTotal: ${R(total())}\nPagamento: Pix`), "_blank");
-  $("#cPix").innerHTML = `<div class="nota">${L.PIX ? `Chave Pix: <b>${L.PIX}</b><br>` : "A chave Pix é enviada na conversa do WhatsApp.<br>"}Depois de pagar, mande o comprovante na mesma conversa.</div>`;
-}
-// ---------- Pix automático ----------
-// Só entra quando está ligado. No carrinho só tem curso (preço fixo): vídeo e app sob encomenda têm a página de pedido.
-const HORA = 3600000, DIA = 24 * HORA;
-const podeAuto = () => L.PIX_AUTO && !!L.PIX && !!window.PixAuto && Object.keys(car).length > 0;
+addEventListener("popstate", () => { if (visorAberto()) fecharVisor(true); });
+document.addEventListener("keydown", (e) => { if (!visorAberto()) return; if (e.key === "Escape") fecharVisor(); if (e.key === "ArrowRight") passa(1); if (e.key === "ArrowLeft") passa(-1); });
 
-// Pedidos deste aparelho (vários: a pessoa pode gerar dois e pagar o primeiro). Se o navegador bloquear o armazenamento, ficam na memória.
+// ---------- comprar ----------
+const HORA = 3600000, DIA = 24 * HORA;
+let sinal = { sozinho: null, celulares: 0 };
+/** O que dizer sobre a confirmação, conforme o Console do JC está ligado ou não. Nunca promete na hora se não for verdade. */
+const avisoSinal = () => sinal.sozinho === false ? `<p class="nota neutra">${ic("relogio")}<span>Agora quem confirma é uma pessoa, e pode demorar um pouco mais. Seu pedido fica guardado e o curso abre assim que ela liberar.</span></p>` : `<p class="nota">${ic("escudo")}<span>${sinal.sozinho ? "A confirmação automática está ligada. O curso costuma abrir em menos de 1 minuto depois do Pix." : "O curso abre aqui na loja quando o Pix é confirmado. Costuma levar menos de 1 minuto."}</span></p>`;
+let escolhido = "";
+function paginaComprar(id) {
+  escolhido = id;
+  $("#pgComprar").innerHTML = `<div class="cx1"><a class="volta" href="#/p/${id}">${ic("volta")}Voltar pro curso</a><h1>Comprar o curso</h1>
+    <section class="quad"><h2>Qual você quer?</h2><div role="radiogroup" aria-label="Escolha o curso">${doTipo("Cursos").map((p) => `<button type="button" class="opc cor-cursos" role="radio" data-op="${p.id}"><img src="${p.mini}" alt="" width="900" height="720"><span><b>${p.nome}</b><small>${p.tag}${p.id === "curso_pro" ? ", já com o Simples" : ", do zero"}</small></span><strong>${R(p.preco)}</strong></button>`).join("")}</div></section>
+    <form class="quad" id="fCompra" novalidate><label>Nome de quem vai pagar<input id="cNome" placeholder="Nome e sobrenome" autocomplete="name" maxlength="80" enterkeyhint="done"></label><p class="aj">Escreva igual ao que está no banco. Se quem paga é a sua mãe, coloque o nome dela.</p>
+    <button class="btn cheio" style="margin-top:16px" id="cFim" type="submit"></button><div id="cPix"></div></form><div id="cSinal">${avisoSinal()}</div></div>`;
+  $("#cNome").value = guardado("nome");
+  $$("[data-op]").forEach((b) => b.onclick = () => { escolhido = b.dataset.op; pintaComprar(); }); $("#fCompra").onsubmit = (e) => { e.preventDefault(); pagarPix(); }; pintaComprar();
+}
+function pintaComprar() { $$("[data-op]").forEach((b) => b.setAttribute("aria-checked", b.dataset.op === escolhido)); $("#cFim").innerHTML = bi("Gerar Pix de " + R(prod(escolhido).preco), "pix"); $("#cPix").innerHTML = ""; }
+const podeAuto = () => L.PIX_AUTO && !!L.PIX && !!window.PixAuto;
+const zapCompra = () => zap(`Olá! Quero comprar o ${prod(escolhido).nome} (${R(prod(escolhido).preco)}).\n\nNome: ${$("#cNome").value.trim()}\nPagamento: Pix`);
+
+// Pedidos deste aparelho (a pessoa pode gerar dois e pagar o primeiro). Se o navegador bloquear o armazenamento, ficam na memória.
 let peds = [];
 try { peds = JSON.parse(localStorage.getItem("pedidos") || "[]"); const velho = JSON.parse(localStorage.getItem("pedido") || "null"); if (velho && !peds.some((p) => p.id === velho.id)) peds.unshift(velho); localStorage.removeItem("pedido"); } catch (e) {}
-peds = peds.filter((p) => p && p.id && (p.pago || Date.now() - p.criado < 7 * DIA)); peds.forEach((p) => { p.status = p.status || (p.pago ? "pago" : "aguardando"); });
+peds = (Array.isArray(peds) ? peds : []).filter((p) => p && p.id && (p.pago || Date.now() - p.criado < 7 * DIA)); peds.forEach((p) => { p.status = p.status || (p.pago ? "pago" : "aguardando"); });
 const guardaPeds = () => {
   try { JSON.parse(localStorage.getItem("pedidos") || "[]").forEach((o) => { if (!peds.some((p) => p.id === o.id)) peds.push(o); }); } catch (e) {}   // outra aba aberta não perde pedido
-  peds = [...peds.filter((p) => p.pago), ...peds.filter((p) => !p.pago).slice(0, 8)]; try { localStorage.setItem("pedidos", JSON.stringify(peds)); } catch (e) {} barraPed(); };
+  peds = [...peds.filter((p) => p.pago), ...peds.filter((p) => !p.pago).slice(0, 8)]; guardado("pedidos", JSON.stringify(peds)); barraPed(); };
 const pendentes = () => peds.filter((p) => !p.pago && p.status !== "recusado");
-const aberto = () => $("#fundo").classList.contains("on") && $("#telaPix") ? $("#telaPix").dataset.id : null;
-const linkPed = (p) => location.origin + location.pathname + "?pedido=" + p.id;
-const zapPed = (p, txt) => zap(`${txt}\n\nNome: ${p.nome}\nValor: ${R(p.valor / 100)}\nCódigo do pedido: ${p.id.slice(0, 8)}`);
-const copiar = async (t, b, ok) => { try { await navigator.clipboard.writeText(t); const a = b.textContent; b.textContent = ok; setTimeout(() => { b.textContent = a; }, 4000); } catch (e) { prompt("Copie:", t); } };
-
+const naTela = () => (rota().match(/^pedido\/(.+)$/) || [])[1];
+const linkPed = (p) => new URL("../loja/", location.href.split(/[?#]/)[0]).href + "?pedido=" + p.id;   // o link guardado aponta sempre pra loja oficial
+const zapPed = (p, txt) => zap(`${txt}\n\nNome: ${p.nome}\nValor: ${RC(p.valor)}\nCódigo do pedido: ${p.id.slice(0, 8)}`);
+const nomes = (p) => (p.itens || []).map((i) => (prod(i) || { nome: "Curso" }).nome).join(" e ") || "Curso";
+/** Copia de 3 jeitos: o normal, o antigo (navegador do Instagram) e, se nenhum deixar, mostra o texto pra pessoa copiar com o dedo. */
+async function copiar(t, b, ok, campo) {
+  let foi = false;
+  try { await navigator.clipboard.writeText(t); foi = true; } catch (e) {}
+  if (!foi) { const x = document.createElement("textarea"); x.value = t; x.readOnly = true; x.style.cssText = "position:fixed;top:0;left:0;width:2em;height:2em;opacity:.01;font-size:16px"; document.body.append(x); x.focus({ preventScroll: true }); x.setSelectionRange(0, t.length); try { foi = document.execCommand("copy"); } catch (e) {} x.remove(); }
+  if (foi) { const a = b.innerHTML; b.innerHTML = bi(ok, "ok"); setTimeout(() => { if (b.isConnected) b.innerHTML = a; }, 6000); }
+  else if (campo) { campo.hidden = false; campo.focus(); campo.setSelectionRange(0, t.length); $("#avisoCop").hidden = false; }
+  return foi;
+}
 async function pagarPix() {
-  const nome = ($("#cNome").value || "").trim().replace(/\s+/g, " ");
-  if (nome.split(" ").length < 2) return erro($("#cNome"), "Coloque nome e sobrenome, igual ao do banco.");
-  const itens = Object.entries(car).flatMap(([id, q]) => Array(q).fill(id)), chave = [...itens].sort().join();
-  // já tem um Pix aberto disso? Volta pra ele em vez de criar outro com outro valor.
-  const ja = pendentes().find((p) => !p.oculto && [...(p.itens || [])].sort().join() === chave && norm(p.nome) === norm(nome) && Date.now() - p.criado < HORA * 0.8);
-  if (ja) { limparCar(); return telaPix(ja); }
-  const b = $("#cFim"); b.disabled = true; b.classList.add("espera"); b.textContent = "Gerando o Pix";
+  const nome = $("#cNome").value.trim().replace(/\s+/g, " "), p0 = prod(escolhido), b = $("#cFim");
+  if (nome.split(" ").length < 2) return erro($("#cNome"), "Coloque o nome e o sobrenome, igual ao do banco.");
+  erro(); guardado("nome", nome);
+  if (!podeAuto()) return window.open(zapCompra(), "_blank");
+  // Já tem um Pix aberto disso? Volta pra ele em vez de criar outro com outro valor.
+  const ja = pendentes().find((p) => !p.oculto && (p.itens || []).join() === escolhido && norm(p.nome) === norm(nome) && Date.now() - p.criado < HORA * .8);
+  if (ja) return irPara("pedido/" + ja.id);
+  b.disabled = true; b.classList.add("espera"); b.textContent = "Gerando o Pix";
   try {
-    if (itens.length > 10) throw new Error("muitos itens");
-    const p = await PixAuto.criar(nome, itens, Math.round(total() * 100)); p.nome = nome; p.status = "aguardando";
-    try { localStorage.setItem("nome", nome); } catch (e) {}
-    peds.unshift(p); guardaPeds(); limparCar(); telaPix(p); vigiar();
+    const p = await PixAuto.criar(nome, [escolhido], Math.round(p0.preco * 100)); p.nome = nome; p.status = "aguardando";
+    peds.unshift(p); guardaPeds(); if (rota().startsWith("comprar/")) irPara("pedido/" + p.id, true); vigiar();
   } catch (e) {
-    if (!$("#cPix")) return;
-    b.disabled = false; b.classList.remove("espera"); b.textContent = "Tentar de novo";
-    $("#cPix").innerHTML = `<div class="nota erro">Não deu pra gerar o Pix agora. Confira a sua internet e tente de novo, ou faça o pedido pelo WhatsApp.</div><button class="btn sec cheio" style="margin-top:10px" onclick="finalizar()">${ic("zap")}Pedir pelo WhatsApp</button>`;
+    if (!b.isConnected) return;
+    b.disabled = false; b.classList.remove("espera"); b.innerHTML = bi("Tentar de novo", "pix");
+    $("#cPix").innerHTML = `<p class="nota erro">${ic("alerta")}<span>Não deu pra gerar o Pix agora. Confira a sua internet e tente de novo, ou peça pelo WhatsApp.</span></p><a class="btn cor-zap cheio" style="margin-top:12px" target="_blank" rel="noopener" href="${esc(zapCompra())}">${bi("Pedir pelo WhatsApp", "zap")}</a>`;
   }
 }
-function limparCar() { Object.keys(car).forEach((k) => delete car[k]); salvar(); desenhar(); }
+/** troca = true: o voltar do celular pula a página de preencher e cai no curso. */
+function irPara(h, troca) { clicou = true; if (troca) { history.replaceState(null, "", "#/" + h); ir(); } else location.hash = "#/" + h; }
 
-const trilha = (n) => `<ol class="trilha ${n === 3 ? "pago" : ""}">${["Pagar", "Confirmar", "Acessar"].map((t, i) => `<li class="${i < n ? "foi" : ""}">${t}</li>`).join("")}</ol>`;
-function telaPix(p) {
-  const cod = PixAuto.copiaECola(L.PIX, p.valor), q = qrcode(0, "M"); q.addData(cod); q.make();
-  modal("Pagamento", `<div class="miolo" id="telaPix" data-id="${p.id}" style="text-align:center">${trilha(1)}<div id="pxPagar"><p style="color:var(--t2)">Pague exatamente</p><div style="font-size:34px;font-weight:800">${R(p.valor / 100)}</div>
-    <p style="font-weight:700;margin-top:4px">Não mude esse valor.</p><p style="color:var(--t3);font-size:14px">O desconto de centavos é como a gente acha o seu pagamento. Pague pela conta de <b id="pxNome"></b>.</p>
-    <button class="btn cheio" style="margin:16px 0" id="copPix">Copiar código Pix</button>
-    <img src="${q.createDataURL(5, 10)}" alt="QR Code do Pix" style="width:210px;margin:0 auto;border:1px solid var(--line);border-radius:12px">
-    <p style="color:var(--t3);font-size:14px;margin-top:10px">No app do banco: Pix, depois <b>Pix copia e cola</b>.</p></div>
-    <div class="nota" id="pxSt" role="status"></div>
-    <button class="btn ok cheio" style="margin-top:12px" id="pxJa">Já paguei</button>
-    <a class="btn sec cheio" style="margin-top:10px;display:none" id="pxZap" target="_blank" rel="noopener">${ic("zap")}Mandar o comprovante</a>
-    <button class="btn cheio" style="margin-top:10px;display:none" id="pxNovo">Gerar um Pix novo</button>
-    <p style="color:var(--t3);font-size:14px;margin-top:14px">Código do pedido: <b>${p.id.slice(0, 8)}</b></p>
-    <button class="lk" id="pxCancela">Cancelar este pedido</button></div>`);
-  $("#pxNome").textContent = p.nome;
-  $("#pxZap").href = zapPed(p, `Olá! Já paguei um pedido na ${L.NOME} e ainda não foi confirmado. Vou mandar o comprovante aqui.`);
-  $("#copPix").onclick = () => copiar(cod, $("#copPix"), "Copiado! Cole no app do banco");
-  $("#pxJa").onclick = async () => {
-    const b = $("#pxJa"); b.disabled = true; b.textContent = "Procurando o seu pagamento...";
-    p.disse = p.disse || Date.now(); guardaPeds(); await conferir();
-    await new Promise((f) => setTimeout(f, 2500)); if (aberto() !== p.id) return;
-    await conferir(); if (aberto() !== p.id) return;
-    b.disabled = false; b.textContent = "Já paguei"; pintarPix(p);
-  };
-  $("#pxNovo").onclick = () => { (p.itens || []).forEach((i) => { if (prod(i)) car[i] = 1; }); p.oculto = true; guardaPeds(); salvar(); desenhar(); verCar(); };
-  $("#pxCancela").onclick = () => { if (!confirm("Cancelar este pedido?\n\nSó cancele se você NÃO pagou.")) return; p.oculto = true; guardaPeds(); fechar(); };
-  pintarPix(p);
+// ---------- página do pedido: pagar, esperar, receber ----------
+const situacaoDe = (p) => p.pago ? "pago" : p.status === "revisar" || p.status === "recusado" ? p.status : Date.now() - p.criado > HORA ? "venceu" : "pagar";
+async function abrirPedido(id) {
+  const p = peds.find((x) => x.id === id); $("#pgPedido").dataset.v = "";
+  if (p) { pintarPedido(p); return conferir().then(vigiar); }
+  $("#pgPedido").innerHTML = `<div class="cx1"><h1>Procurando a sua compra</h1><p class="aj">Só um instante.</p></div>`;
+  try {
+    const r = await PixAuto.consultar(id), n = { id, nome: r.nome, valor: r.valor, itens: r.itens, criado: r.criado, status: r.status, pago: r.status === "pago", entrega: r.entrega };
+    peds.unshift(n); guardaPeds(); if (naTela() === id) pintarPedido(n); vigiar();
+  } catch (e) {
+    if (naTela() === id) $("#pgPedido").innerHTML = `<div class="cx1"><h1>Não achamos essa compra</h1><p class="aj" style="font-size:18px">Confira a internet e tente de novo. Se continuar assim, mande o comprovante do Pix no WhatsApp que a gente acha pra você.</p><button class="btn cheio" style="margin-top:20px" onclick="abrirPedido('${id}')">Tentar de novo</button><a class="btn cor-zap cheio" style="margin-top:12px" target="_blank" rel="noopener" href="${zap("Olá! O link da minha compra não abriu. Código: " + id.slice(0, 8))}">${bi("Chamar no WhatsApp", "zap")}</a></div>`;
+  }
 }
-/** Mensagem da tela de pagamento conforme a situação do pedido. */
-function pintarPix(p) {
-  if (aberto() !== p.id) return;
-  const idade = Date.now() - p.criado, venceu = idade > HORA, st = $("#pxSt");
-  const mostra = (id, v) => { $(id).style.display = v ? "" : "none"; };
-  st.className = "nota";
-  if (p.status === "revisar") { st.textContent = "Recebemos o seu pagamento e uma pessoa está conferindo. Pode sair desta tela: o acesso aparece aqui na loja quando for liberado."; }
-  else if (p.status === "recusado") { st.className = "nota erro"; st.textContent = "Não conseguimos confirmar este pagamento. Se você pagou, mande o comprovante."; }
-  else if (navigator.onLine === false) { st.className = "nota erro"; st.textContent = "Você está sem internet. Se já pagou, fique tranquilo: a gente confere assim que a internet voltar."; }
-  else if (venceu) { st.className = "nota erro"; st.textContent = "Este Pix venceu, não pague mais ele. Se você já pagou, mande o comprovante que a gente libera."; }
-  else if (p.disse) { st.textContent = `Ainda não apareceu. Costuma levar menos de 1 minuto. Confira no banco se você pagou ${R(p.valor / 100)} certinho. Se já passou disso, mande o comprovante.`; }
-  else st.textContent = "Aguardando o pagamento. Pode ir no app do banco e voltar: a confirmação aparece sozinha.";
-  mostra("#pxPagar", !venceu && !["revisar", "recusado"].includes(p.status));
-  mostra("#pxJa", p.status === "aguardando" && !venceu);
-  mostra("#pxZap", venceu || p.disse || p.status !== "aguardando" || idade > 180000);
-  mostra("#pxNovo", venceu && p.status === "aguardando");
-  mostra("#pxCancela", p.status === "aguardando");
+function pintarPedido(p, festa) {
+  const el = $("#pgPedido"), s = situacaoDe(p), v = p.id + s; if (naTela() !== p.id) return;
+  if (el.dataset.v !== v) { el.dataset.v = v; el.innerHTML = `<div class="cx1">${({ pagar: telaPagar, venceu: telaVenceu, revisar: telaRevisar, recusado: telaRecusado, pago: telaPago })[s](p)}</div>`; ligarPedido(p, s); animar(el); if (festa) scrollTo(0, 0); }
+  if (s === "pagar") pintarEspera(p);
 }
-
-// Confere os pedidos em QUALQUER tela da loja. Quando um é pago, a confirmação abre sozinha.
+const pePed = (p, cancela) => `<div class="fimped"><span>Código do pedido: <b>${p.id.slice(0, 8)}</b></span>${cancela ? `<button class="lk" id="pxCancela">Cancelar este pedido</button>` : ""}</div>`;
+const botaoZap = (p, txt, rot) => `<a class="btn cor-zap cheio" style="margin-top:12px" id="pxZap" target="_blank" rel="noopener" href="${esc(zapPed(p, txt))}">${bi(rot, "zap")}</a>`;
+const JAPAGUEI = "Olá! Já paguei um pedido na loja da JC Labs e ainda não foi confirmado. Vou mandar o comprovante aqui.";
+function telaPagar(p) {
+  const cod = PixAuto.copiaECola(L.PIX, p.valor), q = qrcode(0, "M"), pc = innerWidth >= 860; q.addData(cod); q.make();
+  const fim = new Date(p.criado + HORA).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+  return `<div class="guia"><img src="img/espera0.webp" data-anima="img/espera.webp" width="352" height="400" alt=""><div><h1>Falta só pagar</h1><p id="pxSt" role="status"></p></div></div>
+    <button class="ouvir" style="background:var(--aco)" data-ouvir="pagar"></button>
+    <div class="valor"><span>Valor do Pix</span><strong>${RC(p.valor)}</strong><p>Pague esse valor certinho. É pelos centavos que a gente acha o seu Pix.</p></div>
+    <ol class="faz"><li id="f1"><h2>Copie o código</h2><button class="btn cheio" id="copPix">${bi("Copiar o código do Pix", "copiar")}</button><p class="nota erro" id="avisoCop" hidden>${ic("alerta")}<span>O seu navegador não deixou copiar sozinho. Segure o dedo em cima do código aqui embaixo e toque em Copiar.</span></p><textarea class="codigo" id="pxCod" readonly hidden aria-label="Código do Pix">${cod}</textarea></li>
+    <li><h2>Pague no app do seu banco</h2><p>Abra o banco, entre em <b>Pix</b> e toque em <b>Pix copia e cola</b>. Cole o código e confirme. Use a conta de <b>${esc(p.nome)}</b>.</p></li>
+    <li><h2>Volte pra esta tela</h2><p>Quando o Pix for confirmado, o ${esc(nomes(p))} abre aqui. O código vale até <b>${fim}</b>.</p></li></ol>
+    <button class="btn sec cheio" id="pxJa">Já paguei</button><div id="pxMais" hidden><p class="nota neutra" id="pxDisse">${ic("relogio")}<span></span></p>${botaoZap(p, JAPAGUEI, "Mandar o comprovante")}</div>
+    <div style="margin-top:18px"><details${pc ? " open" : ""}><summary>Pagar com outro celular</summary><div class="qr" style="padding-bottom:20px"><img src="${q.createDataURL(5, 10)}" alt="QR Code do Pix"><p style="padding:0">No app do banco do outro celular, entre em Pix e aponte a câmera.</p></div></details><details><summary>Tenho medo de perder esta tela</summary><p>Pode fechar sem medo: o pedido fica guardado em Compras, no alto da loja. Se quiser, mande o link dele pro seu WhatsApp.</p><p style="padding-top:0"><a class="btn sec" target="_blank" rel="noopener" href="${esc("https://wa.me/?text=" + encodeURIComponent("Meu pedido na loja da JC Labs. É por este link que o curso abre:\n" + linkPed(p)))}">${bi("Guardar no WhatsApp", "zap")}</a></p></details></div>${pePed(p, true)}`;
+}
+function pintarEspera(p) {
+  const st = $("#pxSt"), mais = $("#pxMais"); if (!st) return; const idade = Date.now() - p.criado;
+  st.textContent = navigator.onLine === false ? "Você está sem internet. Se já pagou, fique tranquilo: a gente confere quando ela voltar." : p.disse ? "Ainda não apareceu. A gente continua procurando." : p.copiou ? "Código copiado. Agora abra o app do seu banco." : "Esperando o seu Pix.";
+  $("#f1").classList.toggle("foi", !!p.copiou); mais.hidden = !(p.disse || idade > 240000);
+  $("#pxDisse span").textContent = sinal.sozinho === false ? "Agora quem confirma é uma pessoa, e pode demorar um pouco mais. Mande o comprovante pra adiantar." : `Costuma levar menos de 1 minuto. Veja no banco se o valor foi ${RC(p.valor)} certinho. Se já passou disso, mande o comprovante.`;
+}
+const guiaTela = (img, h, t) => `<div class="guia${img === "pensa" ? " n" : ""}"><img src="img/${img}.webp" width="352" height="400" alt=""><div><h1>${h}</h1><p id="pxSt" role="status">${t}</p></div></div>`;
+const telaVenceu = (p) => `${guiaTela("pensa", "Este Pix venceu", "Não pague mais o código antigo.")}<p class="aj" style="font-size:18px;margin-top:20px">Ainda não pagou? Gere um Pix novo, leva um segundo.</p><button class="btn cheio" style="margin-top:14px" id="pxNovo">${bi("Gerar um Pix novo", "pix")}</button><p class="aj" style="font-size:18px;margin-top:26px">Já pagou o antigo? Mande o comprovante que a gente libera.</p>${botaoZap(p, JAPAGUEI, "Mandar o comprovante")}${pePed(p, true)}`;
+const telaRevisar = (p) => `${guiaTela("espera0", "Recebemos o seu Pix", "Uma pessoa está conferindo.")}<p class="aj" style="font-size:18px;margin-top:20px">Pode sair desta tela. O ${esc(nomes(p))} aparece em Compras quando for liberado.</p>${botaoZap(p, JAPAGUEI, "Falar com a gente")}${pePed(p)}`;
+const telaRecusado = (p) => `${guiaTela("pensa", "Não achamos o pagamento", "Este pedido foi recusado na conferência.")}<p class="aj" style="font-size:18px;margin-top:20px">Se você pagou, mande o comprovante no WhatsApp que a gente resolve. Se não pagou, é só fazer um pedido novo.</p>${botaoZap(p, JAPAGUEI, "Mandar o comprovante")}<button class="btn sec cheio" style="margin-top:12px" id="pxNovo">Fazer um pedido novo</button>${pePed(p)}`;
+function telaPago(p) {
+  const bons = (p.entrega || []).filter((e) => /^https:\/\//.test(e.link)), falta = !bons.length || bons.length < (p.entrega || []).length;
+  return `<div class="festa"><img src="img/festa0.webp" data-anima="img/festa.webp" width="460" height="460" alt="Mascote comemorando"><h1>Pagamento confirmado!</h1><p>Obrigado pela compra. O seu curso já está liberado.</p>
+    <div class="ent" id="pxEnt">${bons.map((e) => `<a class="btn cor-cursos cheio" href="${esc(e.link)}" target="_blank" rel="noopener">${bi("Abrir o " + esc(e.nome), "play")}</a>`).join("")}${falta ? `<a class="btn cor-zap cheio" target="_blank" rel="noopener" href="${esc(zapPed(p, "Olá! Meu pagamento na loja da JC Labs foi confirmado e quero receber o acesso."))}">${bi("Receber o acesso pelo WhatsApp", "zap")}</a>` : ""}</div></div>
+    <section class="guardar"><h2>Guarde o seu acesso</h2><p>Este link abre o curso em qualquer celular. Mande pro seu próprio WhatsApp pra não perder.</p><a class="btn cor-zap cheio" id="pxGuarda" target="_blank" rel="noopener" href="${esc("https://wa.me/?text=" + encodeURIComponent("Minha compra na loja da JC Labs. Guarde este link, ele abre o seu acesso:\n" + linkPed(p)))}">${bi("Guardar no WhatsApp", "zap")}</a><button class="btn sec cheio" id="pxCopia">${bi("Copiar o link da compra", "copiar")}</button><p class="nota erro" id="avisoCop" hidden>${ic("alerta")}<span>Segure o dedo em cima do link aqui embaixo e toque em Copiar.</span></p><textarea class="codigo" id="pxLink" readonly hidden aria-label="Link da compra">${esc(linkPed(p))}</textarea></section>${pePed(p)}`;
+}
+function ligarPedido(p, s) {
+  const liga = (id, f) => { const e = $(id); if (e) e.onclick = f; }; pintaOuvir();
+  liga("#copPix", async () => { p.copiou = Date.now(); await copiar($("#pxCod").value, $("#copPix"), "Copiado!", $("#pxCod")); guardaPeds(); pintarEspera(p); });
+  liga("#pxCopia", () => copiar(linkPed(p), $("#pxCopia"), "Link copiado!", $("#pxLink")));
+  liga("#pxJa", async () => {
+    const b = $("#pxJa"); b.disabled = true; b.classList.add("espera"); b.textContent = "Procurando o seu Pix"; await conferir(); await new Promise((f) => setTimeout(f, 2500));
+    if (!b.isConnected) return; await conferir(); if (!b.isConnected) return;
+    p.disse = p.disse || Date.now(); guardaPeds(); b.disabled = false; b.classList.remove("espera"); b.textContent = "Procurar de novo"; pintarEspera(p); $("#pxMais").scrollIntoView({ block: "center", behavior: "smooth" });
+  });
+  liga("#pxNovo", () => { p.oculto = true; guardaPeds(); irPara("comprar/" + ((p.itens || []).find((i) => (prod(i) || {}).preco) || "curso_simples")); });
+  liga("#pxCancela", () => { if (!confirm("Cancelar este pedido?\n\nSó cancele se você NÃO pagou.")) return; p.oculto = true; guardaPeds(); irPara("cursos"); });
+}
+function paginaCompras() {
+  const pg = peds.filter((p) => p.pago), ab = pendentes().filter((p) => !p.oculto && (p.status === "revisar" || Date.now() - p.criado < 2 * DIA)), dia = (p) => new Date(p.criado).toLocaleDateString("pt-BR");
+  const it = (p, sub) => `<a class="opc" href="#/pedido/${p.id}"><img src="${(prod((p.itens || [])[0]) || prod("curso_simples")).mini}" alt="" width="900" height="720"><span><b>${esc((p.entrega || []).map((e) => e.nome).join(" e ") || nomes(p))}</b><small>${sub}</small></span><strong>${p.pago ? "Abrir" : RC(p.valor)}</strong></a>`;
+  $("#pgCompras").innerHTML = `<div class="cx1"><h1>Suas compras</h1>${pg.length ? `<section class="quad" id="listaC"><h2>Já são suas</h2>${pg.map((p) => it(p, "Comprado em " + dia(p))).join("")}</section>` : ""}${ab.length ? `<section class="quad"><h2>Em aberto</h2>${ab.map((p) => it(p, ({ revisar: "Uma pessoa está conferindo", venceu: "O Pix venceu" })[situacaoDe(p)] || "Falta pagar")).join("")}</section>` : ""}
+    ${pg.length + ab.length ? "" : `<div class="guia n" style="margin-top:20px"><img src="img/pensa.webp" width="440" height="500" alt=""><div><h2 style="font-size:24px">Nada por aqui ainda</h2><p>Quando você comprar um curso, ele fica guardado aqui.</p></div></div><a class="btn cor-cursos cheio" style="margin-top:16px" href="#/cursos">${bi("Ver os cursos", "livro")}</a>`}
+    <p class="aj" style="margin-top:22px">Comprou em outro celular? Abra o link da compra que você guardou, ou <a href="${zap("Olá! Comprei um curso em outro celular e quero abrir neste.")}" target="_blank" rel="noopener"><u>chame no WhatsApp</u></a>.</p></div>`;
+}
+/** Quem gerou um Pix e saiu da tela continua sabendo. E quem já comprou acha o curso no início. */
+function barraPed() {
+  const l = pendentes().filter((p) => !p.oculto && (p.status === "revisar" || Date.now() - p.criado < DIA)), p = l[0], b = $("#barraPed"), pg = peds.filter((x) => x.pago);
+  $("#barra").hidden = !p; $("#minhas").classList.toggle("tem", !!p || pg.length > 0);
+  if (p) { const s = situacaoDe(p); b.className = s === "revisar" ? "ver" : ""; b.onclick = () => irPara("pedido/" + p.id); b.innerHTML = `<span>${s === "revisar" ? "Conferindo o seu Pix" : s === "venceu" ? "Seu Pix venceu" : "Falta pagar " + RC(p.valor)}</span><span>Ver</span>`; }
+  const h = pg.slice(0, 2).map((x) => `<a class="meu" href="#/pedido/${x.id}"><img src="${(prod((x.itens || [])[0]) || prod("curso_simples")).mini}" alt="" width="900" height="720"><span><b>${esc((x.entrega || []).map((e) => e.nome).join(" e ") || nomes(x))}</b><small>Continuar assistindo</small></span><span class="bi">${ic("play")}</span></a>`).join(""), m = $("#meus"); if (m.dataset.h !== h) { m.dataset.h = h; m.innerHTML = h; }
+}
+// Confere os pedidos em qualquer página. Quando um é pago, a festa abre sozinha.
 let conferindo = null, relogio = null;
 function conferir() { return conferindo || (conferindo = (async () => {
   await Promise.all(pendentes().map(async (p) => {
     try {
       const r = await PixAuto.consultar(p.id);
-      if (r.status === "pago") { p.pago = true; p.status = "pago"; p.entrega = r.entrega; guardaPeds(); telaPago(p, true); return; }
-      if (r.status && r.status !== p.status) { p.status = r.status; guardaPeds(); }
+      if (r.status === "pago") { p.pago = true; p.status = "pago"; p.entrega = r.entrega; guardaPeds(); return pagou(p); }
+      if (r.status && r.status !== p.status) { p.status = r.status; guardaPeds(); if (rota() === "compras") paginaCompras(); }
     } catch (e) {}
-    pintarPix(p);
+    pintarPedido(p);
   }));
 })().finally(() => { conferindo = null; })); }
+function pagou(p) {
+  try { navigator.vibrate && navigator.vibrate([120, 60, 120]); } catch (e) {}
+  if (visorAberto()) fecharVisor(true); calar();
+  if (naTela() === p.id) pintarPedido(p, true); else irPara("pedido/" + p.id);
+  setTimeout(() => { document.title = "Pagamento confirmado!"; }, 60);
+}
 function vigiar() {
-  clearTimeout(relogio); const l = pendentes(); if (!l.length) return;
-  const nova = Math.min(...l.map((p) => Date.now() - p.criado));
-  relogio = setTimeout(async () => { if (!document.hidden) await conferir(); vigiar(); }, nova < 600000 ? 6000 : nova < HORA ? 20000 : 60000);
+  clearTimeout(relogio); const l = pendentes(); if (!l.length) return; const nova = Math.min(...l.map((p) => Date.now() - p.criado));
+  relogio = setTimeout(async () => { if (!document.hidden) await conferir(); vigiar(); }, naTela() && nova < 600000 ? 4000 : nova < 600000 ? 7000 : nova < HORA ? 20000 : 60000);
 }
-const agora = () => { if (!document.hidden) { document.title = TITULO; conferir().then(vigiar); } };
-const TITULO = document.title;
-document.addEventListener("visibilitychange", agora); addEventListener("pageshow", agora); addEventListener("online", agora);
-addEventListener("offline", () => peds.forEach(pintarPix));
+const agora = () => { if (!document.hidden) { if (document.title !== TITULO) document.title = TITULO; conferir().then(vigiar); } };
+document.addEventListener("visibilitychange", agora); addEventListener("pageshow", (e) => e.persisted && agora()); addEventListener("online", agora);
+addEventListener("offline", () => { const p = peds.find((x) => x.id === naTela()); if (p) pintarPedido(p); });
 
-function telaPago(p, agoraMesmo) {
-  if (agoraMesmo) { document.title = "✅ Pagamento confirmado!"; try { navigator.vibrate && navigator.vibrate([120, 60, 120]); } catch (e) {} }
-  modal("Pagamento confirmado", `<div class="miolo" style="text-align:center">${trilha(3)}<div class="certo">${ic("ok")}</div><h3>Pagamento confirmado!</h3><p style="color:var(--t2);margin:6px 0 16px">Obrigado pela compra. Aqui está o seu acesso:</p><div id="pxEnt" style="display:grid;gap:10px"></div>
-    <div class="nota" style="text-align:left"><b>Não perca o seu acesso.</b> Guarde o link da compra: ele abre em qualquer celular.</div>
-    <div style="display:grid;gap:10px;margin-top:12px"><a class="btn sec cheio" id="pxGuarda" target="_blank" rel="noopener">${ic("zap")}Guardar no meu WhatsApp</a><button class="btn sec cheio" id="pxCopia">Copiar link da compra</button></div>
-    <p style="color:var(--t3);font-size:14px;margin-top:14px">Código do pedido: <b>${p.id.slice(0, 8)}</b></p></div>`);
-  let falta = false; const ent = p.entrega || [];
-  ent.forEach((e) => { if (!/^https:\/\//.test(e.link)) { falta = true; return; } const a = document.createElement("a"); a.className = "btn ok cheio"; a.href = e.link; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Acessar " + e.nome; $("#pxEnt").append(a); });
-  if (falta || !ent.length) { const a = document.createElement("a"); a.className = "btn cheio"; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Receber o acesso pelo WhatsApp"; a.href = zapPed(p, `Olá! Meu pagamento na ${L.NOME} foi confirmado e quero receber o acesso.`); $("#pxEnt").append(a); }
-  $("#pxGuarda").href = "https://wa.me/?text=" + encodeURIComponent(`Minha compra na ${L.NOME}. Guarde este link, ele abre o seu acesso:\n${linkPed(p)}`);
-  $("#pxCopia").onclick = () => copiar(linkPed(p), $("#pxCopia"), "Link copiado!");
-}
-function compras() {
-  const l = peds.filter((p) => p.pago); if (l.length === 1) return telaPago(l[0]);
-  modal("Minhas compras", `<div class="miolo" id="listaC" style="display:grid;gap:10px"></div>`);
-  l.forEach((p) => { const b = document.createElement("button"); b.className = "btn sec cheio"; b.textContent = `${(p.entrega || []).map((e) => e.nome).join(" + ") || "Compra"} · ${new Date(p.criado).toLocaleDateString("pt-BR")}`; b.onclick = () => telaPago(p); $("#listaC").append(b); });
-}
-/** Faixa fixa embaixo: a pessoa fecha a tela do Pix e continua sabendo que tem pagamento em andamento. */
-function barraPed() {
-  const l = pendentes().filter((p) => !p.oculto && (p.status === "revisar" || Date.now() - p.criado < DIA)), p = l[0], b = $("#barraPed");
-  b.style.display = p ? "" : "none";
-  if (p) { const v = Date.now() - p.criado > HORA; b.className = p.status === "revisar" ? "ver" : ""; b.onclick = () => telaPix(p);
-    b.innerHTML = `<span>${p.status === "revisar" ? "Pagamento em conferência" : v ? "Seu Pix venceu" : "Aguardando o seu Pix"}</span><span>${R(p.valor / 100)} · Ver</span>`; }
-  $("#minhas").style.display = peds.some((x) => x.pago) ? "" : "none";
-  desenhar();
-}
-$("#minhas").onclick = compras;
-
-// Link da compra (?pedido=...): recupera o pedido em outro celular ou navegador.
-(async () => {
-  if (!window.PixAuto) return;
-  barraPed();
-  const id = new URLSearchParams(location.search).get("pedido");
-  if (id && /^[A-Za-z0-9]{24}$/.test(id)) {
-    history.replaceState(null, "", location.pathname);
-    let p = peds.find((x) => x.id === id);
-    try {
-      const r = await PixAuto.consultar(id);
-      if (!p) { p = { id, nome: r.nome, valor: r.valor, itens: r.itens, criado: r.criado }; peds.unshift(p); }
-      p.status = r.status; p.pago = r.status === "pago"; if (p.pago) p.entrega = r.entrega;
-      guardaPeds();
-    } catch (e) { if (!p) alert("Não achamos esse pedido agora. Confira a internet e abra o link de novo, ou chame no WhatsApp."); }
-    if (p) p.pago ? telaPago(p) : telaPix(p);
-  }
-  await conferir(); vigiar();
-})();
-$("#abrirCar").onclick = verCar; $("#barraBtn").onclick = verCar;
-$("#q").oninput = (e) => { busca = e.target.value; ir(); if (busca) scrollTo(0, 0); };
-document.addEventListener("click", (e) => { const a = e.target.closest('a[href^="#/"]'); if (!a) return; clicou = true; if (visorAberto()) fecharVisor(true); busca = $("#q").value = ""; fechar(true); if (a.getAttribute("href").slice(2) === rota()) { ir(); scrollTo(0, 0); } });
-addEventListener("scroll", () => { if (atual === rota() && !busca) altura[atual] = scrollY; }, { passive: true });
-addEventListener("hashchange", () => {
-  ir();
-});
+document.addEventListener("click", (e) => { const a = e.target.closest('a[href^="#/"]'); if (!a) return; clicou = true; if (visorAberto()) fecharVisor(true); if (a.getAttribute("href").slice(2) === rota()) { ir(); scrollTo({ top: 0, behavior: "smooth" }); } });
+addEventListener("scroll", () => { if (atual === rota()) altura[atual] = scrollY; }, { passive: true });
+addEventListener("hashchange", ir);
 $("#formP").onsubmit = (e) => {
-  e.preventDefault();
-  const d = $("#pData").value ? new Date($("#pData").value + "T12:00").toLocaleDateString("pt-BR") : "";
-  window.open(zap(`Olá! Vim pela ${L.NOME}.\n\nNome: ${$("#pNome").value}\nAssunto: ${$("#pTipo").value}${$("#pRede").value ? "\nRede: " + $("#pRede").value : ""}${d ? "\nData que prefere: " + d : ""}\n\n${$("#pMsg").value}`), "_blank");
+  e.preventDefault(); const d = $("#pData").value ? new Date($("#pData").value + "T12:00").toLocaleDateString("pt-BR") : "";
+  window.open(zap(`Olá! Vim pela loja da JC Labs.\n\nNome: ${$("#pNome").value}\nAssunto: ${$("#pTipo").value}${$("#pRede").value ? "\nRede: " + $("#pRede").value : ""}${d ? "\nData que prefere: " + d : ""}\n\n${$("#pMsg").value}`), "_blank");
 };
-montar(); ir();
+// Link da compra (?pedido=...): abre o pedido em outro celular ou navegador.
+{ const id = new URLSearchParams(location.search).get("pedido"); if (id && /^[A-Za-z0-9]{24}$/.test(id)) history.replaceState(null, "", location.pathname + "#/pedido/" + id); }
+montar(); ir(); pintaOuvir(); addEventListener("load", () => animar($(".oi")));
+if (window.PixAuto) {
+  conferir().then(vigiar);
+  PixAuto.situacao().then((s) => { sinal = s; const c = $("#cSinal"); if (c) c.innerHTML = avisoSinal(); if (s.celulares >= 200) { $("#prova").hidden = false; $("#prova").innerHTML = `${ic("app")}<span>${s.celulares.toLocaleString("pt-BR")} celulares já usam os nossos apps</span>`; } });
+  PixAuto.avaliacoes().then((l) => { if (l.length < 2) return; $("#falas").hidden = false; const app = { projc: "PRO JC", raiz: "PRO JC RAIZ" }; $("#falas .falas").innerHTML = [...l].sort((a, b) => b.texto.length - a.texto.length).slice(0, 6).map((f) => `<div class="fala1"><div class="estr" role="img" aria-label="${f.estrelas} de 5 estrelas">${[1, 2, 3, 4, 5].map((n) => ic("estrela", n > f.estrelas ? 'style="fill:none;color:#9aa1a8"' : "")).join("")}</div><p>${esc(f.texto.trim().slice(0, 180))}</p><small>${esc((f.nome.trim() || "Jogador").slice(0, 30))}${app[f.app] ? ", usa o " + app[f.app] : ""}</small></div>`).join(""); });
+  // Conta a visita uma vez por dia por celular, sem dado nenhum da pessoa. Na prévia (/nova/) não conta.
+  const hoje = new Date().toLocaleDateString("en-CA"); if (!location.pathname.includes("/nova/") && location.protocol === "https:" && guardado("vis") !== hoje) PixAuto.visita(!guardado("vis")).then((ok) => { if (ok) guardado("vis", hoje); });
+}
 </script></body></html>
