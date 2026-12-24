@@ -41,3 +41,13 @@
     e.textContent = "v" + i.v + " · atualizado " + quando(i.em);
   });
 })();
+
+// O botão de baixar que fica preso embaixo some enquanto o principal tá na tela (não ficam dois encavalados)
+(function () {
+  var fixo = document.querySelector(".fixo"), principal = document.querySelector("main [data-baixar]");
+  if (!fixo || !principal || !window.IntersectionObserver) return;
+  fixo.style.transition = "opacity .2s";
+  new IntersectionObserver(function (v) {
+    var some = v[0].isIntersecting; fixo.style.opacity = some ? "0" : "1"; fixo.style.pointerEvents = some ? "none" : "";
+  }, { threshold: 0.6 }).observe(principal);
+})();
